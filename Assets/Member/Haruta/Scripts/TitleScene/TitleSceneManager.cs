@@ -1,28 +1,30 @@
 using UnityEngine;
 
-public class TitleSceneManager : MonoBehaviour
+public class TitleSceneManager : SceneManagerBase
 {
-    [SerializeField]
-    private GameObject m_fadeCanvasPrefab;
-
-
     private bool m_isChangingScene;
 
+    private static TitleSceneManager m_instance;
 
-    private void Awake()
+    public static TitleSceneManager Instance => m_instance;
+
+    protected override void Awake()
     {
-        // Manager生成
-        _ = SceneChangeManager.Instance;
+        if (m_instance != null && m_instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
 
-        FadeManager fadeManager = FadeManager.Instance;
+        m_instance = this;
 
-        // Fade登録
-        fadeManager.Initialize(m_fadeCanvasPrefab);
-
-        // 開始時FadeIn
-        FadeManager.Instance.FadeIn();
+        base.Awake();
     }
 
+    protected override void Start()
+    {
+        base.Start();
+    }
 
     private void Update()
     {

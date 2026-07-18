@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 68af0cf86e09e0340945c7ab75a74ead, type: 3}
+  m_Name: Pensand
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterData
+  CharacterName: "\u307A\u3093\u3055\u3093\u3069"
+  CharacterImage: {fileID: 9217390253360298395, guid: 030ca230ac7fb95449e7dfb9887265ad, type: 3}
+  CharacterFullImage: {fileID: 2655069357808329478, guid: 60794061036c2c34bbf1123ec4be5236, type: 3}
+  Description: "\u3070\u304B"
