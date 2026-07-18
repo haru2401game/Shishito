@@ -15,6 +15,9 @@ public class GameTimer : MonoBehaviour
     //タイマーが動いてるかどうか
     private bool isTimerRunning = false;
 
+    //ゲームストッククラス
+    private GameStock gameStock;
+
     void Start()
     {
         //制限時間を経過時間にセット
@@ -22,6 +25,9 @@ public class GameTimer : MonoBehaviour
 
         //カウントダウンを開始
         isTimerRunning = true;
+
+        //GameStockを取得
+        gameStock = GetComponent<GameStock>();
 
         //デバッグの表示
         Debug.Log("カウントダウンを開始します{timeLimit}");
@@ -50,12 +56,36 @@ public class GameTimer : MonoBehaviour
             //タイマーを0に設定
             currentTimer = 0;
 
-            //falseに変更
-            isTimerRunning = false;
+            Debug.Log("終了!");
 
-            if (timerText != null) timerText.text = "0";
+            if (gameStock != null)
+            {
+                int playerWins = gameStock.GetPlayerWins();
+                int enemyWins = gameStock.GetEnemyWins();
 
-            Debug.Log("終了!!");
+                //プレイヤーのストックと敵のストックが同数の場合
+                if (playerWins == enemyWins)
+                {
+                    isTimerRunning = false;
+
+                    //サドンデスを表示
+                    if (timerText != null) timerText.text = "SUDDEN DEATH";
+                    gameStock.EnableSuddenDeath();
+                }
+
+                else if (playerWins > enemyWins)
+                {
+                    isTimerRunning = false;
+                    if (timerText != null) timerText.text = "PLAYER WIN";
+                    gameStock.ForceEndGame(true);
+                }
+                else
+                {
+                    isTimerRunning = false;
+                    if (timerText != null) timerText.text = "ENMY WIN";
+                    gameStock.ForceEndGame(false);
+                }
+            }
         }
     }
 }
