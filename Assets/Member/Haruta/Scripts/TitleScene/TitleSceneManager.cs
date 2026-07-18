@@ -6,18 +6,36 @@ public class TitleSceneManager : MonoBehaviour
     private GameObject m_fadeCanvasPrefab;
 
 
+    private bool m_isChangingScene;
+
+
     private void Awake()
     {
-        // SceneChangeManager生成
+        // Manager生成
         _ = SceneChangeManager.Instance;
 
-        // FadeManager生成
         FadeManager fadeManager = FadeManager.Instance;
 
-        // Fade用Canvas登録
+        // Fade登録
         fadeManager.Initialize(m_fadeCanvasPrefab);
 
-        // FadeIn開始
+        // 開始時FadeIn
         FadeManager.Instance.FadeIn();
+    }
+
+
+    private void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.Space) && !m_isChangingScene)
+        {
+            m_isChangingScene = true;
+
+            FadeManager.Instance.FadeOut(() =>
+            {
+                SceneChangeManager.Instance.ChangeScene(
+                    "CharacterSelectScene"
+                );
+            });
+        }
     }
 }

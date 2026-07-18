@@ -1,4 +1,5 @@
 using UnityEngine;
+using System;
 
 public class FadeManager : MonoBehaviour
 {
@@ -26,9 +27,14 @@ public class FadeManager : MonoBehaviour
     private GameObject m_fadeCanvasPrefab;
 
 
+    // フェード中フラグ
+    private bool m_isFading;
+
+    public bool IsFading => m_isFading;
+
+
     private void Awake()
     {
-        // 重複防止
         if (m_instance != null && m_instance != this)
         {
             Destroy(gameObject);
@@ -40,15 +46,13 @@ public class FadeManager : MonoBehaviour
         DontDestroyOnLoad(gameObject);
     }
 
+
     public void Initialize(GameObject fadeCanvasPrefab)
     {
         m_fadeCanvasPrefab = fadeCanvasPrefab;
     }
 
 
-    /// <summary>
-    /// FadeCanvas生成
-    /// </summary>
     private FadeImage CreateFadeCanvas()
     {
         if (m_fadeCanvasPrefab == null)
@@ -79,23 +83,37 @@ public class FadeManager : MonoBehaviour
     {
         FadeImage fadeImage = CreateFadeCanvas();
 
-        if (fadeImage != null)
+        if (fadeImage == null)
+            return;
+
+
+        m_isFading = true;
+
+        fadeImage.FadeIn(() =>
         {
-            fadeImage.FadeIn();
-        }
+            m_isFading = false;
+        });
     }
 
 
     /// <summary>
     /// FadeOut実行
     /// </summary>
-    public void FadeOut()
+    public void FadeOut(Action onComplete = null)
     {
         FadeImage fadeImage = CreateFadeCanvas();
 
-        if (fadeImage != null)
+        if (fadeImage == null)
+            return;
+
+
+        m_isFading = true;
+
+        fadeImage.FadeOut(() =>
         {
-            fadeImage.FadeOut();
-        }
+            m_isFading = false;
+
+            onComplete?.Invoke();
+        });
     }
 }
