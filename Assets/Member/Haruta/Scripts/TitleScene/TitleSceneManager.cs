@@ -16,5 +16,8 @@ public class TitleSceneManager : MonoBehaviour
 
         // Fade用Canvas登録
         fadeManager.Initialize(m_fadeCanvasPrefab);
+
+        // FadeIn開始
+        FadeManager.Instance.FadeIn();
     }
 }
