@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 4465457050489428048}
   - component: {fileID: 6821222160496263454}
   - component: {fileID: 6633050805364238937}
+  - component: {fileID: 6785147791137578187}
   m_Layer: 0
   m_Name: 2PRoot
   m_TagString: Untagged
@@ -79,6 +80,26 @@ MonoBehaviour:
   m_sObject: {fileID: 7281572310798057562}
   m_dObject: {fileID: 5790988338506046197}
   m_rotateSpeed: 540
+--- !u!114 &6785147791137578187
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 45906432594833744}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 29ef987153e904b42b0de9954f17113d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerSpriteRender
+  m_body: {fileID: 6705393638789869187}
+  m_head: {fileID: 6528337634069536077}
+  m_leftArmUp: {fileID: 6332851687395661389}
+  m_leftArmDown: {fileID: 364406080053455992}
+  m_rightArmUp: {fileID: 3860008893705381807}
+  m_rightArmDown: {fileID: 6960781030912802374}
+  m_leftLeg: {fileID: 4621515537058064678}
+  m_rightLeg: {fileID: 8777947768336595101}
 --- !u!1 &239814317628460921
 GameObject:
   m_ObjectHideFlags: 0
@@ -475,7 +496,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3094861582474748208}
   - component: {fileID: 364406080053455992}
-  - component: {fileID: 1771326033865789735}
+  - component: {fileID: 5598405434187901443}
   m_Layer: 0
   m_Name: 1PLeftUnderArm
   m_TagString: Untagged
@@ -557,7 +578,7 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!70 &1771326033865789735
+--- !u!70 &5598405434187901443
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -567,7 +588,7 @@ CapsuleCollider2D:
   m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
-  m_Material: {fileID: 6200000, guid: ad215a2fb2bcd6444b4e7a3a313a7a2c, type: 2}
+  m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -766,7 +787,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2607511966480299723}
   - component: {fileID: 6960781030912802374}
-  - component: {fileID: 1968439707060823540}
+  - component: {fileID: 6146889258036088017}
   m_Layer: 0
   m_Name: 1PRightUnderArm
   m_TagString: Untagged
@@ -848,7 +869,7 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!70 &1968439707060823540
+--- !u!70 &6146889258036088017
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -858,7 +879,7 @@ CapsuleCollider2D:
   m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
-  m_Material: {fileID: 6200000, guid: ad215a2fb2bcd6444b4e7a3a313a7a2c, type: 2}
+  m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
