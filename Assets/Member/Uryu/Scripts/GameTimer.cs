@@ -58,8 +58,10 @@ public class GameTimer : MonoBehaviour
 
             Debug.Log("終了!");
 
+            //ストックがnullじゃないなら
             if (gameStock != null)
             {
+                //ストック
                 int playerWins = gameStock.GetPlayerWins();
                 int enemyWins = gameStock.GetEnemyWins();
 
@@ -73,12 +75,14 @@ public class GameTimer : MonoBehaviour
                     gameStock.EnableSuddenDeath();
                 }
 
+                //プレイヤーがストックが多いなら
                 else if (playerWins > enemyWins)
                 {
                     isTimerRunning = false;
                     if (timerText != null) timerText.text = "PLAYER WIN";
                     gameStock.ForceEndGame(true);
                 }
+                //敵のストックが多いなら
                 else
                 {
                     isTimerRunning = false;

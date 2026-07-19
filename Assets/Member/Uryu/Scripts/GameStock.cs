@@ -120,15 +120,19 @@ public class GameStock : MonoBehaviour
     //勝者を確認する関数
     private void CheckWinner()
     {
+        //相手よりもストックが多いなら
         if (playerWins >= targetWin)
         {
+            //プレイヤーの勝利を通知
             isGameFinished = true;
             Debug.Log("ゲーム終了、プレイヤーの勝利");
             Time.timeScale = 0;
         }
 
+        //敵の勝利なら
         else if (enemyWins >= targetWin)
         {
+            //敵の勝利を通知
             isGameFinished = true;
             Debug.Log("ゲーム終了、敵の勝利");
             Time.timeScale = 0;
