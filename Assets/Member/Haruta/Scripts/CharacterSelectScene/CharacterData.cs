@@ -17,4 +17,13 @@ public class CharacterData : ScriptableObject
     // キャラクター説明
     [TextArea]
     public string Description;
+
+    public Sprite BodySprite;
+    public Sprite HeadSprite;
+    public Sprite LeftArmUpSprite;
+    public Sprite LeftArmDownSprite;
+    public Sprite RightArmUpSprite;
+    public Sprite RightArmDownSprite;
+    public Sprite LeftLegSprite;
+    public Sprite RightLegSprite;
 }

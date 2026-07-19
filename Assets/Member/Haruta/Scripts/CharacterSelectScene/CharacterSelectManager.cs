@@ -202,9 +202,15 @@ public class CharacterSelectSceneManager : SceneManagerBase
         {
             m_isSelectionLocked = true;
 
+            GameDataManager.Instance.Player1Character =
+                m_characterData[m_1PSelectIndex];
+
+            GameDataManager.Instance.Player2Character =
+                m_characterData[m_2PSelectIndex];
+
             FadeManager.Instance.FadeOut(() =>
             {
-                SceneChangeManager.Instance.ChangeScene("StageSelectScene");
+                SceneChangeManager.Instance.ChangeScene("GamePlayScene");
             });
         }
     }
