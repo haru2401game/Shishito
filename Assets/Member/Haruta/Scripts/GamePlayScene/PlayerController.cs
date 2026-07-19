@@ -2,55 +2,57 @@ using UnityEngine;
 
 public class PlayerController : MonoBehaviour
 {
-    // 1Pならtrue、2Pならfalse
     [SerializeField]
     private bool m_isPlayer1 = true;
 
-    // 各キーに対応するオブジェクト
-    [SerializeField] private GameObject m_wObject;
-    [SerializeField] private GameObject m_aObject;
-    [SerializeField] private GameObject m_sObject;
-    [SerializeField] private GameObject m_dObject;
+    [SerializeField] private HingeJoint2D m_wJoint;
+    [SerializeField] private HingeJoint2D m_aJoint;
+    [SerializeField] private HingeJoint2D m_sJoint;
+    [SerializeField] private HingeJoint2D m_dJoint;
 
-    // 回転速度（度/秒）
+    // 回転速度(deg/sec)
     [SerializeField]
-    private float m_rotateSpeed = 180.0f;
+    private float m_motorSpeed = 300.0f;
 
-    private void Update()
+    // モーターの強さ
+    [SerializeField]
+    private float m_maxMotorTorque = 10000.0f;
+
+    private void FixedUpdate()
     {
         if (m_isPlayer1)
         {
-            // WASD
-            RotateWhilePressed(KeyCode.W, m_wObject);
-            RotateWhilePressed(KeyCode.A, m_aObject);
-            RotateWhilePressed(KeyCode.S, m_sObject);
-            RotateWhilePressed(KeyCode.D, m_dObject);
+            RotateWhilePressed(KeyCode.W, m_wJoint);
+            RotateWhilePressed(KeyCode.A, m_aJoint);
+            RotateWhilePressed(KeyCode.S, m_sJoint);
+            RotateWhilePressed(KeyCode.D, m_dJoint);
         }
         else
         {
-            // 矢印キー
-            RotateWhilePressed(KeyCode.UpArrow, m_wObject);
-            RotateWhilePressed(KeyCode.LeftArrow, m_aObject);
-            RotateWhilePressed(KeyCode.DownArrow, m_sObject);
-            RotateWhilePressed(KeyCode.RightArrow, m_dObject);
+            RotateWhilePressed(KeyCode.UpArrow, m_wJoint);
+            RotateWhilePressed(KeyCode.LeftArrow, m_aJoint);
+            RotateWhilePressed(KeyCode.DownArrow, m_sJoint);
+            RotateWhilePressed(KeyCode.RightArrow, m_dJoint);
         }
     }
 
-    /// <summary>
-    /// キーが押されている間、オブジェクトを時計回りに回転させる
-    /// </summary>
-    private void RotateWhilePressed(KeyCode key, GameObject target)
+    private void RotateWhilePressed(KeyCode key, HingeJoint2D joint)
     {
-        if (target == null)
+        if (joint == null)
             return;
+
+        JointMotor2D motor = joint.motor;
+        motor.maxMotorTorque = m_maxMotorTorque;
 
         if (Input.GetKey(key))
         {
-            target.transform.Rotate(
-                0.0f,
-                0.0f,
-                -m_rotateSpeed * Time.deltaTime
-            );
+            motor.motorSpeed = -m_motorSpeed;   // 時計回り
+            joint.motor = motor;
+            joint.useMotor = true;
+        }
+        else
+        {
+            joint.useMotor = false;
         }
     }
 }
