@@ -24,7 +24,7 @@ public class GameTimer : MonoBehaviour
         currentTimer = timeLimit;
 
         //カウントダウンを開始
-        isTimerRunning = true;
+        isTimerRunning = false;
 
         //GameStockを取得
         gameStock = GetComponent<GameStock>();
@@ -32,6 +32,11 @@ public class GameTimer : MonoBehaviour
         //デバッグの表示
         Debug.Log("カウントダウンを開始します{timeLimit}");
 
+    }
+
+    public void StartTimer()
+    {
+        isTimerRunning = true;
     }
 
     // Update is called once per frame
