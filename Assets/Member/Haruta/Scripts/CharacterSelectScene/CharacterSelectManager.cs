@@ -66,6 +66,13 @@ public class CharacterSelectSceneManager : SceneManagerBase
     // キャラクター選択が確定したか
     private bool m_isSelectionLocked = false;
 
+    [SerializeField]
+    private AudioSource m_audioSource;
+
+    private AudioClip m_characterVoice;
+
+    public AudioClip CharacterVoice => m_characterVoice;
+
 
 
     protected override void Awake()
@@ -191,11 +198,22 @@ public class CharacterSelectSceneManager : SceneManagerBase
         {
             m_1PReadyImage.sprite =
                 m_isSelected[0] ? m_readySprite : m_notReadySprite;
+
+            // Readyになった瞬間だけ再生
+            if (m_isSelected[0])
+            {
+                PlayCharacterVoice(m_characterData[m_1PSelectIndex]);
+            }
         }
         else
         {
             m_2PReadyImage.sprite =
                 m_isSelected[1] ? m_readySprite : m_notReadySprite;
+
+            if (m_isSelected[1])
+            {
+                PlayCharacterVoice(m_characterData[m_2PSelectIndex]);
+            }
         }
 
         if (IsAllSelected())
@@ -213,6 +231,20 @@ public class CharacterSelectSceneManager : SceneManagerBase
                 SceneChangeManager.Instance.ChangeScene("GamePlayScene");
             });
         }
+    }
+
+    private void PlayCharacterVoice(CharacterData data)
+    {
+        if (m_audioSource == null)
+            return;
+
+        if (data == null)
+            return;
+
+        if (data.CharacterVoice == null)
+            return;
+
+        m_audioSource.PlayOneShot(data.CharacterVoice);
     }
 
     /// <summary>

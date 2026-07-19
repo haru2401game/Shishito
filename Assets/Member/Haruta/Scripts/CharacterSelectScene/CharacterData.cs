@@ -26,4 +26,6 @@ public class CharacterData : ScriptableObject
     public Sprite RightArmDownSprite;
     public Sprite LeftLegSprite;
     public Sprite RightLegSprite;
+
+    public AudioClip CharacterVoice;
 }

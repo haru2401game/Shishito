@@ -51,7 +51,7 @@ MonoBehaviour:
   m_aJoint: {fileID: 8088680708052130718}
   m_sJoint: {fileID: 7391499825244880914}
   m_dJoint: {fileID: 1986442202416262596}
-  m_motorSpeed: 1000
+  m_motorSpeed: 500
   m_maxMotorTorque: 100000
 --- !u!114 &6785147791137578187
 MonoBehaviour:

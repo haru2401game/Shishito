@@ -24,3 +24,4 @@ MonoBehaviour:
   RightArmDownSprite: {fileID: -3686224905511336194, guid: e4c06e2538f35ff45be910fc6397765a, type: 3}
   LeftLegSprite: {fileID: 6455013500223339040, guid: dde79b4dba89133408a69eb58809bbb5, type: 3}
   RightLegSprite: {fileID: 8723180470294442708, guid: 95720df42fcaab440bc23d1bd89492de, type: 3}
+  CharacterVoice: {fileID: 8300000, guid: fd5ea773b5222754e8f04075719b6a41, type: 3}

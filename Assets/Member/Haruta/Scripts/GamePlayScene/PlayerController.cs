@@ -18,6 +18,19 @@ public class PlayerController : MonoBehaviour
     [SerializeField]
     private float m_maxMotorTorque = 10000.0f;
 
+    private void Start()
+    {
+        Collider2D[] colliders = GetComponentsInChildren<Collider2D>();
+
+        for (int i = 0; i < colliders.Length; i++)
+        {
+            for (int j = i + 1; j < colliders.Length; j++)
+            {
+                Physics2D.IgnoreCollision(colliders[i], colliders[j]);
+            }
+        }
+    }
+
     private void FixedUpdate()
     {
         if (m_isPlayer1)
