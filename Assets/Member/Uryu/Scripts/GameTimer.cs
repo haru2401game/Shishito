@@ -91,7 +91,7 @@ public class GameTimer : MonoBehaviour
                 else
                 {
                     isTimerRunning = false;
-                    if (timerText != null) timerText.text = "ENMY WIN";
+                    if (timerText != null) timerText.text = "ENEMY WIN";
                     gameStock.ForceEndGame(false);
                 }
             }
