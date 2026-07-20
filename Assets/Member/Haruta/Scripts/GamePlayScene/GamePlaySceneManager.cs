@@ -2,6 +2,8 @@ using UnityEngine;
 
 public class GamePlaySceneManager : MonoBehaviour
 {
+    public static GamePlaySceneManager Instance { get; private set; }
+
     [Header("プレイヤープレハブ")]
     [SerializeField]
     private GameObject m_player1Prefab;
@@ -15,6 +17,11 @@ public class GamePlaySceneManager : MonoBehaviour
 
     [SerializeField]
     private Transform m_player2SpawnPoint;
+
+    private void Awake()
+    {
+        Instance = this;
+    }
 
     private void Start()
     {
@@ -64,4 +71,5 @@ public class GamePlaySceneManager : MonoBehaviour
             GameDataManager.Instance.Player2Character
         );
     }
+
 }

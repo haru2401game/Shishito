@@ -1,4 +1,6 @@
+using System.Collections.Generic;
 using UnityEngine;
+using System.Collections;
 
 public class BodyPart : MonoBehaviour
 {
@@ -29,6 +31,7 @@ public class BodyPart : MonoBehaviour
 
     private PlayerController m_player;
 
+
     private void Awake()
     {
         m_player = GetComponentInParent<PlayerController>();
@@ -42,15 +45,18 @@ public class BodyPart : MonoBehaviour
         if (m_isBroken)
             return;
 
+        //プレイヤーの頭に当たったらラウンドの終了・リスタート
         if (m_partType == PartType.Head)
         {
             Debug.Log("Head Hit!");
 
             // TODO : GameOver処理
+
+            StartCoroutine(KOSequence());
+
             return;
         }
-
-        m_isBroken = true;
+            m_isBroken = true;
         m_rotateSpeedMultiplier = 0.1f;
 
         foreach (SpriteRenderer renderer in m_spriteRenderers)
@@ -70,6 +76,32 @@ public class BodyPart : MonoBehaviour
                 m_partType
             );
         }
+    }
+
+    private IEnumerator KOSequence()
+    {
+        //ゲームの進みをスローにする
+        Time.timeScale = 0.2f;
+
+        yield return new WaitForSecondsRealtime(1.5f);
+
+        //進みを通常に戻す
+        Time.timeScale = 1.0f;
+
+        if (m_player == null)
+        {
+            m_player = GetComponentInParent<PlayerController>();
+        }
+
+        //勝者にストックを追加
+        if (GameStock.Instance != null && m_player != null)
+        {
+            GameStock.Instance.AddStock(m_player);
+        }
+
+        //ステージをリスタート
+        string currentSceneName = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
+        SceneChangeManager.Instance.ChangeScene(currentSceneName);
     }
 
     /// <summary>
