@@ -1,10 +1,16 @@
 using UnityEngine;
+using System.Collections;
 
 public class TitleSceneManager : SceneManagerBase
 {
     private bool m_isChangingScene;
 
     private static TitleSceneManager m_instance;
+
+    [SerializeField]
+    private AudioSource m_audioSource;
+    [SerializeField]
+    private AudioClip m_audioClip;
 
     public static TitleSceneManager Instance => m_instance;
 
@@ -31,13 +37,21 @@ public class TitleSceneManager : SceneManagerBase
         if (Input.GetKeyDown(KeyCode.Space) && !m_isChangingScene)
         {
             m_isChangingScene = true;
-
-            FadeManager.Instance.FadeOut(() =>
-            {
-                SceneChangeManager.Instance.ChangeScene(
-                    "CharacterSelectScene"
-                );
-            });
+            StartCoroutine(ChangeSceneCoroutine());
         }
+    }
+
+    private IEnumerator ChangeSceneCoroutine()
+    {
+        if (m_audioSource != null && m_audioClip != null)
+        {
+            m_audioSource.PlayOneShot(m_audioClip);
+            yield return new WaitForSeconds(m_audioClip.length);
+        }
+
+        FadeManager.Instance.FadeOut(() =>
+        {
+            SceneChangeManager.Instance.ChangeScene("CharacterSelectScene");
+        });
     }
 }
