@@ -42,10 +42,10 @@ public class GameStock : MonoBehaviour
     void Start()
     {
         //シーンをリスタートしたときに勝敗をロード
-        if (GameDataManager.Instance != null)
+        if (StockManager.Instance != null)
         {
-            playerWins = GameDataManager.Instance.Player1Wins;
-            enemyWins = GameDataManager.Instance.Player2Wins;
+            playerWins = StockManager.Instance.Player1Wins;
+            enemyWins = StockManager.Instance.Player2Wins;
         }
 
         //ストックUIの更新関数
@@ -188,10 +188,10 @@ public class GameStock : MonoBehaviour
 
     private void SyncDataManager()
     {
-        if (GameDataManager.Instance != null)
+        if (StockManager.Instance != null)
         {
-            GameDataManager.Instance.Player1Wins = playerWins;
-            GameDataManager.Instance.Player2Wins = enemyWins;
+            StockManager.Instance.Player1Wins = playerWins;
+            StockManager.Instance.Player2Wins = enemyWins;
         }
     }
 }
