@@ -34,4 +34,15 @@ public class CharacterData : ScriptableObject
     public Sprite RightArm;
     public Sprite LeftLeg;
     public Sprite RightLeg;
+
+    [SerializeField] private Sprite[] m_winAnimation1;
+    [SerializeField] private Sprite[] m_winAnimation2;
+
+    [SerializeField] private Sprite[] m_loseAnimation1;
+    [SerializeField] private Sprite[] m_loseAnimation2;
+
+    public Sprite[] WinAnimation1 => m_winAnimation1;
+    public Sprite[] WinAnimation2 => m_winAnimation2;
+    public Sprite[] LoseAnimation1 => m_loseAnimation1;
+    public Sprite[] LoseAnimation2 => m_loseAnimation2;
 }

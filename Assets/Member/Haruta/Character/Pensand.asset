@@ -30,3 +30,13 @@ MonoBehaviour:
   RightArm: {fileID: -6055448371783479211, guid: 20c386f6d7f1f4a4db3d8740e9ef9c4e, type: 3}
   LeftLeg: {fileID: -2682912387426414583, guid: ed1cb9f6bb8fb434b8cdb2483fa4df5c, type: 3}
   RightLeg: {fileID: -3841051890307073510, guid: f5749efed3da909458bdbc14784dbcc4, type: 3}
+  m_winAnimation1: []
+  m_winAnimation2:
+  - {fileID: -3116897430335942214, guid: d517075a18e099940bfb636893fa24c3, type: 3}
+  - {fileID: -3691368945735506536, guid: e5f5ef02b48ee7c4ab31734c99a9798f, type: 3}
+  m_loseAnimation1: []
+  m_loseAnimation2:
+  - {fileID: 8303976313742883211, guid: f0bc584dfee581a439c9c7d135fca71f, type: 3}
+  - {fileID: -5925970901016348313, guid: f40a738832a89c34fb4a2dfb7edd46f8, type: 3}
+  - {fileID: 7414239627845607024, guid: d3558fb3c460ab04692c02754499bc3d, type: 3}
+  - {fileID: -7930680590430054454, guid: 1b094ce07be795f40bf79906efa4a584, type: 3}
