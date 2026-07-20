@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class PlayerController : MonoBehaviour
@@ -27,6 +28,15 @@ public class PlayerController : MonoBehaviour
     [SerializeField]
     private float m_maxMotorTorque = 10000.0f;
 
+    private CharacterData m_characterData;
+
+    public CharacterData CharacterData => m_characterData;
+
+    public void SetCharacter(CharacterData data)
+    {
+        m_characterData = data;
+    }
+
     private void Start()
     {
         Collider2D[] colliders = GetComponentsInChildren<Collider2D>();
@@ -42,19 +52,22 @@ public class PlayerController : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if (m_isPlayer1)
+        if (!(BattleIntro.Instance.IsPlayingIntro))
         {
-            RotateWhilePressed(KeyCode.W, m_wJoint, m_wPart);
-            RotateWhilePressed(KeyCode.A, m_aJoint, m_aPart);
-            RotateWhilePressed(KeyCode.S, m_sJoint, m_sPart);
-            RotateWhilePressed(KeyCode.D, m_dJoint, m_dPart);
-        }
-        else
-        {
-            RotateWhilePressed(KeyCode.UpArrow, m_wJoint, m_wPart);
-            RotateWhilePressed(KeyCode.LeftArrow, m_aJoint, m_aPart);
-            RotateWhilePressed(KeyCode.DownArrow, m_sJoint, m_sPart);
-            RotateWhilePressed(KeyCode.RightArrow, m_dJoint, m_dPart);
+            if (m_isPlayer1)
+            {
+                RotateWhilePressed(KeyCode.W, m_wJoint, m_wPart);
+                RotateWhilePressed(KeyCode.A, m_aJoint, m_aPart);
+                RotateWhilePressed(KeyCode.S, m_sJoint, m_sPart);
+                RotateWhilePressed(KeyCode.D, m_dJoint, m_dPart);
+            }
+            else
+            {
+                RotateWhilePressed(KeyCode.UpArrow, m_wJoint, m_wPart);
+                RotateWhilePressed(KeyCode.LeftArrow, m_aJoint, m_aPart);
+                RotateWhilePressed(KeyCode.DownArrow, m_sJoint, m_sPart);
+                RotateWhilePressed(KeyCode.RightArrow, m_dJoint, m_dPart);
+            }
         }
     }
 
@@ -71,8 +84,16 @@ public class PlayerController : MonoBehaviour
 
         if (Input.GetKey(key))
         {
-            motor.motorSpeed =
-                -m_motorSpeed * part.RotateSpeedMultiplier;
+            if (m_isPlayer1)
+            {
+                motor.motorSpeed =
+                    m_motorSpeed * part.RotateSpeedMultiplier;
+            }
+            else
+            {
+                motor.motorSpeed =
+                    -m_motorSpeed * part.RotateSpeedMultiplier;
+            }
 
             joint.motor = motor;
             joint.useMotor = true;

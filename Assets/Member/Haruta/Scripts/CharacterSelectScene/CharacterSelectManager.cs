@@ -25,7 +25,7 @@ public class CharacterSelectSceneManager : SceneManagerBase
     private TMP_Text m_1PCharacterDescription;
 
     // 1Pが現在選択中のキャラクター番号
-    private int m_1PSelectIndex = 0;
+    private int m_1PSelectIndex = -1;
 
     // 2P表示用
     [SerializeField]
@@ -38,7 +38,7 @@ public class CharacterSelectSceneManager : SceneManagerBase
     private TMP_Text m_2PCharacterDescription;
 
     // 2Pが現在選択中のキャラクター番号
-    private int m_2PSelectIndex = 0;
+    private int m_2PSelectIndex = -1;
 
     [SerializeField]
     private RectTransform m_1PSelectFrame;
@@ -59,6 +59,10 @@ public class CharacterSelectSceneManager : SceneManagerBase
 
     [SerializeField]
     private Sprite m_readySprite;
+
+    [Header("未選択画像")]
+    [SerializeField] private Sprite m_1PNotSelectedCharacterImage;
+    [SerializeField] private Sprite m_2PNotSelectedCharacterImage;
 
     // プレイヤーごとの選択完了フラグ
     private bool[] m_isSelected = new bool[2];
@@ -96,22 +100,12 @@ public class CharacterSelectSceneManager : SceneManagerBase
         base.Start();
 
         InitializeCharacterIcons();
-        if (!m_isSelected[0])
-        {
-            m_1PReadyImage.sprite = m_notReadySprite;
-        }
-        else
-        {
-            m_1PReadyImage.sprite = m_readySprite;
-        }
-        if (!m_isSelected[1])
-        {
-            m_2PReadyImage.sprite = m_notReadySprite;
-        }
-        else
-        {
-            m_2PReadyImage.sprite = m_readySprite;
-        }
+
+        Update1PCharacterUI();
+        Update2PCharacterUI();
+
+        m_1PReadyImage.sprite = m_notReadySprite;
+        m_2PReadyImage.sprite = m_notReadySprite;
     }
 
     private void Update()
@@ -121,11 +115,13 @@ public class CharacterSelectSceneManager : SceneManagerBase
         {
             if (Input.GetKeyDown(KeyCode.A))
             {
-                m_1PSelectIndex--;
-
-                if (m_1PSelectIndex < 0)
+                if (m_1PSelectIndex == -1)
+                    m_1PSelectIndex = 0;
+                else
                 {
-                    m_1PSelectIndex = m_characterData.Length - 1;
+                    m_1PSelectIndex--;
+                    if (m_1PSelectIndex < 0)
+                        m_1PSelectIndex = m_characterData.Length - 1;
                 }
 
                 Update1PCharacterUI();
@@ -133,11 +129,13 @@ public class CharacterSelectSceneManager : SceneManagerBase
 
             if (Input.GetKeyDown(KeyCode.D))
             {
-                m_1PSelectIndex++;
-
-                if (m_1PSelectIndex >= m_characterData.Length)
+                if (m_1PSelectIndex == -1)
+                    m_1PSelectIndex = 1;
+                else
                 {
-                    m_1PSelectIndex = 0;
+                    m_1PSelectIndex--;
+                    if (m_1PSelectIndex < 0)
+                        m_1PSelectIndex = m_characterData.Length - 1;
                 }
 
                 Update1PCharacterUI();
@@ -150,22 +148,26 @@ public class CharacterSelectSceneManager : SceneManagerBase
         {
             if (Input.GetKeyDown(KeyCode.LeftArrow))
             {
-                m_2PSelectIndex--;
-
-                if (m_2PSelectIndex < 0)
+                if (m_2PSelectIndex == -1)
+                    m_2PSelectIndex = 0;
+                else
                 {
-                    m_2PSelectIndex = m_characterData.Length - 1;
+                    m_2PSelectIndex--;
+                    if (m_1PSelectIndex < 0)
+                        m_1PSelectIndex = m_characterData.Length - 1;
                 }
 
                 Update2PCharacterUI();
             }
             if (Input.GetKeyDown(KeyCode.RightArrow))
             {
-                m_2PSelectIndex++;
-
-                if (m_2PSelectIndex >= m_characterData.Length)
+                if (m_2PSelectIndex == -1)
+                    m_2PSelectIndex = 1;
+                else
                 {
-                    m_2PSelectIndex = 0;
+                    m_2PSelectIndex--;
+                    if (m_1PSelectIndex < 0)
+                        m_1PSelectIndex = m_characterData.Length - 1;
                 }
 
                 Update2PCharacterUI();
@@ -189,7 +191,10 @@ public class CharacterSelectSceneManager : SceneManagerBase
 
     private void ToggleSelect(int playerIndex)
     {
-        if (playerIndex < 0 || playerIndex >= m_isSelected.Length)
+        if (playerIndex == 0 && m_1PSelectIndex == -1)
+            return;
+
+        if (playerIndex == 1 && m_2PSelectIndex == -1)
             return;
 
         m_isSelected[playerIndex] = !m_isSelected[playerIndex];
@@ -280,21 +285,47 @@ public class CharacterSelectSceneManager : SceneManagerBase
     /// </summary>
     private void Update1PCharacterUI()
     {
+        if (m_1PSelectIndex < 0)
+        {
+            m_1PCharacterFullImage.sprite = m_1PNotSelectedCharacterImage;
+            m_1PCharacterName.text = "";
+            m_1PCharacterDescription.text = "";
+
+            m_1PSelectFrame.gameObject.SetActive(false);
+            return;
+        }
+
+        m_1PSelectFrame.gameObject.SetActive(true);
+
         CharacterData data = m_characterData[m_1PSelectIndex];
 
         m_1PCharacterFullImage.sprite = data.CharacterFullImage;
         m_1PCharacterName.text = data.CharacterName;
         m_1PCharacterDescription.text = data.Description;
-        m_1PSelectFrame.position = m_characterIcons[m_1PSelectIndex].rectTransform.position;
+        m_1PSelectFrame.position =
+            m_characterIcons[m_1PSelectIndex].rectTransform.position;
     }
 
     private void Update2PCharacterUI()
     {
+        if (m_2PSelectIndex < 0)
+        {
+            m_2PCharacterFullImage.sprite = m_2PNotSelectedCharacterImage;
+            m_2PCharacterName.text = "";
+            m_2PCharacterDescription.text = "";
+
+            m_2PSelectFrame.gameObject.SetActive(false);
+            return;
+        }
+
+        m_2PSelectFrame.gameObject.SetActive(true);
+
         CharacterData data = m_characterData[m_2PSelectIndex];
 
         m_2PCharacterFullImage.sprite = data.CharacterFullImage;
         m_2PCharacterName.text = data.CharacterName;
         m_2PCharacterDescription.text = data.Description;
-        m_2PSelectFrame.position = m_characterIcons[m_2PSelectIndex].rectTransform.position;
+        m_2PSelectFrame.position =
+            m_characterIcons[m_2PSelectIndex].rectTransform.position;
     }
 }

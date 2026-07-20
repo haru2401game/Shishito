@@ -18,25 +18,35 @@ MonoBehaviour:
   Description: "\u3070\u304B"
   BodySprite: {fileID: -6746907926271559944, guid: c26b6be4ad441494386222f33c7b01e9, type: 3}
   HeadSprite: {fileID: 9217390253360298395, guid: 030ca230ac7fb95449e7dfb9887265ad, type: 3}
+  HeadBroken: {fileID: 7177113426644215194, guid: 7b14773df03ff4e46b7a1f788d0a8174, type: 3}
   LeftArmUpSprite: {fileID: -3807211839650512441, guid: ab99f2c6f8dab1d4ab12c667429e02d4, type: 3}
   LeftArmDownSprite: {fileID: -7462053747135529949, guid: 270ff4dd6c7e1804dac26d99814b1bf3, type: 3}
   RightArmUpSprite: {fileID: 681725713848085343, guid: 24ccdb5094ba0fc48992e168ae494466, type: 3}
   RightArmDownSprite: {fileID: -2551752835696583311, guid: 0811c632b5a1344458222f2c91e4ee5e, type: 3}
   LeftLegSprite: {fileID: 4774590317029320885, guid: 93b6f6b9d45472d4baefbd38b535c93f, type: 3}
   RightLegSprite: {fileID: 7496159226306356906, guid: 89cbac5e8354cd04c9c4928c18bece80, type: 3}
-  CharacterVoice: {fileID: 8300000, guid: cd41540d8d139764c8a3d6b612758b2f, type: 3}
-  Head: {fileID: -6584773345212567863, guid: da3a4ca851e26354389e4c7ac6fb490d, type: 3}
-  LeftArm: {fileID: -2517202694843495543, guid: c11e01f61cf91d543acc4bf878c05a8d, type: 3}
-  RightArm: {fileID: -6055448371783479211, guid: 20c386f6d7f1f4a4db3d8740e9ef9c4e, type: 3}
-  LeftLeg: {fileID: -2682912387426414583, guid: ed1cb9f6bb8fb434b8cdb2483fa4df5c, type: 3}
-  RightLeg: {fileID: -3841051890307073510, guid: f5749efed3da909458bdbc14784dbcc4, type: 3}
+  CharacterVoice: {fileID: 8300000, guid: 45bc666c15116844d8134e8dd897b528, type: 3}
+  Head: {fileID: -6584773345212567863, guid: c685c3621486bc44dae8335ee37d0742, type: 3}
+  LeftArm: {fileID: -2517202694843495543, guid: 190a0302084f91b49a396d9c558d738a, type: 3}
+  RightArm: {fileID: -6055448371783479211, guid: 49901d0980ba10143bda66ac2081a27d, type: 3}
+  LeftLeg: {fileID: -2682912387426414583, guid: c1044fc92b5dba2429aa458369c4403e, type: 3}
+  RightLeg: {fileID: -3841051890307073510, guid: a987e73e075705643be06cbd1fba3533, type: 3}
   m_winAnimation1: []
   m_winAnimation2:
-  - {fileID: -3116897430335942214, guid: d517075a18e099940bfb636893fa24c3, type: 3}
-  - {fileID: -3691368945735506536, guid: e5f5ef02b48ee7c4ab31734c99a9798f, type: 3}
+  - {fileID: 21300000, guid: 891c51e2ff7d0424e85e8c35247648c1, type: 3}
+  - {fileID: 21300000, guid: e678047606178d845bf252ae0fa064c1, type: 3}
   m_loseAnimation1: []
   m_loseAnimation2:
-  - {fileID: 8303976313742883211, guid: f0bc584dfee581a439c9c7d135fca71f, type: 3}
-  - {fileID: -5925970901016348313, guid: f40a738832a89c34fb4a2dfb7edd46f8, type: 3}
-  - {fileID: 7414239627845607024, guid: d3558fb3c460ab04692c02754499bc3d, type: 3}
-  - {fileID: -7930680590430054454, guid: 1b094ce07be795f40bf79906efa4a584, type: 3}
+  - {fileID: 21300000, guid: 97b4d36cdc83de241a4cb3996eea3168, type: 3}
+  - {fileID: 21300000, guid: 23313d5e8ef3e934587f52ceb64f51b2, type: 3}
+  - {fileID: 21300000, guid: d79c7404c9b20fb4c89e22974600f997, type: 3}
+  - {fileID: 21300000, guid: 505b488356c9d0a42bd5b259cb926735, type: 3}
+  m_damageSE:
+  - {fileID: 8300000, guid: cfd932a4572bafa46b5abf0d65c15e12, type: 3}
+  - {fileID: 8300000, guid: 6cf1772584155354b801c3f3bfbef7de, type: 3}
+  m_winVoices:
+  - {fileID: 8300000, guid: 7bb03bd57ac9bed47830fc75b63983ad, type: 3}
+  - {fileID: 8300000, guid: 02a220cab2c68534ba0f5ab4f3fa0dce, type: 3}
+  m_loseVoices:
+  - {fileID: 8300000, guid: 2fea7c5e130defd46ab6803db332025e, type: 3}
+  - {fileID: 8300000, guid: 91fdc979bc953ac4dbdecb11d887f761, type: 3}

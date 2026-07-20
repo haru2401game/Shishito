@@ -20,6 +20,7 @@ public class CharacterData : ScriptableObject
 
     public Sprite BodySprite;
     public Sprite HeadSprite;
+    public Sprite HeadBroken;
     public Sprite LeftArmUpSprite;
     public Sprite LeftArmDownSprite;
     public Sprite RightArmUpSprite;
@@ -45,4 +46,18 @@ public class CharacterData : ScriptableObject
     public Sprite[] WinAnimation2 => m_winAnimation2;
     public Sprite[] LoseAnimation1 => m_loseAnimation1;
     public Sprite[] LoseAnimation2 => m_loseAnimation2;
+
+    [SerializeField]
+    private AudioClip[] m_damageSE;
+
+    public AudioClip[] DamageSE => m_damageSE;
+
+    [SerializeField]
+    private AudioClip[] m_winVoices;
+
+    [SerializeField]
+    private AudioClip[] m_loseVoices;
+
+    public AudioClip[] WinVoices => m_winVoices;
+    public AudioClip[] LoseVoices => m_loseVoices;
 }

@@ -31,6 +31,10 @@ public class BodyPart : MonoBehaviour
 
     private PlayerController m_player;
 
+    private AudioSource m_audioSource;
+
+    private bool m_isKOStarted = false;
+
 
     private void Awake()
     {
@@ -42,21 +46,38 @@ public class BodyPart : MonoBehaviour
     /// </summary>
     public void Damage()
     {
-        if (m_isBroken)
+        if (m_isBroken || GamePlaySceneManager.Instance.IsKO())
             return;
+
+        PlayDamageSE();
 
         //プレイヤーの頭に当たったらラウンドの終了・リスタート
         if (m_partType == PartType.Head)
         {
-            Debug.Log("Head Hit!");
+            if (m_isKOStarted)
+                return;
 
-            // TODO : GameOver処理
+            GamePlaySceneManager.Instance.SetKOState(true);
+            m_isKOStarted = true;
 
+            if (m_player != null)
+            {
+                CharacterData data = m_player.CharacterData;
+
+                if (data != null &&
+                    data.HeadBroken != null &&
+                    m_spriteRenderers.Length > 0)
+                {
+                    m_spriteRenderers[0].sprite = data.HeadBroken;
+                }
+            }
+
+            CameraEffect.Instance.Shake(1.0f, 0.2f);
             StartCoroutine(KOSequence());
 
             return;
         }
-            m_isBroken = true;
+        m_isBroken = true;
         m_rotateSpeedMultiplier = 0.1f;
 
         foreach (SpriteRenderer renderer in m_spriteRenderers)
@@ -78,8 +99,36 @@ public class BodyPart : MonoBehaviour
         }
     }
 
+    private void PlayDamageSE()
+    {
+        if (m_player == null)
+            return;
+
+        if (m_audioSource == null)
+            m_audioSource = m_player.GetComponent<AudioSource>();
+
+        if (m_audioSource == null)
+            return;
+
+        CharacterData data = m_player.CharacterData;
+
+        if (data == null || data.DamageSE == null || data.DamageSE.Length == 0)
+            return;
+
+        AudioClip clip = data.DamageSE[
+            Random.Range(0, data.DamageSE.Length)
+        ];
+
+        if (clip != null)
+        {
+            m_audioSource.PlayOneShot(clip);
+        }
+    }
+
     private IEnumerator KOSequence()
     {
+        GamePlaySceneManager.Instance.PlayKOSound();
+        GamePlaySceneManager.Instance.ShowKOImage();
         //ゲームの進みをスローにする
         Time.timeScale = 0.2f;
 
@@ -93,15 +142,34 @@ public class BodyPart : MonoBehaviour
             m_player = GetComponentInParent<PlayerController>();
         }
 
+        m_isKOStarted = false;
+
         //勝者にストックを追加
         if (GameStock.Instance != null && m_player != null)
         {
             GameStock.Instance.AddStock(m_player);
         }
 
-        //ステージをリスタート
-        string currentSceneName = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
-        SceneChangeManager.Instance.ChangeScene(currentSceneName);
+        if (StockManager.Instance.IsGameFinished())
+        {
+            if (StockManager.Instance.Player1Wins >= 3)
+            {
+                GameStock.Instance.ForceEndGame(true);
+            }
+            else
+            {
+                GameStock.Instance.ForceEndGame(false);
+            } 
+        }
+        else
+        {
+            GamePlaySceneManager.Instance.HideKOImage();
+            GamePlaySceneManager.Instance.SetKOState(false);
+            //ステージをリスタート
+            string currentSceneName = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
+            SceneChangeManager.Instance.ChangeScene(currentSceneName);
+        }
+
     }
 
     /// <summary>

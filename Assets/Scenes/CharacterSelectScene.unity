@@ -305,7 +305,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 2655069357808329478, guid: 60794061036c2c34bbf1123ec4be5236, type: 3}
+  m_Sprite: {fileID: 21300000, guid: a435c8a89704c644c93d16e58278cdbf, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -357,8 +357,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 90}
-  m_SizeDelta: {x: 0, y: -180}
+  m_AnchoredPosition: {x: 0, y: 50}
+  m_SizeDelta: {x: 0, y: -100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &137333742
 MonoBehaviour:
@@ -571,8 +571,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 90}
-  m_SizeDelta: {x: 0, y: -180}
+  m_AnchoredPosition: {x: 0, y: 50}
+  m_SizeDelta: {x: 0, y: -100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &189028147
 MonoBehaviour:
@@ -731,7 +731,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u3070\u304B"
+  m_text: "\u305B\u3064\u3081\u3044"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 12c27379b39e44346813b13ec333d516, type: 2}
   m_sharedMaterial: {fileID: 21254508783018724, guid: 12c27379b39e44346813b13ec333d516, type: 2}
@@ -1347,8 +1347,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 2655069357808329478, guid: 60794061036c2c34bbf1123ec4be5236, type: 3}
-  m_Type: 0
+  m_Sprite: {fileID: 21300000, guid: a3cf127ae2a95f043851b7fdc9de4895, type: 3}
+  m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -1402,7 +1402,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 165, y: 0}
-  m_SizeDelta: {x: 300, y: 300}
+  m_SizeDelta: {x: 300, y: 200}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &738939434
 MonoBehaviour:
@@ -1574,7 +1574,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 7089257196966970846, guid: d787dca0e3e06114abe3d4bad9e45d71, type: 3}
+  m_Sprite: {fileID: 7089257196966970846, guid: b6d4bfaa7f74d0b428b48e0ec28d5c0c, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1976,8 +1976,10 @@ MonoBehaviour:
   m_2PSelectFrame: {fileID: 1405602975}
   m_1PReadyImage: {fileID: 1149847847}
   m_2PReadyImage: {fileID: 1719973438}
-  m_notReadySprite: {fileID: 7089257196966970846, guid: d787dca0e3e06114abe3d4bad9e45d71, type: 3}
-  m_readySprite: {fileID: -7778653979571383916, guid: 17de301107304074b836c2f2fb8681f8, type: 3}
+  m_notReadySprite: {fileID: 7089257196966970846, guid: b6d4bfaa7f74d0b428b48e0ec28d5c0c, type: 3}
+  m_readySprite: {fileID: -7778653979571383916, guid: 4573a459bb4f4054d8efcdf35a191c7c, type: 3}
+  m_1PNotSelectedCharacterImage: {fileID: 21300000, guid: a3cf127ae2a95f043851b7fdc9de4895, type: 3}
+  m_2PNotSelectedCharacterImage: {fileID: 21300000, guid: a435c8a89704c644c93d16e58278cdbf, type: 3}
   m_audioSource: {fileID: 1446702707}
 --- !u!4 &1446702706
 Transform:
@@ -2148,7 +2150,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 7089257196966970846, guid: d787dca0e3e06114abe3d4bad9e45d71, type: 3}
+  m_Sprite: {fileID: 7089257196966970846, guid: b6d4bfaa7f74d0b428b48e0ec28d5c0c, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -2223,7 +2225,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u3070\u304B"
+  m_text: "\u305B\u3064\u3081\u3044"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 12c27379b39e44346813b13ec333d516, type: 2}
   m_sharedMaterial: {fileID: 21254508783018724, guid: 12c27379b39e44346813b13ec333d516, type: 2}
@@ -2490,7 +2492,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 165, y: 0}
-  m_SizeDelta: {x: 300, y: 300}
+  m_SizeDelta: {x: 300, y: 200}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1997690882
 MonoBehaviour:
