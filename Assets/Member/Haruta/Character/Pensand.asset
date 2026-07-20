@@ -25,3 +25,8 @@ MonoBehaviour:
   LeftLegSprite: {fileID: 4774590317029320885, guid: 93b6f6b9d45472d4baefbd38b535c93f, type: 3}
   RightLegSprite: {fileID: 7496159226306356906, guid: 89cbac5e8354cd04c9c4928c18bece80, type: 3}
   CharacterVoice: {fileID: 8300000, guid: cd41540d8d139764c8a3d6b612758b2f, type: 3}
+  Head: {fileID: -6584773345212567863, guid: da3a4ca851e26354389e4c7ac6fb490d, type: 3}
+  LeftArm: {fileID: -2517202694843495543, guid: c11e01f61cf91d543acc4bf878c05a8d, type: 3}
+  RightArm: {fileID: -6055448371783479211, guid: 20c386f6d7f1f4a4db3d8740e9ef9c4e, type: 3}
+  LeftLeg: {fileID: -2682912387426414583, guid: ed1cb9f6bb8fb434b8cdb2483fa4df5c, type: 3}
+  RightLeg: {fileID: -3841051890307073510, guid: f5749efed3da909458bdbc14784dbcc4, type: 3}

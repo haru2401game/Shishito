@@ -53,5 +53,15 @@ public class GamePlaySceneManager : MonoBehaviour
         player2Render.SetCharacter(
             GameDataManager.Instance.Player2Character
         );
+
+        BattleUIManager.Instance.SetPlayerCharacter(
+            0,
+            GameDataManager.Instance.Player1Character
+        );
+
+        BattleUIManager.Instance.SetPlayerCharacter(
+            1,
+            GameDataManager.Instance.Player2Character
+        );
     }
 }
