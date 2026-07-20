@@ -30,6 +30,26 @@ public class GameDataManager : MonoBehaviour
     /// </summary>
     public CharacterData Player2Character { get; set; }
 
+    /// <summary>
+    /// 勝者プレイヤー番号（0 or 1）
+    /// </summary>
+    public int WinnerPlayer { get; private set; }
+
+    /// <summary>
+    /// 勝者キャラクター
+    /// </summary>
+    public CharacterData WinnerCharacter { get; private set; }
+
+    /// <summary>
+    /// 敗者プレイヤー番号（0 or 1）
+    /// </summary>
+    public int LoserPlayer { get; private set; }
+
+    /// <summary>
+    /// 敗者キャラクター
+    /// </summary>
+    public CharacterData LoserCharacter { get; private set; }
+
     private void Awake()
     {
         if (m_instance != null && m_instance != this)
@@ -40,5 +60,21 @@ public class GameDataManager : MonoBehaviour
 
         m_instance = this;
         DontDestroyOnLoad(gameObject);
+    }
+
+    /// <summary>
+    /// 勝敗情報を保存
+    /// </summary>
+    public void SetResult(
+        int winnerPlayer,
+        CharacterData winnerCharacter,
+        int loserPlayer,
+        CharacterData loserCharacter)
+    {
+        WinnerPlayer = winnerPlayer;
+        WinnerCharacter = winnerCharacter;
+
+        LoserPlayer = loserPlayer;
+        LoserCharacter = loserCharacter;
     }
 }
