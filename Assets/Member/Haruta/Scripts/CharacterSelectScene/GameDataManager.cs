@@ -30,6 +30,9 @@ public class GameDataManager : MonoBehaviour
     /// </summary>
     public CharacterData Player2Character { get; set; }
 
+    public int Player1Wins { get; set; }
+    public int Player2Wins { get; set; }
+
     private void Awake()
     {
         if (m_instance != null && m_instance != this)
@@ -41,4 +44,14 @@ public class GameDataManager : MonoBehaviour
         m_instance = this;
         DontDestroyOnLoad(gameObject);
     }
+
+    /// <summary>
+    /// ゲーム完全終了時にリセットする関数
+    /// </summary>
+    public void ResetWins()
+    {
+        Player1Wins = 0;
+        Player2Wins = 0;
+    }
+
 }

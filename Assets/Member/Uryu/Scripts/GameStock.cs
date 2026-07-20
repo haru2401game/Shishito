@@ -5,6 +5,9 @@ using UnityEngine.UI;
 
 public class GameStock : MonoBehaviour
 {
+    //インスタンス化
+    public static GameStock Instance { get; private set; }
+
     [Tooltip("ストック")]
     [SerializeField] private int targetWin = 3;
 
@@ -22,10 +25,34 @@ public class GameStock : MonoBehaviour
     private bool isGameFinished = false;
     private bool isSuddenDeath = false;
 
+    public void Awake()
+    {
+        if (Instance == null)
+        {
+            Instance = this;
+        }
+        else if (Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+
+        }
+    }
+
     void Start()
     {
+        //シーンをリスタートしたときに勝敗をロード
+        if (GameDataManager.Instance != null)
+        {
+            playerWins = GameDataManager.Instance.Player1Wins;
+            enemyWins = GameDataManager.Instance.Player2Wins;
+        }
+
         //ストックUIの更新関数
         UpdateStockUI();
+
+        //ロードしたときどちらが勝利数に達しているかチェック
+        CheckWinner();
     }
 
     //プレイヤーの勝利を取得
@@ -49,48 +76,46 @@ public class GameStock : MonoBehaviour
         Time.timeScale = 0;
     }
 
-    void Update()
-    {
-        if (isGameFinished) return;
-
-
-        //プレイヤーのストックの増減
-
-        if (Keyboard.current.xKey.wasPressedThisFrame)
-        {
-            playerWins++;
-            Debug.Log("プレイヤーのストックを追加{playerWins} / {targetWin}");
-            UpdateStockUI();
-            CheckWinner();
-        }
-        else if(Keyboard.current.zKey.wasPressedThisFrame)
-        {
-            if (playerWins > 0)
-            {
-                playerWins--;
-                Debug.Log("プレイヤーのストックを減らす{playerWins} / {targetWin}");
-                UpdateStockUI();
-            }
-        }
-
-        //敵のストック
-        if (Keyboard.current.vKey.wasPressedThisFrame)
-        {
-            enemyWins++;
-            Debug.Log("敵のストックを追加{enemyWins} / {targetWins}");
-            UpdateStockUI();
-            CheckWinner();
-        }
-        else if (Keyboard.current.cKey.wasPressedThisFrame)
-        {
-            if (enemyWins > 0)
-            {
-                enemyWins--;
-                Debug.Log("敵のストックを減らす{enemyWins} / {targetWins}");
-                UpdateStockUI();
-            }
-        }
-    }
+    //void Update()
+    //{
+    //    if (isGameFinished) return;
+    //
+    //    //プレイヤーのストックの増減
+    //    if (Keyboard.current.xKey.wasPressedThisFrame)
+    //    {
+    //        playerWins++;
+    //        Debug.Log("プレイヤーのストックを追加{playerWins} / {targetWin}");
+    //        UpdateStockUI();
+    //        CheckWinner();
+    //    }
+    //    else if(Keyboard.current.zKey.wasPressedThisFrame)
+    //    {
+    //        if (playerWins > 0)
+    //        {
+    //            playerWins--;
+    //            Debug.Log("プレイヤーのストックを減らす{playerWins} / {targetWin}");
+    //            UpdateStockUI();
+    //        }
+    //    }
+    //
+    //    //敵のストック
+    //    if (Keyboard.current.vKey.wasPressedThisFrame)
+    //    {
+    //        enemyWins++;
+    //        Debug.Log("敵のストックを追加{enemyWins} / {targetWins}");
+    //        UpdateStockUI();
+    //        CheckWinner();
+    //    }
+    //    else if (Keyboard.current.cKey.wasPressedThisFrame)
+    //    {
+    //        if (enemyWins > 0)
+    //        {
+    //            enemyWins--;
+    //            Debug.Log("敵のストックを減らす{enemyWins} / {targetWins}");
+    //            UpdateStockUI();
+    //        }
+    //    }
+    //}
 
     //ストックUIの更新関数
     private void UpdateStockUI()
@@ -100,8 +125,7 @@ public class GameStock : MonoBehaviour
         {
             if (playerStockImages[i] != null)
             {
-                playerStockImages[i].enabled = (i < playerWins);
-
+                playerStockImages[i].enabled = (i<playerWins);
             }
         }
 
@@ -136,6 +160,38 @@ public class GameStock : MonoBehaviour
             isGameFinished = true;
             Debug.Log("ゲーム終了、敵の勝利");
             Time.timeScale = 0;
+        }
+    }
+
+    public void AddStock(PlayerController loser)
+    {
+        if (loser == null || isGameFinished) return;
+
+        if (loser.IsPlayer1)
+        {
+            enemyWins++;
+            Debug.Log("敵のストック追加");
+        }
+        else
+        {
+            playerWins++;
+            Debug.Log("プレイヤーのストック追加");
+        }
+
+        //勝敗をGameDataManagerへすぐ保存
+        SyncDataManager();
+
+        //UIの更新
+        UpdateStockUI();
+        CheckWinner();
+    }
+
+    private void SyncDataManager()
+    {
+        if (GameDataManager.Instance != null)
+        {
+            GameDataManager.Instance.Player1Wins = playerWins;
+            GameDataManager.Instance.Player2Wins = enemyWins;
         }
     }
 }

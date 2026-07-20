@@ -1814,8 +1814,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameStock
   targetWin: 3
-  playerStockImages: []
-  enemyStockImages: []
+  playerStockImages:
+  - {fileID: 1347866206}
+  - {fileID: 936451540}
+  - {fileID: 768748326}
+  enemyStockImages:
+  - {fileID: 311344579}
+  - {fileID: 1254759016}
+  - {fileID: 1302189000}
 --- !u!114 &1010392368
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1831,6 +1837,8 @@ MonoBehaviour:
   m_audioSource: {fileID: 1010392365}
   m_readyClip: {fileID: 8300000, guid: 20408a5ee8ad60a44ad5810b50afd840, type: 3}
   m_fightClip: {fileID: 8300000, guid: 68e32b55aaf06c843a3b357a4a80feae, type: 3}
+  m_readyUI: {fileID: 0}
+  m_fightUI: {fileID: 0}
   m_delayTiming: 1
 --- !u!114 &1010392369
 MonoBehaviour:
