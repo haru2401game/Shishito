@@ -1,81 +1,77 @@
-using UnityEngine;
 using System.Collections;
+using UnityEngine;
 using UnityEngine.UI;
 
 public class BattleIntro : MonoBehaviour
 {
+    public static BattleIntro Instance { get; private set; }
+
     [SerializeField] private AudioSource m_audioSource;
     [SerializeField] private AudioClip m_readyClip;
     [SerializeField] private AudioClip m_fightClip;
 
     [SerializeField] private Image m_readyUI;
-    
     [SerializeField] private Image m_fightUI;
 
     [SerializeField] private float m_delayTiming = 1.0f;
 
+    // イントロ再生中か
+    private bool m_isPlayingIntro = false;
 
+    /// <summary>
+    /// イントロ再生中か
+    /// </summary>
+    public bool IsPlayingIntro => m_isPlayingIntro;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Awake()
+    {
+        Instance = this;
+    }
     void Start()
     {
-        if (m_readyUI != null) m_readyUI.enabled = false;
-        if (m_fightUI != null) m_fightUI.enabled = false;
+        if (m_readyUI != null) m_readyUI.gameObject.SetActive(false);
+        if (m_fightUI != null) m_fightUI.gameObject.SetActive(false);
 
         StartCoroutine(PlayIntroSequence());
     }
 
     private IEnumerator PlayIntroSequence()
     {
-        if (m_audioSource ==null)
+        m_isPlayingIntro = true;
+
+        if (m_audioSource == null)
         {
-            Debug.Log("AudioSourcesが設定されていません");
+            Debug.Log("AudioSourceが設定されていません");
+            m_isPlayingIntro = false;
             yield break;
-        }
-
-        if (m_readyUI != null)
-        {
-            m_readyUI.enabled = true;
-
-        }
-
-        if (m_readyClip != null)
-        {
-            m_audioSource.PlayOneShot(m_readyClip);
         }
 
         yield return new WaitForSeconds(m_delayTiming);
 
-        //レディUIを非表示にする
-        if (m_readyUI != null){ m_readyUI.enabled = false; }
+        m_readyUI.gameObject.SetActive(true);
 
-        //ファイトUIを表示させる
-        if (m_fightUI != null) { m_fightUI.enabled = true; }
+        if (m_readyClip != null)
+            m_audioSource.PlayOneShot(m_readyClip);
 
-        //ファイトの音声を流す
-        if (m_fightClip != null) { m_audioSource.PlayOneShot(m_fightClip); }
+        yield return new WaitForSeconds(m_delayTiming);
+
+        m_readyUI.gameObject.SetActive(false);
+        m_fightUI.gameObject.SetActive(true);
+        CameraEffect.Instance.Shake(0.2f, 0.05f);
+
+        if (m_fightClip != null)
+            m_audioSource.PlayOneShot(m_fightClip);
 
         GameTimer timer = GetComponent<GameTimer>();
 
         if (timer != null)
-        {
-            //時間経過を開始
             timer.StartTimer();
-        }
 
-        if (m_fightClip != null)
-        {
-            yield return new WaitForSeconds(1.0f);
-            //yield return new WaitForSeconds(m_fightClip.length);
-        }
-       
-            
-        
+        yield return new WaitForSeconds(1.0f);
 
-        //非表示にする
-        if (m_fightUI != null)
-        {
-            m_fightUI.enabled = false;
-        }
+        m_fightUI.gameObject.SetActive(false);
+
+        // イントロ終了
+        m_isPlayingIntro = false;
     }
 }

@@ -18,23 +18,46 @@ MonoBehaviour:
   Description: "\u3042\u307B"
   BodySprite: {fileID: -7448536950726915825, guid: bde946b5a8e86524a93851fa88404ee1, type: 3}
   HeadSprite: {fileID: 276649962323472094, guid: f0cce362bef7cce41999967d8edababb, type: 3}
+  HeadBroken: {fileID: 1077310602887983043, guid: 53efb9c5f6ab5fe458b5f0354e3b64b4, type: 3}
   LeftArmUpSprite: {fileID: 4369253111814197578, guid: d6062d4a3cd819e4abb26fd13d8e1278, type: 3}
   LeftArmDownSprite: {fileID: 7082751392832830397, guid: 049b21788bfcc814aa19be4fe9405386, type: 3}
   RightArmUpSprite: {fileID: 7679443399124941991, guid: c641ef471f12966428e85524ea92fe0a, type: 3}
   RightArmDownSprite: {fileID: -3686224905511336194, guid: e4c06e2538f35ff45be910fc6397765a, type: 3}
   LeftLegSprite: {fileID: 6455013500223339040, guid: dde79b4dba89133408a69eb58809bbb5, type: 3}
   RightLegSprite: {fileID: 8723180470294442708, guid: 95720df42fcaab440bc23d1bd89492de, type: 3}
-  CharacterVoice: {fileID: 8300000, guid: fd5ea773b5222754e8f04075719b6a41, type: 3}
-  Head: {fileID: -3721035900973517630, guid: 9424003399a536945bfb403329b9eed8, type: 3}
-  LeftArm: {fileID: -6605528188987906186, guid: 7affb79c676583145a9e9e3cbc53e134, type: 3}
-  RightArm: {fileID: 7913743060952408489, guid: e8b551793b68dd64f9f33254786c1661, type: 3}
-  LeftLeg: {fileID: -6153426033767245361, guid: a243ccdff51eac44094c4102e3188deb, type: 3}
-  RightLeg: {fileID: -4457983875838366155, guid: e1008c10c7a052a4aab8157bfec238c9, type: 3}
+  CharacterVoice: {fileID: 8300000, guid: 7d1d622ff20d6bd4aaa645a4a7ed1a07, type: 3}
+  Head: {fileID: -3721035900973517630, guid: 058f8f6b5a10b534ca196b3444313cde, type: 3}
+  LeftArm: {fileID: -6605528188987906186, guid: bb5d057dc7c49e2438e00e130ae9feb6, type: 3}
+  RightArm: {fileID: 7913743060952408489, guid: 27cf089832bd59642beffb0af718da9d, type: 3}
+  LeftLeg: {fileID: -6153426033767245361, guid: 21dee5365fb80bd4aa12bbf52e7c2606, type: 3}
+  RightLeg: {fileID: -4457983875838366155, guid: 8e8a7624ee553904ca63d609f105d528, type: 3}
   m_winAnimation1: []
   m_winAnimation2:
-  - {fileID: 3242447971619430035, guid: a8cbf949d89149a42aa685e3e0bfd5ca, type: 3}
-  - {fileID: 3487904231574848337, guid: 8cf3cf8abae3a5d489644a598eb878ef, type: 3}
-  m_loseAnimation1: []
+  - {fileID: 21300000, guid: a8cbf949d89149a42aa685e3e0bfd5ca, type: 3}
+  - {fileID: 21300000, guid: 8cf3cf8abae3a5d489644a598eb878ef, type: 3}
+  m_loseAnimation1:
+  - {fileID: 21300000, guid: b7b03adfb91f8524ca983dd63a9d0265, type: 3}
+  - {fileID: 21300000, guid: 4b57cbecca9123744b75c0708ad9bf54, type: 3}
+  - {fileID: 21300000, guid: 53722b7e3fbc45c40bf66384bd033041, type: 3}
+  - {fileID: 21300000, guid: 8d2bff816f4a8504685f7f6778be31be, type: 3}
+  - {fileID: 21300000, guid: 6f3fef9e07731a3439c16f9103fe6c84, type: 3}
+  - {fileID: 21300000, guid: 45ee58c682b239f4284c7eab369dbe92, type: 3}
+  - {fileID: 21300000, guid: 097ccb14c0f824f4cba4fc7dd6de16bb, type: 3}
+  - {fileID: 21300000, guid: 74b2c866a51e96b43ba591c3ba1daa1d, type: 3}
+  - {fileID: 21300000, guid: 9f1d465166edf574a9c5a30e995eb9f4, type: 3}
+  - {fileID: 21300000, guid: c895fedeadf79fa4e873f026426e7cc3, type: 3}
+  - {fileID: 21300000, guid: be5fbddc6bf71f54d9fbf748c0bd1b5d, type: 3}
+  - {fileID: 21300000, guid: 69f8f825cb2415146ba36ce630f4b740, type: 3}
+  - {fileID: 21300000, guid: 42ec951dd8b14d84d8d4e29b5f4d4960, type: 3}
   m_loseAnimation2:
-  - {fileID: -5361924425864292276, guid: d17443ec7e2d4dc41b09d1d3d5d7ee66, type: 3}
-  - {fileID: 3885849141827462659, guid: 17ae93b37b5966844b76131e14541bcd, type: 3}
+  - {fileID: 21300000, guid: 04267bca5b2fd5649b99d570a49863e3, type: 3}
+  - {fileID: 21300000, guid: ab5b876c8520da8408ec757a8b80311a, type: 3}
+  m_damageSE:
+  - {fileID: 8300000, guid: 400bbaf082f0a544b9dcec63e73bdfe7, type: 3}
+  - {fileID: 8300000, guid: 04af70be1ba1cc1428e614509a506d8c, type: 3}
+  m_winVoices:
+  - {fileID: 8300000, guid: 904f4d7c2829fe546b9933bdd76cc1c9, type: 3}
+  - {fileID: 8300000, guid: 195ce7d0a1f8fdf4ba877129f201f270, type: 3}
+  m_loseVoices:
+  - {fileID: 8300000, guid: 730b8716ec999c14985b96b2fd59bfb4, type: 3}
+  - {fileID: 8300000, guid: f1fdb34b9427278449219b5488e2f07b, type: 3}

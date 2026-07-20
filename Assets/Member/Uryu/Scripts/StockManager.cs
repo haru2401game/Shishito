@@ -35,6 +35,11 @@ public class StockManager : MonoBehaviour
         DontDestroyOnLoad(gameObject);
     }
 
+    public bool IsGameFinished()
+    {
+        return Player1Wins >= 3 || Player2Wins >= 3;
+    }
+
     /// <summary>
     /// 全体のリセット
     /// </summary>

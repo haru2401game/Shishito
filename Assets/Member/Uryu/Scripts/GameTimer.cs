@@ -66,34 +66,13 @@ public class GameTimer : MonoBehaviour
             //ストックがnullじゃないなら
             if (gameStock != null)
             {
-                //ストック
-                int playerWins = gameStock.GetPlayerWins();
-                int enemyWins = gameStock.GetEnemyWins();
 
-                //プレイヤーのストックと敵のストックが同数の場合
-                if (playerWins == enemyWins)
-                {
-                    isTimerRunning = false;
+                isTimerRunning = false;
 
-                    //サドンデスを表示
-                    if (timerText != null) timerText.text = "SUDDEN DEATH";
-                    gameStock.EnableSuddenDeath();
-                }
-
-                //プレイヤーがストックが多いなら
-                else if (playerWins > enemyWins)
-                {
-                    isTimerRunning = false;
-                    if (timerText != null) timerText.text = "PLAYER WIN";
-                    gameStock.ForceEndGame(true);
-                }
-                //敵のストックが多いなら
-                else
-                {
-                    isTimerRunning = false;
-                    if (timerText != null) timerText.text = "ENEMY WIN";
-                    gameStock.ForceEndGame(false);
-                }
+                //サドンデスを表示
+                if (timerText != null) timerText.text = "SUDDEN DEATH";
+                gameStock.EnableSuddenDeath();
+              
             }
         }
     }
