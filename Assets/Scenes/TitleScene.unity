@@ -708,6 +708,7 @@ GameObject:
   - component: {fileID: 1498801251}
   - component: {fileID: 1498801253}
   - component: {fileID: 1498801252}
+  - component: {fileID: 1498801254}
   m_Layer: 5
   m_Name: TiltleLogo
   m_TagString: Untagged
@@ -772,6 +773,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1498801250}
   m_CullTransparentMesh: 1
+--- !u!114 &1498801254
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1498801250}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 590ba28b5ac74bc4f96181bca2a3d9d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LogoMover
+  m_moveRange: 20
+  m_moveSpeed: 2
 --- !u!1 &1551657238
 GameObject:
   m_ObjectHideFlags: 0

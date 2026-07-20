@@ -258,7 +258,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 397328375502673267, guid: f5e125237551f6a42bea650df1a960e4, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -617,6 +617,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 741fcf223637ce24e99dad4fbaa10ae5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ResultSceneManager
+  m_fadeCanvasPrefab: {fileID: 1514737925286443244, guid: 784a8ed80f2dbc6469333e232a372e58, type: 3}
   m_winnerImage: {fileID: 1794113584}
   m_loserImage: {fileID: 1549111774}
   m_winImage: {fileID: 1486762809}
@@ -634,6 +635,7 @@ GameObject:
   - component: {fileID: 1486762808}
   - component: {fileID: 1486762810}
   - component: {fileID: 1486762809}
+  - component: {fileID: 1486762811}
   m_Layer: 5
   m_Name: WinnerImage
   m_TagString: Untagged
@@ -698,6 +700,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1486762807}
   m_CullTransparentMesh: 1
+--- !u!114 &1486762811
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1486762807}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 590ba28b5ac74bc4f96181bca2a3d9d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LogoMover
+  m_moveRange: 10
+  m_moveSpeed: 4
 --- !u!1 &1549111772
 GameObject:
   m_ObjectHideFlags: 0
@@ -909,8 +925,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -480, y: -50}
-  m_SizeDelta: {x: -1360, y: -100}
+  m_AnchoredPosition: {x: -572, y: -181}
+  m_SizeDelta: {x: -1507.3583, y: -449.9763}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1794113584
 MonoBehaviour:
