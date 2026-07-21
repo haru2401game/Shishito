@@ -48,8 +48,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   m_isPlayer1: 0
   m_characterRoot: {fileID: 2336052509275996266}
-  m_motorSpeed: 1000
-  m_maxMotorTorque: 100000
+  m_maxMotorTorque: 500000
 --- !u!82 &-1830023017037600770
 AudioSource:
   m_ObjectHideFlags: 0

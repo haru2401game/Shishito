@@ -11,9 +11,6 @@ public class PlayerController : MonoBehaviour
     public bool IsPlayer1 => m_isPlayer1;
 
     [SerializeField]
-    private float m_motorSpeed = 300.0f;
-
-    [SerializeField]
     private float m_maxMotorTorque = 10000.0f;
 
     private CharacterData m_characterData;
@@ -52,7 +49,7 @@ public class PlayerController : MonoBehaviour
         {
             part.Rotate(
                 m_isPlayer1,
-                m_motorSpeed,
+                m_characterData.MotorSpeed,
                 m_maxMotorTorque);
         }
     }

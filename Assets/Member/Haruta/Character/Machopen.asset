@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 68af0cf86e09e0340945c7ab75a74ead, type: 3}
+  m_Name: Machopen
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterData
+  CharacterName: "\u307E\u3063\u3061\u3087\u307A\u3093"
+  CharacterImage: {fileID: -6609772023046768447, guid: 20b9080919393ac45bad791daf6f740c, type: 3}
+  CharacterFullImage: {fileID: -5444406064500046534, guid: ccdf0d92bfed4e843bfc16e911478bff, type: 3}
+  Description: "\u3067\u304B\u3044\n\u91CD\u3044"
+  HeadBroken: {fileID: -3999703898222792227, guid: dd1e7eaa9cba1b1498a40db8dc1ebee7, type: 3}
+  CharacterVoice: {fileID: 0}
+  Head: {fileID: 812604676196614572, guid: 401f663521fbc9d429904f50e6893ce1, type: 3}
+  LeftArm: {fileID: -6832019966113484382, guid: fd88751ec71e6ca4d94e3d27828fe23b, type: 3}
+  RightArm: {fileID: 492062582397172502, guid: 8e375cfef9fa84446bb7069a76f1bd17, type: 3}
+  LeftLeg: {fileID: 5054923316393700901, guid: 63eef2ad5933edc49a82fe98421fa184, type: 3}
+  RightLeg: {fileID: -6790648826278839248, guid: 9b91fd9f48289b34dad55eadbe0ee227, type: 3}
+  m_winAnimation1: []
+  m_winAnimation2:
+  - {fileID: 21300000, guid: 1f7962f193e40ca46a19c6cced563dc4, type: 3}
+  - {fileID: 21300000, guid: f2b1c17348bf3a344bd3ab5a14c46693, type: 3}
+  m_loseAnimation1: []
+  m_loseAnimation2:
+  - {fileID: 21300000, guid: da0adab3588e02b4bb9717313efc21a4, type: 3}
+  - {fileID: 21300000, guid: 74579d20b4cd9d244a0fbe7338cc319f, type: 3}
+  m_damageSE:
+  - {fileID: 8300000, guid: 400bbaf082f0a544b9dcec63e73bdfe7, type: 3}
+  - {fileID: 8300000, guid: 04af70be1ba1cc1428e614509a506d8c, type: 3}
+  m_winVoices:
+  - {fileID: 8300000, guid: 904f4d7c2829fe546b9933bdd76cc1c9, type: 3}
+  - {fileID: 8300000, guid: 195ce7d0a1f8fdf4ba877129f201f270, type: 3}
+  m_loseVoices:
+  - {fileID: 8300000, guid: 730b8716ec999c14985b96b2fd59bfb4, type: 3}
+  - {fileID: 8300000, guid: f1fdb34b9427278449219b5488e2f07b, type: 3}
+  m_characterPrefab: {fileID: 2726108081336075816, guid: a1bd6dc4d87d11d4ab49e6efbf04b296, type: 3}
+  m_motorSpeed: 1000

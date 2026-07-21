@@ -15,7 +15,7 @@ MonoBehaviour:
   CharacterName: "\u307A\u3093\u3053"
   CharacterImage: {fileID: -8583928427192898827, guid: 5636eee98804ce2418c1fc1fd2e2bf51, type: 3}
   CharacterFullImage: {fileID: 7689237265922700402, guid: 20a7259a0af598d43bd1399ccfd46bd3, type: 3}
-  Description: "\u307E\u306C\u3051"
+  Description: "\u5C0F\u3055\u304F\u3066\n\u8EFD\u3044"
   HeadBroken: {fileID: 7472836953402108968, guid: 86eec52f0b23d6840a5d532fa5720092, type: 3}
   CharacterVoice: {fileID: 8300000, guid: 45bc666c15116844d8134e8dd897b528, type: 3}
   Head: {fileID: 8841554570389039263, guid: b61c3918dcf55d24e8172568178ab60c, type: 3}
@@ -41,3 +41,4 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 2fea7c5e130defd46ab6803db332025e, type: 3}
   - {fileID: 8300000, guid: 91fdc979bc953ac4dbdecb11d887f761, type: 3}
   m_characterPrefab: {fileID: 9112437863766652906, guid: 0d41fc232e91a7e43b9546cb9387f115, type: 3}
+  m_motorSpeed: 5000

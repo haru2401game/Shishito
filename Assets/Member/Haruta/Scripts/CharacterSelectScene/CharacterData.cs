@@ -57,4 +57,9 @@ public class CharacterData : ScriptableObject
     private GameObject m_characterPrefab;
 
     public GameObject CharacterPrefab => m_characterPrefab;
+
+    [SerializeField]
+    private float m_motorSpeed = 300.0f;
+
+    public float MotorSpeed => m_motorSpeed;
 }
