@@ -13,24 +13,24 @@ MonoBehaviour:
   m_Name: Penko
   m_EditorClassIdentifier: Assembly-CSharp::CharacterData
   CharacterName: "\u307A\u3093\u3053"
-  CharacterImage: {fileID: 9217390253360298395, guid: 030ca230ac7fb95449e7dfb9887265ad, type: 3}
-  CharacterFullImage: {fileID: 2655069357808329478, guid: 60794061036c2c34bbf1123ec4be5236, type: 3}
+  CharacterImage: {fileID: -1912864707201052876, guid: 089e9a7025c104e4c8a0b3ed2296bee4, type: 3}
+  CharacterFullImage: {fileID: 7689237265922700402, guid: 20a7259a0af598d43bd1399ccfd46bd3, type: 3}
   Description: "\u307E\u306C\u3051"
-  BodySprite: {fileID: -6746907926271559944, guid: c26b6be4ad441494386222f33c7b01e9, type: 3}
-  HeadSprite: {fileID: 9217390253360298395, guid: 030ca230ac7fb95449e7dfb9887265ad, type: 3}
-  HeadBroken: {fileID: 7177113426644215194, guid: 7b14773df03ff4e46b7a1f788d0a8174, type: 3}
-  LeftArmUpSprite: {fileID: -3807211839650512441, guid: ab99f2c6f8dab1d4ab12c667429e02d4, type: 3}
-  LeftArmDownSprite: {fileID: -7462053747135529949, guid: 270ff4dd6c7e1804dac26d99814b1bf3, type: 3}
-  RightArmUpSprite: {fileID: 681725713848085343, guid: 24ccdb5094ba0fc48992e168ae494466, type: 3}
-  RightArmDownSprite: {fileID: -2551752835696583311, guid: 0811c632b5a1344458222f2c91e4ee5e, type: 3}
-  LeftLegSprite: {fileID: 4774590317029320885, guid: 93b6f6b9d45472d4baefbd38b535c93f, type: 3}
-  RightLegSprite: {fileID: 7496159226306356906, guid: 89cbac5e8354cd04c9c4928c18bece80, type: 3}
+  BodySprite: {fileID: 53829586217202799, guid: 118c9a1aef4cc0e42b44de3672de5d8c, type: 3}
+  HeadSprite: {fileID: -1912864707201052876, guid: 089e9a7025c104e4c8a0b3ed2296bee4, type: 3}
+  HeadBroken: {fileID: 7472836953402108968, guid: 86eec52f0b23d6840a5d532fa5720092, type: 3}
+  LeftArmUpSprite: {fileID: 2439857056115847938, guid: 24d656f15ad89f145a91778e11e16667, type: 3}
+  LeftArmDownSprite: {fileID: 8720890673771304773, guid: a0cab43a7bfb7bc44b5473de52043b69, type: 3}
+  RightArmUpSprite: {fileID: 7260371865050462639, guid: 303a5231428b9db47b30cb13f2f3cc97, type: 3}
+  RightArmDownSprite: {fileID: -299771551525127762, guid: 8fd6ed001eb8c5445bb95fd9eaebe241, type: 3}
+  LeftLegSprite: {fileID: -4487128012561428087, guid: f09de480661349d4dafb61c5f810c50f, type: 3}
+  RightLegSprite: {fileID: -2398413124498366181, guid: 4514058e2d82ad241b8b0db97762ad18, type: 3}
   CharacterVoice: {fileID: 8300000, guid: 45bc666c15116844d8134e8dd897b528, type: 3}
-  Head: {fileID: -6584773345212567863, guid: c685c3621486bc44dae8335ee37d0742, type: 3}
-  LeftArm: {fileID: -2517202694843495543, guid: 190a0302084f91b49a396d9c558d738a, type: 3}
-  RightArm: {fileID: -6055448371783479211, guid: 49901d0980ba10143bda66ac2081a27d, type: 3}
-  LeftLeg: {fileID: -2682912387426414583, guid: c1044fc92b5dba2429aa458369c4403e, type: 3}
-  RightLeg: {fileID: -3841051890307073510, guid: a987e73e075705643be06cbd1fba3533, type: 3}
+  Head: {fileID: 8841554570389039263, guid: b61c3918dcf55d24e8172568178ab60c, type: 3}
+  LeftArm: {fileID: 5174438202384283728, guid: 4dae2228c6a0bcf448f189c413edadc3, type: 3}
+  RightArm: {fileID: -989310302897340174, guid: f2f6eae362b9f6142a4e8f14f7c99839, type: 3}
+  LeftLeg: {fileID: -5322257268513074243, guid: 00b6468967e6d4940b80ea4d953c899d, type: 3}
+  RightLeg: {fileID: 9021537834924375342, guid: d33e346173b983c4b847cc1e3111cf8b, type: 3}
   m_winAnimation1: []
   m_winAnimation2:
   - {fileID: 21300000, guid: 891c51e2ff7d0424e85e8c35247648c1, type: 3}
