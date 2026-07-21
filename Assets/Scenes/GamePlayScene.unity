@@ -1783,7 +1783,7 @@ MonoBehaviour:
   m_player1SpawnPoint: {fileID: 765499385}
   m_player2SpawnPoint: {fileID: 638705144}
   m_audioSource: {fileID: 1010392365}
-  m_koSE: {fileID: 8300000, guid: 4775324691f7811468bf8647ef857cfd, type: 3}
+  m_koSE: {fileID: 8300000, guid: d3177c78c34de4a43b82e8732b343b69, type: 3}
   m_koImage: {fileID: 1301704348}
 --- !u!82 &1010392365
 AudioSource:

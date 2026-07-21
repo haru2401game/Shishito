@@ -13,6 +13,15 @@ public class BodyPart : MonoBehaviour
         RightLeg
     }
 
+    public enum InputType
+    {
+        W,
+        A,
+        S,
+        D,
+        None
+    }
+
     [SerializeField]
     private PartType m_partType;
 
@@ -22,6 +31,14 @@ public class BodyPart : MonoBehaviour
 
     [SerializeField]
     private float m_rotateSpeedMultiplier = 1.0f;
+
+    [SerializeField]
+    private InputType m_inputType;
+
+    [SerializeField]
+    private HingeJoint2D[] m_hingeJoints;
+
+    public InputType AssignedInput => m_inputType;
 
     private bool m_isBroken = false;
 
@@ -41,9 +58,64 @@ public class BodyPart : MonoBehaviour
         m_player = GetComponentInParent<PlayerController>();
     }
 
-    /// <summary>
+    public void Rotate(bool isPlayer1, float motorSpeed, float maxMotorTorque)
+    {
+        KeyCode key = GetKeyCode(isPlayer1);
+
+        foreach (HingeJoint2D joint in m_hingeJoints)
+        {
+            if (joint == null)
+                continue;
+
+            JointMotor2D motor = joint.motor;
+            motor.maxMotorTorque = maxMotorTorque;
+
+            if (Input.GetKey(key))
+            {
+                motor.motorSpeed =
+                    (isPlayer1 ? 1 : -1) *
+                    motorSpeed *
+                    m_rotateSpeedMultiplier;
+
+                joint.motor = motor;
+                joint.useMotor = true;
+            }
+            else
+            {
+                joint.useMotor = false;
+            }
+        }
+    }
+
+    private KeyCode GetKeyCode(bool isPlayer1)
+    {
+        if (isPlayer1)
+        {
+            switch (m_inputType)
+            {
+                case InputType.W: return KeyCode.W;
+                case InputType.A: return KeyCode.A;
+                case InputType.S: return KeyCode.S;
+                case InputType.D: return KeyCode.D;
+                case InputType.None: return KeyCode.None;
+            }
+        }
+        else
+        {
+            switch (m_inputType)
+            {
+                case InputType.W: return KeyCode.UpArrow;
+                case InputType.A: return KeyCode.LeftArrow;
+                case InputType.S: return KeyCode.DownArrow;
+                case InputType.D: return KeyCode.RightArrow;
+                case InputType.None: return KeyCode.None;
+            }
+        }
+
+        return KeyCode.None;
+    }
+
     /// ダメージを受ける
-    /// </summary>
     public void Damage()
     {
         if (m_isBroken || GamePlaySceneManager.Instance.IsKO())
@@ -172,9 +244,7 @@ public class BodyPart : MonoBehaviour
 
     }
 
-    /// <summary>
     /// 修理
-    /// </summary>
     public void Repair()
     {
         m_isBroken = false;

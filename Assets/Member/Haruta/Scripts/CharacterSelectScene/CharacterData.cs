@@ -18,15 +18,7 @@ public class CharacterData : ScriptableObject
     [TextArea]
     public string Description;
 
-    public Sprite BodySprite;
-    public Sprite HeadSprite;
     public Sprite HeadBroken;
-    public Sprite LeftArmUpSprite;
-    public Sprite LeftArmDownSprite;
-    public Sprite RightArmUpSprite;
-    public Sprite RightArmDownSprite;
-    public Sprite LeftLegSprite;
-    public Sprite RightLegSprite;
 
     public AudioClip CharacterVoice;
 
@@ -60,4 +52,14 @@ public class CharacterData : ScriptableObject
 
     public AudioClip[] WinVoices => m_winVoices;
     public AudioClip[] LoseVoices => m_loseVoices;
+
+    [SerializeField]
+    private GameObject m_characterPrefab;
+
+    public GameObject CharacterPrefab => m_characterPrefab;
+
+    [SerializeField]
+    private float m_motorSpeed = 300.0f;
+
+    public float MotorSpeed => m_motorSpeed;
 }

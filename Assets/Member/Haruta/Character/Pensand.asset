@@ -16,15 +16,7 @@ MonoBehaviour:
   CharacterImage: {fileID: 9217390253360298395, guid: 030ca230ac7fb95449e7dfb9887265ad, type: 3}
   CharacterFullImage: {fileID: 2655069357808329478, guid: 60794061036c2c34bbf1123ec4be5236, type: 3}
   Description: "\u3070\u304B"
-  BodySprite: {fileID: -6746907926271559944, guid: c26b6be4ad441494386222f33c7b01e9, type: 3}
-  HeadSprite: {fileID: 9217390253360298395, guid: 030ca230ac7fb95449e7dfb9887265ad, type: 3}
   HeadBroken: {fileID: 7177113426644215194, guid: 7b14773df03ff4e46b7a1f788d0a8174, type: 3}
-  LeftArmUpSprite: {fileID: -3807211839650512441, guid: ab99f2c6f8dab1d4ab12c667429e02d4, type: 3}
-  LeftArmDownSprite: {fileID: -7462053747135529949, guid: 270ff4dd6c7e1804dac26d99814b1bf3, type: 3}
-  RightArmUpSprite: {fileID: 681725713848085343, guid: 24ccdb5094ba0fc48992e168ae494466, type: 3}
-  RightArmDownSprite: {fileID: -2551752835696583311, guid: 0811c632b5a1344458222f2c91e4ee5e, type: 3}
-  LeftLegSprite: {fileID: 4774590317029320885, guid: 93b6f6b9d45472d4baefbd38b535c93f, type: 3}
-  RightLegSprite: {fileID: 7496159226306356906, guid: 89cbac5e8354cd04c9c4928c18bece80, type: 3}
   CharacterVoice: {fileID: 8300000, guid: 0b4ad021011cd3e438e957ad6f7a99f7, type: 3}
   Head: {fileID: -6584773345212567863, guid: c685c3621486bc44dae8335ee37d0742, type: 3}
   LeftArm: {fileID: -2517202694843495543, guid: 190a0302084f91b49a396d9c558d738a, type: 3}
@@ -50,3 +42,5 @@ MonoBehaviour:
   m_loseVoices:
   - {fileID: 8300000, guid: 2fea7c5e130defd46ab6803db332025e, type: 3}
   - {fileID: 8300000, guid: 91fdc979bc953ac4dbdecb11d887f761, type: 3}
+  m_characterPrefab: {fileID: 4021948337280290349, guid: 3cafb9ab694a1954d95087bdcaf4d8c3, type: 3}
+  m_motorSpeed: 1000
