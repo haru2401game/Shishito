@@ -130,7 +130,7 @@ public class CharacterSelectSceneManager : SceneManagerBase
             if (Input.GetKeyDown(KeyCode.D))
             {
                 if (m_1PSelectIndex == -1)
-                    m_1PSelectIndex = 1;
+                    m_1PSelectIndex = 0;
                 else
                 {
                     m_1PSelectIndex--;
@@ -153,8 +153,8 @@ public class CharacterSelectSceneManager : SceneManagerBase
                 else
                 {
                     m_2PSelectIndex--;
-                    if (m_1PSelectIndex < 0)
-                        m_1PSelectIndex = m_characterData.Length - 1;
+                    if (m_2PSelectIndex < 0)
+                        m_2PSelectIndex = m_characterData.Length - 1;
                 }
 
                 Update2PCharacterUI();
@@ -166,8 +166,8 @@ public class CharacterSelectSceneManager : SceneManagerBase
                 else
                 {
                     m_2PSelectIndex--;
-                    if (m_1PSelectIndex < 0)
-                        m_1PSelectIndex = m_characterData.Length - 1;
+                    if (m_2PSelectIndex < 0)
+                        m_2PSelectIndex = m_characterData.Length - 1;
                 }
 
                 Update2PCharacterUI();
