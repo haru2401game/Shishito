@@ -52,53 +52,51 @@ public class GamePlaySceneManager : SceneManagerBase
     /// </summary>
     private void SpawnPlayers()
     {
-        // 1P生成
+        //========================
+        // 1P
+        //========================
+
         GameObject player1 = Instantiate(
             m_player1Prefab,
             m_player1SpawnPoint.position,
-            m_player1SpawnPoint.rotation
-        );
+            m_player1SpawnPoint.rotation);
 
-        PlayerController player1Control =
+        PlayerController player1Controller =
             player1.GetComponent<PlayerController>();
 
-        player1Control.SetCharacter(GameDataManager.Instance.Player1Character);
+        player1Controller.SetCharacter(
+            GameDataManager.Instance.Player1Character);
 
-        PlayerSpriteRender player1Render =
-            player1.GetComponent<PlayerSpriteRender>();
+        player1Controller.SpawnCharacter();
 
-        player1Render.SetCharacter(
-            GameDataManager.Instance.Player1Character
-        );
+        //========================
+        // 2P
+        //========================
 
-        // 2P生成
         GameObject player2 = Instantiate(
             m_player2Prefab,
             m_player2SpawnPoint.position,
-            m_player2SpawnPoint.rotation
-        );
+            m_player2SpawnPoint.rotation);
 
-        PlayerController player2Control =
+        PlayerController player2Controller =
             player2.GetComponent<PlayerController>();
 
-        player2Control.SetCharacter(GameDataManager.Instance.Player2Character);
+        player2Controller.SetCharacter(
+            GameDataManager.Instance.Player2Character);
 
-        PlayerSpriteRender player2Render =
-            player2.GetComponent<PlayerSpriteRender>();
+        player2Controller.SpawnCharacter();
 
-        player2Render.SetCharacter(
-            GameDataManager.Instance.Player2Character
-        );
+        //========================
+        // UI
+        //========================
 
         BattleUIManager.Instance.SetPlayerCharacter(
             0,
-            GameDataManager.Instance.Player1Character
-        );
+            GameDataManager.Instance.Player1Character);
 
         BattleUIManager.Instance.SetPlayerCharacter(
             1,
-            GameDataManager.Instance.Player2Character
-        );
+            GameDataManager.Instance.Player2Character);
     }
 
     public void PlayKOSound()

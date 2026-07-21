@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 
 public class PlayerController : MonoBehaviour
@@ -6,31 +5,21 @@ public class PlayerController : MonoBehaviour
     [SerializeField]
     private bool m_isPlayer1 = true;
 
+    [SerializeField]
+    private Transform m_characterRoot;
+
     public bool IsPlayer1 => m_isPlayer1;
 
-    [SerializeField] private HingeJoint2D m_wJoint;
-    [SerializeField] private BodyPart m_wPart;
-
-    [SerializeField] private HingeJoint2D m_aJoint;
-    [SerializeField] private BodyPart m_aPart;
-
-    [SerializeField] private HingeJoint2D m_sJoint;
-    [SerializeField] private BodyPart m_sPart;
-
-    [SerializeField] private HingeJoint2D m_dJoint;
-    [SerializeField] private BodyPart m_dPart;
-
-    // 回転速度(deg/sec)
     [SerializeField]
     private float m_motorSpeed = 300.0f;
 
-    // モーターの強さ
     [SerializeField]
     private float m_maxMotorTorque = 10000.0f;
 
     private CharacterData m_characterData;
-
     public CharacterData CharacterData => m_characterData;
+
+    private BodyPart[] m_bodyParts;
 
     public void SetCharacter(CharacterData data)
     {
@@ -39,6 +28,10 @@ public class PlayerController : MonoBehaviour
 
     private void Start()
     {
+        // キャラクター内のBodyPartを取得
+        m_bodyParts = GetComponentsInChildren<BodyPart>();
+
+        // 自分同士のColliderを無効化
         Collider2D[] colliders = GetComponentsInChildren<Collider2D>();
 
         for (int i = 0; i < colliders.Length; i++)
@@ -52,55 +45,32 @@ public class PlayerController : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if (!(BattleIntro.Instance.IsPlayingIntro))
+        if (BattleIntro.Instance.IsPlayingIntro)
+            return;
+
+        foreach (BodyPart part in m_bodyParts)
         {
-            if (m_isPlayer1)
-            {
-                RotateWhilePressed(KeyCode.W, m_wJoint, m_wPart);
-                RotateWhilePressed(KeyCode.A, m_aJoint, m_aPart);
-                RotateWhilePressed(KeyCode.S, m_sJoint, m_sPart);
-                RotateWhilePressed(KeyCode.D, m_dJoint, m_dPart);
-            }
-            else
-            {
-                RotateWhilePressed(KeyCode.UpArrow, m_wJoint, m_wPart);
-                RotateWhilePressed(KeyCode.LeftArrow, m_aJoint, m_aPart);
-                RotateWhilePressed(KeyCode.DownArrow, m_sJoint, m_sPart);
-                RotateWhilePressed(KeyCode.RightArrow, m_dJoint, m_dPart);
-            }
+            part.Rotate(
+                m_isPlayer1,
+                m_motorSpeed,
+                m_maxMotorTorque);
         }
     }
 
-    private void RotateWhilePressed(
-        KeyCode key,
-        HingeJoint2D joint,
-        BodyPart part)
+    public void SpawnCharacter()
     {
-        if (joint == null || part == null)
+        if (m_characterData == null)
             return;
 
-        JointMotor2D motor = joint.motor;
-        motor.maxMotorTorque = m_maxMotorTorque;
+        GameObject character =
+            Instantiate(
+                m_characterData.CharacterPrefab,
+                m_characterRoot);
 
-        if (Input.GetKey(key))
-        {
-            if (m_isPlayer1)
-            {
-                motor.motorSpeed =
-                    m_motorSpeed * part.RotateSpeedMultiplier;
-            }
-            else
-            {
-                motor.motorSpeed =
-                    -m_motorSpeed * part.RotateSpeedMultiplier;
-            }
+        character.transform.localPosition = Vector3.zero;
+        character.transform.localRotation = Quaternion.identity;
 
-            joint.motor = motor;
-            joint.useMotor = true;
-        }
-        else
-        {
-            joint.useMotor = false;
-        }
+        // BodyPartを取得
+        m_bodyParts = character.GetComponentsInChildren<BodyPart>();
     }
 }
