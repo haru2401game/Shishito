@@ -31,14 +31,8 @@ MonoBehaviour:
   m_loseAnimation2:
   - {fileID: 21300000, guid: da0adab3588e02b4bb9717313efc21a4, type: 3}
   - {fileID: 21300000, guid: 74579d20b4cd9d244a0fbe7338cc319f, type: 3}
-  m_damageSE:
-  - {fileID: 8300000, guid: 400bbaf082f0a544b9dcec63e73bdfe7, type: 3}
-  - {fileID: 8300000, guid: 04af70be1ba1cc1428e614509a506d8c, type: 3}
-  m_winVoices:
-  - {fileID: 8300000, guid: 904f4d7c2829fe546b9933bdd76cc1c9, type: 3}
-  - {fileID: 8300000, guid: 195ce7d0a1f8fdf4ba877129f201f270, type: 3}
-  m_loseVoices:
-  - {fileID: 8300000, guid: 730b8716ec999c14985b96b2fd59bfb4, type: 3}
-  - {fileID: 8300000, guid: f1fdb34b9427278449219b5488e2f07b, type: 3}
+  m_damageSE: []
+  m_winVoices: []
+  m_loseVoices: []
   m_characterPrefab: {fileID: 2726108081336075816, guid: a1bd6dc4d87d11d4ab49e6efbf04b296, type: 3}
   m_motorSpeed: 1000

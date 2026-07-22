@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 68af0cf86e09e0340945c7ab75a74ead, type: 3}
+  m_Name: Penzou
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterData
+  CharacterName: "\u307A\u3093\u305E\u30FC"
+  CharacterImage: {fileID: 8389526250201836429, guid: 89044ce183c404343b67bb37abb77f66, type: 3}
+  CharacterFullImage: {fileID: 3071054462438011688, guid: f557ed5e19bd33b44941a53294aec953, type: 3}
+  Description: "\u3078\u3093\u306A\u304B\u304A"
+  HeadBroken: {fileID: -5369705135984003469, guid: d7af1ec015f93e244b304c4b6b6a9772, type: 3}
+  CharacterVoice: {fileID: 0}
+  Head: {fileID: -8502449107313675089, guid: 1261615b3d5f6474eb849e52549403b8, type: 3}
+  LeftArm: {fileID: 4250233108057881495, guid: fbd7aacb6424dbd46bbf1c17dd49d19b, type: 3}
+  RightArm: {fileID: 1766081714940488068, guid: 986caaad7bce9fe4887255aeee324955, type: 3}
+  LeftLeg: {fileID: -6907170041901145312, guid: 9dc85e7c90c466f45ab7dc7378b20185, type: 3}
+  RightLeg: {fileID: -3865884302268773712, guid: 250640aa44c0c8d43846e64f2122aea4, type: 3}
+  m_winAnimation1: []
+  m_winAnimation2:
+  - {fileID: 21300000, guid: d1ec57b8d01c09d44915a71a4c5f8c52, type: 3}
+  - {fileID: 21300000, guid: f79591472f441364d84dd9166b0b6693, type: 3}
+  m_loseAnimation1: []
+  m_loseAnimation2:
+  - {fileID: 21300000, guid: 19ac492e06d4a2241a6e7d1816fbf630, type: 3}
+  - {fileID: 21300000, guid: 43260381864d66d439476f10f56cd903, type: 3}
+  m_damageSE: []
+  m_winVoices: []
+  m_loseVoices: []
+  m_characterPrefab: {fileID: 2726108081336075816, guid: c2ebc81732fd2f54daf3ab78540d5f94, type: 3}
+  m_motorSpeed: 1200
