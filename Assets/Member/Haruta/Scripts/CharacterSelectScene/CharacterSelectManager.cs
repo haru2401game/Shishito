@@ -1,3 +1,4 @@
+using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -489,25 +490,27 @@ public class CharacterSelectSceneManager : SceneManagerBase
     {
         m_isSelectionLocked = true;
 
-
-
         GameDataManager.Instance.Player1Character =
             m_characterData[m_selectIndex[0]];
-
 
         GameDataManager.Instance.Player2Character =
             m_characterData[m_selectIndex[1]];
 
+        StartCoroutine(StartGameCoroutine());
+    }
 
+    private IEnumerator StartGameCoroutine()
+    {
+        while (m_audioSource != null && m_audioSource.isPlaying)
+        {
+            yield return null;
+        }
 
         FadeManager.Instance.FadeOut(() =>
         {
-            SceneChangeManager.Instance.ChangeScene(
-                "GamePlayScene");
+            SceneChangeManager.Instance.ChangeScene("GamePlayScene");
         });
     }
-
-
 
 
     private void InitializeCharacterIcons()
