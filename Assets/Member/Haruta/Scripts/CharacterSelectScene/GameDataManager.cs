@@ -1,5 +1,11 @@
 using UnityEngine;
 
+public enum GameMode
+{
+    VSPlayer,
+    VSCPU
+}
+
 public class GameDataManager : MonoBehaviour
 {
     private static GameDataManager m_instance;
@@ -19,6 +25,18 @@ public class GameDataManager : MonoBehaviour
             return m_instance;
         }
     }
+
+    /// <summary>
+    /// 現在のゲームモード
+    /// </summary>
+    public GameMode CurrentGameMode { get; set; }
+
+
+    /// <summary>
+    /// CPU戦かどうか
+    /// </summary>
+    public bool IsCPUMode =>
+        CurrentGameMode == GameMode.VSCPU;
 
     /// <summary>
     /// 1Pが選択したキャラクター

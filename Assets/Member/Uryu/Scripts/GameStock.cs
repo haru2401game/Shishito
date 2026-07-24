@@ -1,15 +1,10 @@
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 public class GameStock : MonoBehaviour
 {
     //インスタンス化
     public static GameStock Instance { get; private set; }
-
-    [Tooltip("ストック")]
-    [SerializeField] private int targetWin = 3;
 
     [Tooltip("プレイヤーのストック")]
     [SerializeField] private Image[] playerStockImages;
@@ -23,7 +18,6 @@ public class GameStock : MonoBehaviour
 
     //ゲームが終了しているかどうか
     private bool isGameFinished = false;
-    private bool isSuddenDeath = false;
 
     public void Awake()
     {
@@ -59,8 +53,7 @@ public class GameStock : MonoBehaviour
     public int GetEnemyWins() { return enemyWins; }
 
     public void EnableSuddenDeath()
-    {
-        isSuddenDeath = true;
+    { 
         Debug.Log("サドンデス");
     }
 

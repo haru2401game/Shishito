@@ -17,9 +17,6 @@ public class LogoSceneManager : SceneManagerBase
     private float m_beforeWait = 1.0f;
 
     [SerializeField]
-    private float m_afterWait = 1.0f;
-
-    [SerializeField]
     private float m_frameTime = 0.1f;
 
     protected override void Start()

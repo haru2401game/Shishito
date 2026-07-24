@@ -61,11 +61,22 @@ public class GamePlaySceneManager : SceneManagerBase
             m_player1SpawnPoint.position,
             m_player1SpawnPoint.rotation);
 
+
+        // 1Pは必ず人間操作
+        player1.AddComponent<HumanInputController>();
+
+
         PlayerController player1Controller =
             player1.GetComponent<PlayerController>();
 
+
+        // 入力初期化
+        player1Controller.InitializeInput();
+
+
         player1Controller.SetCharacter(
             GameDataManager.Instance.Player1Character);
+
 
         player1Controller.SpawnCharacter();
 
@@ -78,11 +89,28 @@ public class GamePlaySceneManager : SceneManagerBase
             m_player2SpawnPoint.position,
             m_player2SpawnPoint.rotation);
 
+
+        if (GameDataManager.Instance.CurrentGameMode
+            == GameMode.VSCPU)
+        {
+            player2.AddComponent<AIController>();
+        }
+        else
+        {
+            player2.AddComponent<HumanInputController>();
+        }
+
+
         PlayerController player2Controller =
             player2.GetComponent<PlayerController>();
 
+
+        player2Controller.InitializeInput();
+
+
         player2Controller.SetCharacter(
             GameDataManager.Instance.Player2Character);
+
 
         player2Controller.SpawnCharacter();
 
