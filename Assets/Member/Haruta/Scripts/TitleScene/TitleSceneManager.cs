@@ -51,7 +51,7 @@ public class TitleSceneManager : SceneManagerBase
 
         FadeManager.Instance.FadeOut(() =>
         {
-            SceneChangeManager.Instance.ChangeScene("CharacterSelectScene");
+            SceneChangeManager.Instance.ChangeScene("ModeSelectScene");
         });
     }
 }

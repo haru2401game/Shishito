@@ -1908,7 +1908,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e9cf34ffbf51e954a9e64fd85fa6aea5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameStock
-  targetWin: 3
   playerStockImages:
   - {fileID: 1347866206}
   - {fileID: 936451540}
@@ -1930,8 +1929,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BattleIntro
   m_audioSource: {fileID: 1010392365}
-  m_readyClip: {fileID: 8300000, guid: 83b7d45f000f8bc4b99d78337453d865, type: 3}
-  m_fightClip: {fileID: 8300000, guid: 29af0fe3cfd450e4aba0f49a0dcdee81, type: 3}
+  m_readyClip: {fileID: 8300000, guid: 81cbb4321115ede4691917259ecc6da1, type: 3}
+  m_fightClip: {fileID: 8300000, guid: d59f27638853dbc4fa0da57ead581a9d, type: 3}
   m_readyUI: {fileID: 487703124}
   m_fightUI: {fileID: 1773165810}
   m_delayTiming: 1

@@ -58,32 +58,33 @@ public class BodyPart : MonoBehaviour
         m_player = GetComponentInParent<PlayerController>();
     }
 
-    public void Rotate(bool isPlayer1, float motorSpeed, float maxMotorTorque)
+    public void Rotate(
+        float motorSpeed,
+        float maxMotorTorque,
+        bool reverse)
     {
-        KeyCode key = GetKeyCode(isPlayer1);
-
         foreach (HingeJoint2D joint in m_hingeJoints)
         {
             if (joint == null)
                 continue;
 
-            JointMotor2D motor = joint.motor;
-            motor.maxMotorTorque = maxMotorTorque;
 
-            if (Input.GetKey(key))
-            {
-                motor.motorSpeed =
-                    (isPlayer1 ? 1 : -1) *
-                    motorSpeed *
-                    m_rotateSpeedMultiplier;
+            JointMotor2D motor =
+                joint.motor;
 
-                joint.motor = motor;
-                joint.useMotor = true;
-            }
-            else
-            {
-                joint.useMotor = false;
-            }
+
+            motor.maxMotorTorque =
+                maxMotorTorque;
+
+
+            motor.motorSpeed =
+                (reverse ? -1 : 1)
+                * motorSpeed
+                * m_rotateSpeedMultiplier;
+
+
+            joint.motor = motor;
+            joint.useMotor = true;
         }
     }
 
