@@ -11,7 +11,6 @@ public class CharacterData : ScriptableObject
 
     // キャラクター画像
     public Sprite CharacterImage;
-
     public Sprite CharacterFullImage;
 
     // キャラクター説明
@@ -28,11 +27,17 @@ public class CharacterData : ScriptableObject
     public Sprite LeftLeg;
     public Sprite RightLeg;
 
-    [SerializeField] private Sprite[] m_winAnimation1;
-    [SerializeField] private Sprite[] m_winAnimation2;
+    [SerializeField]
+    private Sprite[] m_winAnimation1;
 
-    [SerializeField] private Sprite[] m_loseAnimation1;
-    [SerializeField] private Sprite[] m_loseAnimation2;
+    [SerializeField]
+    private Sprite[] m_winAnimation2;
+
+    [SerializeField]
+    private Sprite[] m_loseAnimation1;
+
+    [SerializeField]
+    private Sprite[] m_loseAnimation2;
 
     public Sprite[] WinAnimation1 => m_winAnimation1;
     public Sprite[] WinAnimation2 => m_winAnimation2;
@@ -58,8 +63,9 @@ public class CharacterData : ScriptableObject
 
     public GameObject CharacterPrefab => m_characterPrefab;
 
+    [Header("Physics")]
     [SerializeField]
-    private float m_motorSpeed = 300.0f;
+    private float m_torque = 300.0f;
 
-    public float MotorSpeed => m_motorSpeed;
+    public float Torque => m_torque;
 }

@@ -54,4 +54,4 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 730b8716ec999c14985b96b2fd59bfb4, type: 3}
   - {fileID: 8300000, guid: f1fdb34b9427278449219b5488e2f07b, type: 3}
   m_characterPrefab: {fileID: 2726108081336075816, guid: fadb0c74a8b5aca4a84b5bc1cbb7ae3b, type: 3}
-  m_motorSpeed: 600
+  m_motorSpeed: 500

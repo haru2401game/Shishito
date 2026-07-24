@@ -35,4 +35,4 @@ MonoBehaviour:
   m_winVoices: []
   m_loseVoices: []
   m_characterPrefab: {fileID: 2726108081336075816, guid: c2ebc81732fd2f54daf3ab78540d5f94, type: 3}
-  m_motorSpeed: 1200
+  m_motorSpeed: 500

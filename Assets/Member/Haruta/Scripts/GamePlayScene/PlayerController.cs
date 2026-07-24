@@ -132,8 +132,7 @@ public class PlayerController : MonoBehaviour
 
 
             part.Rotate(
-                m_characterData.MotorSpeed,
-                m_maxMotorTorque,
+                m_characterData.Torque,
                 !m_isPlayer1);
         }
     }

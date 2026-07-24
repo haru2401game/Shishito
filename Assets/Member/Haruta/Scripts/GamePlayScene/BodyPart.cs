@@ -1,6 +1,5 @@
-using System.Collections.Generic;
-using UnityEngine;
 using System.Collections;
+using UnityEngine;
 
 public class BodyPart : MonoBehaviour
 {
@@ -25,18 +24,20 @@ public class BodyPart : MonoBehaviour
     [SerializeField]
     private PartType m_partType;
 
-    // この部位に含まれるSpriteRenderer
     [SerializeField]
     private SpriteRenderer[] m_spriteRenderers;
 
     [SerializeField]
-    private float m_rotateSpeedMultiplier = 1.0f;
+    private float m_torqueMultiplier = 1.0f;
+
+    [SerializeField]
+    private float m_normalAngularDamping = 0.05f;
+
+    [SerializeField]
+    private float m_brokenAngularDamping = 8.0f;
 
     [SerializeField]
     private InputType m_inputType;
-
-    [SerializeField]
-    private HingeJoint2D[] m_hingeJoints;
 
     public InputType AssignedInput => m_inputType;
 
@@ -44,79 +45,49 @@ public class BodyPart : MonoBehaviour
 
     public PartType Type => m_partType;
     public bool IsBroken => m_isBroken;
-    public float RotateSpeedMultiplier => m_rotateSpeedMultiplier;
 
     private PlayerController m_player;
-
     private AudioSource m_audioSource;
-
     private bool m_isKOStarted = false;
 
+    private Rigidbody2D[] m_rigidbodies;
 
     private void Awake()
     {
         m_player = GetComponentInParent<PlayerController>();
+
+        m_rigidbodies = GetComponentsInChildren<Rigidbody2D>();
+
+        SetAngularDamping(m_normalAngularDamping);
     }
 
-    public void Rotate(
-        float motorSpeed,
-        float maxMotorTorque,
-        bool reverse)
+    public void Rotate(float torque, bool reverse)
     {
-        foreach (HingeJoint2D joint in m_hingeJoints)
+        float finalTorque =
+            (reverse ? 1 : -1)
+            * torque
+            * m_torqueMultiplier;
+
+        foreach (Rigidbody2D rb in m_rigidbodies)
         {
-            if (joint == null)
+            if (rb == null)
                 continue;
 
-
-            JointMotor2D motor =
-                joint.motor;
-
-
-            motor.maxMotorTorque =
-                maxMotorTorque;
-
-
-            motor.motorSpeed =
-                (reverse ? -1 : 1)
-                * motorSpeed
-                * m_rotateSpeedMultiplier;
-
-
-            joint.motor = motor;
-            joint.useMotor = true;
+            rb.AddTorque(finalTorque, ForceMode2D.Force);
         }
     }
 
-    private KeyCode GetKeyCode(bool isPlayer1)
+    private void SetAngularDamping(float value)
     {
-        if (isPlayer1)
+        foreach (Rigidbody2D rb in m_rigidbodies)
         {
-            switch (m_inputType)
-            {
-                case InputType.W: return KeyCode.W;
-                case InputType.A: return KeyCode.A;
-                case InputType.S: return KeyCode.S;
-                case InputType.D: return KeyCode.D;
-                case InputType.None: return KeyCode.None;
-            }
-        }
-        else
-        {
-            switch (m_inputType)
-            {
-                case InputType.W: return KeyCode.UpArrow;
-                case InputType.A: return KeyCode.LeftArrow;
-                case InputType.S: return KeyCode.DownArrow;
-                case InputType.D: return KeyCode.RightArrow;
-                case InputType.None: return KeyCode.None;
-            }
-        }
+            if (rb == null)
+                continue;
 
-        return KeyCode.None;
+            rb.angularDamping = value;
+        }
     }
 
-    /// ダメージを受ける
     public void Damage()
     {
         if (m_isBroken || GamePlaySceneManager.Instance.IsKO())
@@ -124,7 +95,6 @@ public class BodyPart : MonoBehaviour
 
         PlayDamageSE();
 
-        //プレイヤーの頭に当たったらラウンドの終了・リスタート
         if (m_partType == PartType.Head)
         {
             if (m_isKOStarted)
@@ -147,11 +117,13 @@ public class BodyPart : MonoBehaviour
 
             CameraEffect.Instance.Shake(1.0f, 0.2f);
             StartCoroutine(KOSequence());
-
             return;
         }
+
         m_isBroken = true;
-        m_rotateSpeedMultiplier = 0.1f;
+
+        m_torqueMultiplier = 0.1f;
+        SetAngularDamping(m_brokenAngularDamping);
 
         foreach (SpriteRenderer renderer in m_spriteRenderers)
         {
@@ -161,14 +133,11 @@ public class BodyPart : MonoBehaviour
             }
         }
 
-        Debug.Log($"{m_partType} Broken");
-
         if (m_player != null)
         {
             BattleUIManager.Instance.BreakPart(
                 m_player.IsPlayer1 ? 0 : 1,
-                m_partType
-            );
+                m_partType);
         }
     }
 
@@ -185,12 +154,14 @@ public class BodyPart : MonoBehaviour
 
         CharacterData data = m_player.CharacterData;
 
-        if (data == null || data.DamageSE == null || data.DamageSE.Length == 0)
+        if (data == null ||
+            data.DamageSE == null ||
+            data.DamageSE.Length == 0)
             return;
 
-        AudioClip clip = data.DamageSE[
-            Random.Range(0, data.DamageSE.Length)
-        ];
+        AudioClip clip =
+            data.DamageSE[
+                Random.Range(0, data.DamageSE.Length)];
 
         if (clip != null)
         {
@@ -202,12 +173,11 @@ public class BodyPart : MonoBehaviour
     {
         GamePlaySceneManager.Instance.PlayKOSound();
         GamePlaySceneManager.Instance.ShowKOImage();
-        //ゲームの進みをスローにする
+
         Time.timeScale = 0.2f;
 
         yield return new WaitForSecondsRealtime(1.5f);
 
-        //進みを通常に戻す
         Time.timeScale = 1.0f;
 
         if (m_player == null)
@@ -217,7 +187,6 @@ public class BodyPart : MonoBehaviour
 
         m_isKOStarted = false;
 
-        //勝者にストックを追加
         if (GameStock.Instance != null && m_player != null)
         {
             GameStock.Instance.AddStock(m_player);
@@ -232,24 +201,27 @@ public class BodyPart : MonoBehaviour
             else
             {
                 GameStock.Instance.ForceEndGame(false);
-            } 
+            }
         }
         else
         {
             GamePlaySceneManager.Instance.HideKOImage();
             GamePlaySceneManager.Instance.SetKOState(false);
-            //ステージをリスタート
-            string currentSceneName = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
+
+            string currentSceneName =
+                UnityEngine.SceneManagement.SceneManager
+                .GetActiveScene().name;
+
             SceneChangeManager.Instance.ChangeScene(currentSceneName);
         }
-
     }
 
-    /// 修理
     public void Repair()
     {
         m_isBroken = false;
-        m_rotateSpeedMultiplier = 1.0f;
+
+        m_torqueMultiplier = 1.0f;
+        SetAngularDamping(m_normalAngularDamping);
 
         foreach (SpriteRenderer renderer in m_spriteRenderers)
         {
