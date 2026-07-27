@@ -149,7 +149,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 090e7fe6e8bfd3b4e92a4fede794c5d7, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 0.01
+  m_Volume: 0.1
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -2421,7 +2421,7 @@ MonoBehaviour:
   m_characterData:
   - {fileID: 11400000, guid: 2c18827e90fedc3478458857c4ecba4c, type: 2}
   - {fileID: 11400000, guid: 2e6d767f39e260b479c481733b79b9cf, type: 2}
-  - {fileID: 11400000, guid: 749cb095402672241898c77f5f108bdb, type: 2}
+  - {fileID: 11400000, guid: 1e81cafb0c10a774fb8ad5f93d292eda, type: 2}
   - {fileID: 11400000, guid: 9e5e034c46f7e2a4ca7cc2f6c485ff8a, type: 2}
   - {fileID: 11400000, guid: e892eb22c4f67bb478b7316ee18a87c8, type: 2}
   m_characterIcons:
