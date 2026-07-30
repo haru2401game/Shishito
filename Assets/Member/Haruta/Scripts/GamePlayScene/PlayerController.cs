@@ -26,12 +26,6 @@ public class PlayerController : MonoBehaviour
     [SerializeField]
     private Transform m_characterRoot;
 
-
-    [Header("物理設定")]
-    [SerializeField]
-    private float m_maxMotorTorque = 10000.0f;
-
-
     private CharacterData m_characterData;
 
     public CharacterData CharacterData => m_characterData;

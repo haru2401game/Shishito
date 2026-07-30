@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class AIController : MonoBehaviour, IPlayerInput
@@ -6,11 +7,17 @@ public class AIController : MonoBehaviour, IPlayerInput
 
     private bool m_enable;
 
+    [SerializeField]
+    private float m_inputInterval = 0.12f;
+
+    private float m_timer;
+
 
     public void Initialize(PlayerController player)
     {
         m_player = player;
         m_enable = true;
+        m_timer = 0.0f;
     }
 
 
@@ -28,13 +35,39 @@ public class AIController : MonoBehaviour, IPlayerInput
         if (BattleIntro.Instance.IsPlayingIntro)
             return;
 
-        if (Random.value < 0.05f)
+        m_timer += Time.fixedDeltaTime;
+
+        if (m_timer < m_inputInterval)
+            return;
+
+        m_timer = 0.0f;
+
+        List<BodyPart.InputType> inputs =
+            new List<BodyPart.InputType>();
+
+        foreach (BodyPart part in m_player.BodyParts)
         {
-            BodyPart.InputType input =
-                (BodyPart.InputType)Random.Range(0, 4);
+            if (part == null)
+                continue;
 
+            if (part.IsBroken)
+                continue;
 
-            m_player.RotatePart(input);
+            if (part.AssignedInput == BodyPart.InputType.None)
+                continue;
+
+            if (!inputs.Contains(part.AssignedInput))
+            {
+                inputs.Add(part.AssignedInput);
+            }
         }
+
+        if (inputs.Count == 0)
+            return;
+
+        BodyPart.InputType input =
+            inputs[Random.Range(0, inputs.Count)];
+
+        m_player.RotatePart(input);
     }
 }
