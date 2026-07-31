@@ -41,4 +41,4 @@ MonoBehaviour:
   - {fileID: 8300000, guid: bdf755d05e368c14c9a8b145b1ddc5c2, type: 3}
   - {fileID: 8300000, guid: 44bb3eb38741aef4aa89f03269a5377d, type: 3}
   m_characterPrefab: {fileID: 2726108081336075816, guid: a1bd6dc4d87d11d4ab49e6efbf04b296, type: 3}
-  m_torque: 300
+  m_torque: 200

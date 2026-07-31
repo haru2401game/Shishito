@@ -417,6 +417,7 @@ GameObject:
   - component: {fileID: 519420031}
   - component: {fileID: 519420029}
   - component: {fileID: 519420030}
+  - component: {fileID: 519420033}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -542,6 +543,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &519420033
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 519420028}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 722ba4b2d3c72aa42a65523e6b99f8ac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CameraEffect
 --- !u!1 &619394800
 GameObject:
   m_ObjectHideFlags: 0
@@ -677,14 +690,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.17735851, g: 0.17735851, b: 0.17735851, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: -279776979034962403, guid: 840e91bec63a00946add74a226409774, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -753,7 +766,9 @@ MonoBehaviour:
   m_winImage: {fileID: 1486762809}
   m_player1WinSprite: {fileID: -4714929131663279440, guid: 32216f118ff91e24992da2f1b5b5fde6, type: 3}
   m_player2WinSprite: {fileID: 4476611582700451650, guid: c26d48d09eb449c4196ab18f5fdebd07, type: 3}
-  m_frameTime: 0.1
+  m_appearTime: 0.5
+  m_winPopTime: 0.2
+  m_frameTime: 0.2
   m_audioSource: {fileID: 1218106905}
 --- !u!82 &1218106905
 AudioSource:
