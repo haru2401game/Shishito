@@ -6,27 +6,31 @@ using UnityEngine;
 )]
 public class CharacterData : ScriptableObject
 {
-    // キャラクター名
+    [Header("キャラクター名")]
     public string CharacterName;
 
-    // キャラクター画像
+    [Header("キャラクター画像")]
     public Sprite CharacterImage;
     public Sprite CharacterFullImage;
 
-    // キャラクター説明
+    [Header("キャラクター説明文")]
     [TextArea]
     public string Description;
 
+    [Header("被弾したときの頭")]
     public Sprite HeadBroken;
 
+    [Header("選択完了ボイス")]
     public AudioClip CharacterVoice;
 
+    [Header("ゲーム中HUD")]
     public Sprite Head;
     public Sprite LeftArm;
     public Sprite RightArm;
     public Sprite LeftLeg;
     public Sprite RightLeg;
 
+    [Header("リザルトアニメーション")]
     [SerializeField]
     private Sprite[] m_winAnimation1;
 
@@ -44,11 +48,13 @@ public class CharacterData : ScriptableObject
     public Sprite[] LoseAnimation1 => m_loseAnimation1;
     public Sprite[] LoseAnimation2 => m_loseAnimation2;
 
+    [Header("被弾ボイス")]
     [SerializeField]
     private AudioClip[] m_damageSE;
 
     public AudioClip[] DamageSE => m_damageSE;
 
+    [Header("リザルトボイス")]
     [SerializeField]
     private AudioClip[] m_winVoices;
 
@@ -58,9 +64,16 @@ public class CharacterData : ScriptableObject
     public AudioClip[] WinVoices => m_winVoices;
     public AudioClip[] LoseVoices => m_loseVoices;
 
+    [Header("ゲーム用")]
     [SerializeField]
     private GameObject m_characterPrefab;
 
+    [Header("タイトル用")]
+    [SerializeField]
+    private GameObject m_titleCharacterPrefab;
+
+    public GameObject TitleCharacterPrefab =>
+        m_titleCharacterPrefab;
     public GameObject CharacterPrefab => m_characterPrefab;
 
     [Header("Physics")]
