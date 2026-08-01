@@ -15,7 +15,7 @@ MonoBehaviour:
   CharacterName: "\u307A\u3093\u3053"
   CharacterImage: {fileID: -8583928427192898827, guid: 5636eee98804ce2418c1fc1fd2e2bf51, type: 3}
   CharacterFullImage: {fileID: 7689237265922700402, guid: 20a7259a0af598d43bd1399ccfd46bd3, type: 3}
-  Description: "\u3061\u3044\u3055\u3044\n\u8EFD\u3044"
+  Description: "\u3061\u3063\u3061\u3083\u3044\n\u7D20\u65E9\u3044"
   HeadBroken: {fileID: 7472836953402108968, guid: 86eec52f0b23d6840a5d532fa5720092, type: 3}
   CharacterVoice: {fileID: 8300000, guid: 3d3a452bf1fda2c4497c6bbe6c7a2a4b, type: 3}
   Head: {fileID: 8841554570389039263, guid: b61c3918dcf55d24e8172568178ab60c, type: 3}

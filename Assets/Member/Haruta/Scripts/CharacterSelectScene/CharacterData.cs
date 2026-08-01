@@ -76,7 +76,7 @@ public class CharacterData : ScriptableObject
         m_titleCharacterPrefab;
     public GameObject CharacterPrefab => m_characterPrefab;
 
-    [Header("Physics")]
+    [Header("回す速度")]
     [SerializeField]
     private float m_torque = 300.0f;
 

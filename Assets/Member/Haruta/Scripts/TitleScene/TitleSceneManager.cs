@@ -152,17 +152,21 @@ public class TitleSceneManager : SceneManagerBase
         {
             m_isChangingScene = true;
 
-            StartCoroutine(BlinkStartText());
-            StartCoroutine(ChangeSceneCoroutine());
+            StartCoroutine(
+                TitleTransition());
         }
     }
 
-
-
-    private IEnumerator ChangeSceneCoroutine()
+    private IEnumerator TitleTransition()
     {
+        // 点滅開始
+        StartCoroutine(
+            BlinkStartText());
+
+
+        // SE再生
         if (m_audioSource != null &&
-           m_audioClip != null)
+            m_audioClip != null)
         {
             m_audioSource.PlayOneShot(
                 m_audioClip);
@@ -172,14 +176,13 @@ public class TitleSceneManager : SceneManagerBase
         }
 
 
+        // フェード
         FadeManager.Instance.FadeOut(() =>
         {
             SceneChangeManager.Instance
-            .ChangeScene("ModeSelectScene");
+                .ChangeScene("ModeSelectScene");
         });
     }
-
-
 
     private IEnumerator BlinkStartText()
     {

@@ -8,6 +8,17 @@ public class CharacterSelectSceneManager : SceneManagerBase
     private static CharacterSelectSceneManager m_instance;
     public static CharacterSelectSceneManager Instance => m_instance;
 
+    private enum SelectArea
+    {
+        Character,
+        Back
+    }
+
+    private SelectArea[] m_currentArea =
+{
+    SelectArea.Character,
+    SelectArea.Character
+};
 
     [Header("キャラクター")]
     [SerializeField]
@@ -56,7 +67,15 @@ public class CharacterSelectSceneManager : SceneManagerBase
     [SerializeField]
     private Sprite m_2PNotSelectedCharacterImage;
 
+    [Header("戻る")]
+    [SerializeField]
+    private Image m_backImage;
 
+    [SerializeField]
+    private Color m_normalColor = Color.white;
+
+    [SerializeField]
+    private Color m_selectedColor = Color.yellow;
 
     // 選択中キャラクター番号
     private int[] m_selectIndex = { -1, -1 };
@@ -114,7 +133,7 @@ public class CharacterSelectSceneManager : SceneManagerBase
         SetReadyImage(0);
         SetReadyImage(1);
 
-
+        UpdateBackUI();
 
         if (IsVSCPU())
         {
@@ -152,18 +171,58 @@ public class CharacterSelectSceneManager : SceneManagerBase
     /// </summary>
     private void UpdatePlayerSelect()
     {
-        // 1P
         if (!m_isSelected[0])
         {
-            if (Input.GetKeyDown(KeyCode.A))
+            if (Input.GetKeyDown(KeyCode.W))
             {
-                MoveSelect(0, -1);
+                m_currentArea[0] = SelectArea.Back;
+
+                UpdateBackUI();
+                return;
             }
 
-
-            if (Input.GetKeyDown(KeyCode.D))
+            if (Input.GetKeyDown(KeyCode.S))
             {
-                MoveSelect(0, 1);
+                m_currentArea[0] = SelectArea.Character;
+
+                UpdateBackUI();
+                return;
+            }
+        }
+        if (!m_isSelected[1])
+        {
+            if (Input.GetKeyDown(KeyCode.UpArrow))
+            {
+                m_currentArea[1] = SelectArea.Back;
+
+                UpdateBackUI();
+                return;
+            }
+
+            if (Input.GetKeyDown(KeyCode.DownArrow))
+            {
+                m_currentArea[1] = SelectArea.Character;
+
+                UpdateBackUI();
+                return;
+            }
+        }
+
+        // 1P
+        if (m_currentArea[0] == SelectArea.Character)
+        {
+            if (!m_isSelected[0])
+            {
+                if (Input.GetKeyDown(KeyCode.A))
+                {
+                    MoveSelect(0, -1);
+                }
+
+
+                if (Input.GetKeyDown(KeyCode.D))
+                {
+                    MoveSelect(0, 1);
+                }
             }
         }
 
@@ -188,12 +247,28 @@ public class CharacterSelectSceneManager : SceneManagerBase
 
         if (Input.GetKeyDown(KeyCode.Space))
         {
+            if (m_currentArea[0] == SelectArea.Back)
+            {
+                StartCoroutine(
+                    BackToModeSelect());
+
+                return;
+            }
+
             ToggleSelect(0);
         }
 
 
         if (Input.GetKeyDown(KeyCode.Return))
         {
+            if (m_currentArea[1] == SelectArea.Back)
+            {
+                StartCoroutine(
+                    BackToModeSelect());
+
+                return;
+            }
+
             ToggleSelect(1);
         }
     }
@@ -208,6 +283,27 @@ public class CharacterSelectSceneManager : SceneManagerBase
         // 1P選択
         if (m_cpuSelectPhase == 0)
         {
+            if (!m_isSelected[0])
+            {
+                if (Input.GetKeyDown(KeyCode.W))
+                {
+                    m_currentArea[0] =
+                        SelectArea.Back;
+
+                    UpdateBackUI();
+                    return;
+                }
+
+                if (Input.GetKeyDown(KeyCode.S))
+                {
+                    m_currentArea[0] =
+                        SelectArea.Character;
+
+                    UpdateBackUI();
+                    return;
+                }
+            }
+
             if (Input.GetKeyDown(KeyCode.A))
             {
                 MoveSelect(0, -1);
@@ -223,6 +319,14 @@ public class CharacterSelectSceneManager : SceneManagerBase
 
             if (Input.GetKeyDown(KeyCode.Space))
             {
+                if (m_currentArea[0] == SelectArea.Back)
+                {
+                    StartCoroutine(
+                        BackToModeSelect());
+
+                    return;
+                }
+
                 ToggleSelect(0);
 
 
@@ -242,11 +346,30 @@ public class CharacterSelectSceneManager : SceneManagerBase
             }
         }
 
-
-
         // CPU選択
         else
         {
+            if (!m_isSelected[1])
+            {
+                if (Input.GetKeyDown(KeyCode.W))
+                {
+                    m_currentArea[1] =
+                        SelectArea.Back;
+
+                    UpdateBackUI();
+                    return;
+                }
+
+                if (Input.GetKeyDown(KeyCode.S))
+                {
+                    m_currentArea[1] =
+                        SelectArea.Character;
+
+                    UpdateBackUI();
+                    return;
+                }
+            }
+
             if (Input.GetKeyDown(KeyCode.A))
             {
                 MoveSelect(1, -1);
@@ -262,13 +385,18 @@ public class CharacterSelectSceneManager : SceneManagerBase
 
             if (Input.GetKeyDown(KeyCode.Space))
             {
+                if (m_currentArea[1] == SelectArea.Back)
+                {
+                    StartCoroutine(
+                        BackToModeSelect());
+
+                    return;
+                }
+
                 ToggleSelect(1);
             }
         }
     }
-
-
-
 
     /// <summary>
     /// キャラクター移動
@@ -303,9 +431,6 @@ public class CharacterSelectSceneManager : SceneManagerBase
 
         UpdateCharacterUI(player);
     }
-
-
-
 
     /// <summary>
     /// UI更新
@@ -375,25 +500,25 @@ public class CharacterSelectSceneManager : SceneManagerBase
 
 
         // CPUカーソル
-        if (IsVSCPU() && player == 1)
+        // VSCPU
+        if (IsVSCPU())
         {
-            m_cpuSelectFrame.gameObject
-                .SetActive(true);
-
-
-            m_cpuSelectFrame.position =
-                m_characterIcons[index]
-                .rectTransform.position;
+            if (player == 0)
+            {
+                m_selectFrames[0].position =
+                    m_characterIcons[index].rectTransform.position;
+            }
+            else
+            {
+                m_cpuSelectFrame.position =
+                    m_characterIcons[index].rectTransform.position;
+            }
         }
+        // VSPlayer
         else
         {
-            m_selectFrames[player]
-                .gameObject.SetActive(true);
-
-
             m_selectFrames[player].position =
-                m_characterIcons[index]
-                .rectTransform.position;
+                m_characterIcons[index].rectTransform.position;
         }
     }
 
@@ -533,5 +658,50 @@ public class CharacterSelectSceneManager : SceneManagerBase
     {
         return GameDataManager.Instance.CurrentGameMode
             == GameMode.VSCPU;
+    }
+
+    private void UpdateBackUI()
+    {
+        bool backSelected =
+            m_currentArea[0] == SelectArea.Back ||
+            m_currentArea[1] == SelectArea.Back;
+
+        m_backImage.color =
+            backSelected
+            ? m_selectedColor
+            : m_normalColor;
+
+        if (IsVSCPU())
+        {
+            // 1Pカーソル
+            m_selectFrames[0].gameObject.SetActive(
+                m_currentArea[0] == SelectArea.Character);
+
+            // CPUカーソル
+            m_cpuSelectFrame.gameObject.SetActive(
+                m_cpuSelectPhase == 1 &&
+                m_currentArea[1] == SelectArea.Character);
+        }
+        else
+        {
+            m_selectFrames[0].gameObject.SetActive(
+                m_currentArea[0] == SelectArea.Character);
+
+            m_selectFrames[1].gameObject.SetActive(
+                m_currentArea[1] == SelectArea.Character);
+        }
+    }
+
+    private IEnumerator BackToModeSelect()
+    {
+        m_isSelectionLocked = true;
+
+        FadeManager.Instance.FadeOut(() =>
+        {
+            SceneChangeManager.Instance.ChangeScene(
+                "ModeSelectScene");
+        });
+
+        yield break;
     }
 }

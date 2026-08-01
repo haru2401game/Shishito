@@ -54,13 +54,14 @@ public class ModeSelectSceneManager : SceneManagerBase
     {
         base.Start();
 
+        FadeManager.Instance.FadeIn();
+
         m_vsPlayerDefaultPos =
             m_vsPlayerImage.rectTransform.localPosition;
 
         m_vsCPUDefaultPos =
             m_vsCPUImage.rectTransform.localPosition;
 
-        // 背景はInspectorで最初からX=1920に配置しておく
         UpdateUI();
     }
 

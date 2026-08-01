@@ -8,7 +8,7 @@ public class AIController : MonoBehaviour, IPlayerInput
     private bool m_enable;
 
     [SerializeField]
-    private float m_inputInterval = 0.12f;
+    private float m_inputInterval = 0.01f;
 
     private float m_timer;
 
