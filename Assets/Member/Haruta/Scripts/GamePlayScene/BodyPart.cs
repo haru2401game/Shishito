@@ -39,6 +39,13 @@ public class BodyPart : MonoBehaviour
     [SerializeField]
     private InputType m_inputType;
 
+    [Header("エフェクト")]
+    [SerializeField]
+    private GameObject m_headBreakEffectPrefab;
+
+    [SerializeField]
+    private GameObject m_bodyBreakEffectPrefab;
+
     public InputType AssignedInput => m_inputType;
 
     private bool m_isBroken = false;
@@ -94,6 +101,7 @@ public class BodyPart : MonoBehaviour
             return;
 
         PlayDamageSE();
+        SpawnBreakEffect(m_partType == PartType.Head);
 
         if (m_partType == PartType.Head)
         {
@@ -174,7 +182,7 @@ public class BodyPart : MonoBehaviour
         GamePlaySceneManager.Instance.PlayKOSound();
         GamePlaySceneManager.Instance.ShowKOImage();
 
-        Time.timeScale = 0.2f;
+        Time.timeScale = 0.1f;
 
         yield return new WaitForSecondsRealtime(1.5f);
 
@@ -214,6 +222,22 @@ public class BodyPart : MonoBehaviour
 
             SceneChangeManager.Instance.ChangeScene(currentSceneName);
         }
+    }
+
+    private void SpawnBreakEffect(bool isHead)
+    {
+        GameObject prefab =
+            isHead
+            ? m_headBreakEffectPrefab
+            : m_bodyBreakEffectPrefab;
+
+        if (prefab == null)
+            return;
+
+        Instantiate(
+            prefab,
+            transform.position,
+            Quaternion.identity);
     }
 
     public void Repair()
