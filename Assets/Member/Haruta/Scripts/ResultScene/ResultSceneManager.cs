@@ -1,9 +1,18 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
+using unityroom.Api;
+using TMPro;
 
 public class ResultSceneManager : SceneManagerBase
 {
+    private const string RatingKey = "Rating";
+
+    private const int DefaultRating = 1500;
+    private const int CPURating = 1500;
+
+    private const float RatingK = 32.0f;
+
     [Header("キャラ表示用Image")]
     [SerializeField]
     private Image m_winnerImage;
@@ -37,6 +46,22 @@ public class ResultSceneManager : SceneManagerBase
     [SerializeField]
     private AudioSource m_audioSource;
 
+    [Header("レート表示")]
+    [SerializeField]
+    private GameObject m_ratingPanel;
+
+    [SerializeField]
+    private TMP_Text m_ratingText;
+
+    [SerializeField]
+    private TMP_Text m_ratingChangeText;
+
+    private int m_currentBeforeRating;
+    private int m_currentAfterRating;
+
+
+    [SerializeField]
+    private float m_ratingAnimTime = 1.0f;
 
     private bool m_isChangingScene = false;
 
@@ -47,6 +72,11 @@ public class ResultSceneManager : SceneManagerBase
         Time.timeScale = 1.0f;
 
         base.Start();
+
+        if (Cursor.visible != false)
+        {
+            Cursor.visible = false;
+        }
 
         FadeManager.Instance.FadeIn();
 
@@ -86,6 +116,33 @@ public class ResultSceneManager : SceneManagerBase
         m_winnerImage.gameObject.SetActive(false);
         m_loserImage.gameObject.SetActive(false);
 
+        // レート更新
+        int beforeRating =
+            PlayerPrefs.GetInt(
+                RatingKey,
+                DefaultRating);
+
+
+        int afterRating =
+            UpdateRating();
+
+
+        m_currentBeforeRating = beforeRating;
+        m_currentAfterRating = afterRating;
+
+
+        if (GameDataManager.Instance.CurrentGameMode == GameMode.VSCPU)
+        {
+            m_ratingPanel.SetActive(true);
+
+            // 初期表示だけ設定
+            m_ratingText.text = beforeRating.ToString();
+            m_ratingChangeText.text = "";
+        }
+        else
+        {
+            m_ratingPanel.SetActive(false);
+        }
 
         m_winnerImage.rectTransform.localScale = Vector3.one;
         m_loserImage.rectTransform.localScale = Vector3.one;
@@ -200,6 +257,18 @@ public class ResultSceneManager : SceneManagerBase
             PlayResultVoices(
                 winner,
                 loser));
+
+
+        // レート表示
+        if (GameDataManager.Instance.CurrentGameMode == GameMode.VSCPU)
+        {
+            yield return new WaitForSeconds(0.5f);
+
+            StartCoroutine(
+                RatingAnimation(
+                    m_currentBeforeRating,
+                    m_currentAfterRating));
+        }
     }
 
     private IEnumerator WinPopAnimation()
@@ -380,5 +449,152 @@ public class ResultSceneManager : SceneManagerBase
                     m_frameTime);
             }
         }
+    }
+
+    /// <summary>
+    /// AI対戦時のレート更新
+    /// </summary>
+    /// <summary>
+    /// AI対戦時のレート更新
+    /// </summary>
+    private int UpdateRating()
+    {
+        if (GameDataManager.Instance.CurrentGameMode != GameMode.VSCPU)
+            return PlayerPrefs.GetInt(
+                RatingKey,
+                DefaultRating);
+
+
+        int playerRating =
+            PlayerPrefs.GetInt(
+                RatingKey,
+                DefaultRating);
+
+
+        int cpuRating = CPURating;
+
+
+        // 勝敗
+        float result;
+
+        if (GameDataManager.Instance.WinnerPlayer == 0)
+        {
+            // 勝利
+            result = 1.0f;
+        }
+        else
+        {
+            // 敗北
+            result = 0.0f;
+        }
+
+
+        // 期待勝率
+        float expected =
+            1.0f /
+            (
+                1.0f +
+                Mathf.Pow(
+                    10,
+                    (cpuRating - playerRating) / 400.0f)
+            );
+
+
+        // レート変動
+        int change =
+            Mathf.RoundToInt(
+                RatingK *
+                (result - expected));
+
+
+        playerRating += change;
+
+
+        // 下限
+        playerRating =
+            Mathf.Max(
+                0,
+                playerRating);
+
+
+        PlayerPrefs.SetInt(
+            RatingKey,
+            playerRating);
+
+
+        PlayerPrefs.Save();
+
+        // Unityroomランキング送信
+        SendRatingScore(playerRating);
+
+        Debug.Log(
+    $"レート変動:{change} 現在レート:{playerRating}");
+
+        return playerRating;
+    }
+
+    private IEnumerator RatingAnimation(
+    int before,
+    int after)
+    {
+        float timer = 0;
+
+
+        m_ratingChangeText.text =
+            after - before >= 0 ?
+            $"+{after - before}" :
+            $"{after - before}";
+
+
+        while (timer < m_ratingAnimTime)
+        {
+            timer += Time.deltaTime;
+
+
+            float t =
+                timer / m_ratingAnimTime;
+
+
+            int value =
+                Mathf.RoundToInt(
+                    Mathf.Lerp(
+                        before,
+                        after,
+                        t));
+
+
+            m_ratingText.text =
+                value.ToString();
+
+
+            yield return null;
+        }
+
+
+        m_ratingText.text =
+            after.ToString();
+    }
+
+    /// <summary>
+    /// Unityroomランキングへレート送信
+    /// </summary>
+    private void SendRatingScore(int rating)
+    {
+        // Unityroomで作成したランキングID
+        const int RatingScoreId = 2;
+
+
+        UnityroomApiClient.Instance.SendScore(
+            RatingScoreId,
+            rating,
+            ScoreboardWriteMode.HighScoreDesc
+        );
+    }
+
+    public static int GetRating()
+    {
+        return PlayerPrefs.GetInt(
+            "Rating",
+            1500);
     }
 }

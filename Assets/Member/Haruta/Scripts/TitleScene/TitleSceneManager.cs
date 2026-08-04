@@ -70,6 +70,11 @@ public class TitleSceneManager : SceneManagerBase
     {
         base.Start();
 
+        if (Cursor.visible != false)
+        {
+            Cursor.visible = false;
+        }
+
         StartCoroutine(SpawnLoop());
     }
 

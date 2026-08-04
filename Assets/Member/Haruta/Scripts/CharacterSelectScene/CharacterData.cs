@@ -81,4 +81,10 @@ public class CharacterData : ScriptableObject
     private float m_torque = 300.0f;
 
     public float Torque => m_torque;
+
+    [Header("部位破壊設定")]
+    [SerializeField]
+    private bool m_canBreakParts = true;
+
+    public bool CanBreakParts => m_canBreakParts;
 }

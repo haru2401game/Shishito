@@ -54,6 +54,11 @@ public class ModeSelectSceneManager : SceneManagerBase
     {
         base.Start();
 
+        if (Cursor.visible != false)
+        {
+            Cursor.visible = false;
+        }
+
         FadeManager.Instance.FadeIn();
 
         m_vsPlayerDefaultPos =
