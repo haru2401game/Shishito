@@ -59,6 +59,12 @@ public class ResultSceneManager : SceneManagerBase
     private int m_currentBeforeRating;
     private int m_currentAfterRating;
 
+    [SerializeField]
+    private float m_ratingSlideTime = 0.4f;
+
+    private const float RatingStartX = -1920f;
+    private const float RatingEndX = -510f;
+
 
     [SerializeField]
     private float m_ratingAnimTime = 1.0f;
@@ -131,18 +137,18 @@ public class ResultSceneManager : SceneManagerBase
         m_currentAfterRating = afterRating;
 
 
-        if (GameDataManager.Instance.CurrentGameMode == GameMode.VSCPU)
-        {
-            m_ratingPanel.SetActive(true);
+if (GameDataManager.Instance.CurrentGameMode == GameMode.VSCPU)
+{
+    m_ratingPanel.SetActive(true);
 
-            // 初期表示だけ設定
-            m_ratingText.text = beforeRating.ToString();
-            m_ratingChangeText.text = "";
-        }
-        else
-        {
-            m_ratingPanel.SetActive(false);
-        }
+    // 初期表示だけ設定
+    m_ratingText.text = beforeRating.ToString();
+    m_ratingChangeText.text = "";
+}
+else
+{
+    m_ratingPanel.SetActive(false);
+}
 
         m_winnerImage.rectTransform.localScale = Vector3.one;
         m_loserImage.rectTransform.localScale = Vector3.one;
@@ -264,7 +270,9 @@ public class ResultSceneManager : SceneManagerBase
         {
             yield return new WaitForSeconds(0.5f);
 
-            StartCoroutine(
+            yield return StartCoroutine(SlideInRatingPanel());
+
+            yield return StartCoroutine(
                 RatingAnimation(
                     m_currentBeforeRating,
                     m_currentAfterRating));
@@ -573,6 +581,49 @@ public class ResultSceneManager : SceneManagerBase
 
         m_ratingText.text =
             after.ToString();
+    }
+
+    private IEnumerator SlideInRatingPanel()
+    {
+        RectTransform rect =
+            m_ratingPanel.GetComponent<RectTransform>();
+
+        Vector2 endPos =
+            rect.anchoredPosition;
+
+        Vector2 startPos =
+            new Vector2(
+                RatingStartX,
+                endPos.y);
+
+        endPos.x = RatingEndX;
+
+        rect.anchoredPosition =
+            startPos;
+
+        float timer = 0f;
+
+        while (timer < m_ratingSlideTime)
+        {
+            timer += Time.deltaTime;
+
+            float t =
+                timer / m_ratingSlideTime;
+
+            // EaseOutCubic
+            t = 1f - Mathf.Pow(1f - t, 3f);
+
+            rect.anchoredPosition =
+                Vector2.Lerp(
+                    startPos,
+                    endPos,
+                    t);
+
+            yield return null;
+        }
+
+        rect.anchoredPosition =
+            endPos;
     }
 
     /// <summary>

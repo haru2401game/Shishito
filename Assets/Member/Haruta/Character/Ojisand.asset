@@ -18,7 +18,7 @@ MonoBehaviour:
   Description: "\u304A\u3058\u3055\u3093"
   HeadBroken: {fileID: -3750374584738927943, guid: 782ee7a4350ea3d43abde3d9c8f861d1, type: 3}
   CharacterVoice: {fileID: 0}
-  Head: {fileID: -494112675621970148, guid: 82d320ec7b107b4479f60aa613186fed, type: 3}
+  Head: {fileID: 4023210022049421984, guid: f3ec10fe88d095a4b8c954153b1078e4, type: 3}
   LeftArm: {fileID: 4033012922327765692, guid: 8936b8016273a49449837bf3bedf7ac1, type: 3}
   RightArm: {fileID: -5128873035407946110, guid: fa41ff095ef187f46895b1cd20242de8, type: 3}
   LeftLeg: {fileID: -1031283128143335337, guid: e43be4e6b83cffa4b9fa27af571aa62f, type: 3}

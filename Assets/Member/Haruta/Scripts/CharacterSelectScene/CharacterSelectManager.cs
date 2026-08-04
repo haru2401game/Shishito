@@ -440,13 +440,17 @@ public class CharacterSelectSceneManager : SceneManagerBase
         {
             if (Input.GetKeyDown(KeyCode.S))
             {
-                m_currentArea[player] =
-                    SelectArea.Character;
-
-                m_selectPosition[player].y = 0;
-
+                m_currentArea[player] = SelectArea.Character;
+                m_selectPosition[player].y = 0; // 1行目へ戻す
                 UpdateCharacterUI(player);
                 UpdateBackUI();
+                return;
+            }
+
+            if (Input.GetKeyDown(KeyCode.Space))
+            {
+                StartCoroutine(BackToModeSelect());
+                return;
             }
 
             return;
@@ -485,18 +489,21 @@ public class CharacterSelectSceneManager : SceneManagerBase
         // 決定
         if (Input.GetKeyDown(KeyCode.Space))
         {
-            ToggleSelect(player);
+            // 戻るを選択中
+            if (m_currentArea[player] == SelectArea.Back)
+            {
+                StartCoroutine(BackToModeSelect());
+                return;
+            }
 
+            ToggleSelect(player);
 
             if (m_isSelected[player] &&
                 player == 0)
             {
                 m_cpuSelectPhase = 1;
 
-
-                m_cpuSelectFrame.gameObject
-                    .SetActive(true);
-
+                m_cpuSelectFrame.gameObject.SetActive(true);
 
                 UpdateCharacterUI(1);
             }

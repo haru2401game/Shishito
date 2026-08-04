@@ -910,6 +910,7 @@ MonoBehaviour:
   m_ratingPanel: {fileID: 1993874157}
   m_ratingText: {fileID: 793608759}
   m_ratingChangeText: {fileID: 1565382190}
+  m_ratingSlideTime: 1
   m_ratingAnimTime: 1
 --- !u!82 &1218106905
 AudioSource:
@@ -1723,10 +1724,10 @@ RectTransform:
   - {fileID: 1538813459}
   m_Father: {fileID: 1725671067}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -510, y: 415}
-  m_SizeDelta: {x: -1020, y: -830}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -1920, y: 415}
+  m_SizeDelta: {x: 900, y: 250}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1993874159
 MonoBehaviour:
