@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 68af0cf86e09e0340945c7ab75a74ead, type: 3}
+  m_Name: Ojisand
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterData
+  CharacterName: "\u304A\u3062\u3055\u3093\u3069"
+  CharacterImage: {fileID: -965979551442866639, guid: cdfadd8776de96046b4ed4ed54d6f795, type: 3}
+  CharacterFullImage: {fileID: -2614868568377647349, guid: 4cd1f492356416c4b896923bdc109082, type: 3}
+  Description: "\u304A\u3062\u3055\u3093"
+  HeadBroken: {fileID: -3750374584738927943, guid: 782ee7a4350ea3d43abde3d9c8f861d1, type: 3}
+  CharacterVoice: {fileID: 0}
+  Head: {fileID: 4023210022049421984, guid: f3ec10fe88d095a4b8c954153b1078e4, type: 3}
+  LeftArm: {fileID: 4033012922327765692, guid: 8936b8016273a49449837bf3bedf7ac1, type: 3}
+  RightArm: {fileID: -5128873035407946110, guid: fa41ff095ef187f46895b1cd20242de8, type: 3}
+  LeftLeg: {fileID: -1031283128143335337, guid: e43be4e6b83cffa4b9fa27af571aa62f, type: 3}
+  RightLeg: {fileID: -1481197996657431911, guid: 565e8610b519c0c4ca558bd8bf9e4671, type: 3}
+  m_winAnimation1: []
+  m_winAnimation2:
+  - {fileID: 21300000, guid: f95892ef76866e343a3b71cc5e766644, type: 3}
+  - {fileID: 21300000, guid: 7ae253bdf9ff57d489afb2726084b75e, type: 3}
+  - {fileID: 21300000, guid: e44f61b0276392e4e95a5585b8c83a85, type: 3}
+  m_loseAnimation1: []
+  m_loseAnimation2:
+  - {fileID: 21300000, guid: f089d6f94b22455478227a23d117fd99, type: 3}
+  - {fileID: 21300000, guid: 24fafca8482bbd14d81ee4a21a8c5065, type: 3}
+  m_damageSE: []
+  m_winVoices: []
+  m_loseVoices: []
+  m_characterPrefab: {fileID: 4021948337280290349, guid: 245747b4e46fc2d46b2aa883ab50a45c, type: 3}
+  m_titleCharacterPrefab: {fileID: 4021948337280290349, guid: 00fe8e640b98c9143a78cd7c5e0c54d3, type: 3}
+  m_torque: 200
+  m_canBreakParts: 0

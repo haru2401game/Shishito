@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 68af0cf86e09e0340945c7ab75a74ead, type: 3}
+  m_Name: Openji
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterData
+  CharacterName: "\u304A\u307A\u3093\u3058"
+  CharacterImage: {fileID: -6136216243484979346, guid: ea4f5c0ee3af4a3468cfd7f27a8de76c, type: 3}
+  CharacterFullImage: {fileID: 3303050523841482426, guid: cac2d06f14a4e83458bec0f3aeb24992, type: 3}
+  Description: "\u307F\u304B\u3093\u3067\u3059"
+  HeadBroken: {fileID: -4215009471226816381, guid: 1637772d1a271634ab6555316543678f, type: 3}
+  CharacterVoice: {fileID: 0}
+  Head: {fileID: 5650118960436145381, guid: b9f20a5747acef64fb78c94c1ed7545a, type: 3}
+  LeftArm: {fileID: -4971675507955262671, guid: 3aeac671aa6a25245a4f1c8b0b747611, type: 3}
+  RightArm: {fileID: -6303024636284247684, guid: 9305382f7e6b5284cb8981d5ad5375ef, type: 3}
+  LeftLeg: {fileID: -2782128236133385080, guid: b2839b1836082054686d4878ffda0fdf, type: 3}
+  RightLeg: {fileID: -6019001386729544400, guid: bab78fe3a9ff54c488fa5fcf7aa36ace, type: 3}
+  m_winAnimation1: []
+  m_winAnimation2:
+  - {fileID: 21300000, guid: 5a26a969b85d4cc45bc1f87c511b4d7a, type: 3}
+  - {fileID: 21300000, guid: 3d65b2973a0f9a44fb843f11b5b33d7d, type: 3}
+  m_loseAnimation1: []
+  m_loseAnimation2:
+  - {fileID: 21300000, guid: 925c2c761e2267648b4522afcabd1122, type: 3}
+  - {fileID: 21300000, guid: 71de7b670a2dbe34b93f9fa052ab975e, type: 3}
+  m_damageSE: []
+  m_winVoices: []
+  m_loseVoices: []
+  m_characterPrefab: {fileID: 4021948337280290349, guid: 7dfddb76aa7201840ac5dfc4883ca817, type: 3}
+  m_titleCharacterPrefab: {fileID: 4021948337280290349, guid: 1b105fa7edf1ae8499aa33cc5df34673, type: 3}
+  m_torque: 50
+  m_canBreakParts: 1

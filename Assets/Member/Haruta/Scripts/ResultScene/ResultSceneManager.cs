@@ -1,6 +1,8 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
+using unityroom.Api;
+using TMPro;
 
 public class ResultSceneManager : SceneManagerBase
 {
@@ -37,6 +39,28 @@ public class ResultSceneManager : SceneManagerBase
     [SerializeField]
     private AudioSource m_audioSource;
 
+    [Header("レート表示")]
+    [SerializeField]
+    private GameObject m_ratingPanel;
+
+    [SerializeField]
+    private TMP_Text m_ratingText;
+
+    [SerializeField]
+    private TMP_Text m_ratingChangeText;
+
+    private int m_currentBeforeRating;
+    private int m_currentAfterRating;
+
+    [SerializeField]
+    private float m_ratingSlideTime = 0.4f;
+
+    private const float RatingStartX = -1920f;
+    private const float RatingEndX = -510f;
+
+
+    [SerializeField]
+    private float m_ratingAnimTime = 1.0f;
 
     private bool m_isChangingScene = false;
 
@@ -47,6 +71,11 @@ public class ResultSceneManager : SceneManagerBase
         Time.timeScale = 1.0f;
 
         base.Start();
+
+        if (Cursor.visible != false)
+        {
+            Cursor.visible = false;
+        }
 
         FadeManager.Instance.FadeIn();
 
@@ -86,6 +115,30 @@ public class ResultSceneManager : SceneManagerBase
         m_winnerImage.gameObject.SetActive(false);
         m_loserImage.gameObject.SetActive(false);
 
+        // レート更新
+        int before = AIRatingManager.Rating;
+
+        int after =
+            AIRatingManager.UpdateRating(
+                GameDataManager.Instance.WinnerPlayer == 0);
+
+        m_currentBeforeRating = before;
+        m_currentAfterRating = after;
+
+        SendRatingScore(m_currentAfterRating);
+
+        if (GameDataManager.Instance.CurrentGameMode == GameMode.VSCPU)
+        {
+            m_ratingPanel.SetActive(true);
+
+            // 初期表示だけ設定
+            m_ratingText.text = before.ToString();
+            m_ratingChangeText.text = "";
+        }
+        else
+        {
+            m_ratingPanel.SetActive(false);
+        }
 
         m_winnerImage.rectTransform.localScale = Vector3.one;
         m_loserImage.rectTransform.localScale = Vector3.one;
@@ -106,18 +159,35 @@ public class ResultSceneManager : SceneManagerBase
         if (m_isChangingScene)
             return;
 
-
-        if (Input.GetKeyDown(KeyCode.Space) ||
-            Input.GetKeyDown(KeyCode.Return))
+        if (IsMobile())
         {
-            m_isChangingScene = true;
-
-
-            FadeManager.Instance.FadeOut(() =>
+            if (IsTouch()
+            && !m_isChangingScene)
             {
-                SceneChangeManager.Instance.ChangeScene(
-                    "CharacterSelectScene");
-            });
+                m_isChangingScene = true;
+
+
+                FadeManager.Instance.FadeOut(() =>
+                {
+                    SceneChangeManager.Instance.ChangeScene(
+                        "CharacterSelectScene");
+                });
+            }
+        }
+        else
+        {
+            if ((Input.GetKeyDown(KeyCode.Space) ||
+            Input.GetKeyDown(KeyCode.Return)) && !m_isChangingScene)
+            {
+                m_isChangingScene = true;
+
+
+                FadeManager.Instance.FadeOut(() =>
+                {
+                    SceneChangeManager.Instance.ChangeScene(
+                        "CharacterSelectScene");
+                });
+            }
         }
     }
 
@@ -200,6 +270,20 @@ public class ResultSceneManager : SceneManagerBase
             PlayResultVoices(
                 winner,
                 loser));
+
+
+        // レート表示
+        if (GameDataManager.Instance.CurrentGameMode == GameMode.VSCPU)
+        {
+            yield return new WaitForSeconds(0.5f);
+
+            yield return StartCoroutine(SlideInRatingPanel());
+
+            yield return StartCoroutine(
+                RatingAnimation(
+                    m_currentBeforeRating,
+                    m_currentAfterRating));
+        }
     }
 
     private IEnumerator WinPopAnimation()
@@ -380,5 +464,106 @@ public class ResultSceneManager : SceneManagerBase
                     m_frameTime);
             }
         }
+    }
+
+    private IEnumerator RatingAnimation(
+    int before,
+    int after)
+    {
+        float timer = 0;
+
+
+        m_ratingChangeText.text =
+            after - before >= 0 ?
+            $"+{after - before}" :
+            $"{after - before}";
+
+
+        while (timer < m_ratingAnimTime)
+        {
+            timer += Time.deltaTime;
+
+
+            float t =
+                timer / m_ratingAnimTime;
+
+
+            int value =
+                Mathf.RoundToInt(
+                    Mathf.Lerp(
+                        before,
+                        after,
+                        t));
+
+
+            m_ratingText.text =
+                value.ToString();
+
+
+            yield return null;
+        }
+
+
+        m_ratingText.text =
+            after.ToString();
+    }
+
+    private IEnumerator SlideInRatingPanel()
+    {
+        RectTransform rect =
+            m_ratingPanel.GetComponent<RectTransform>();
+
+        Vector2 endPos =
+            rect.anchoredPosition;
+
+        Vector2 startPos =
+            new Vector2(
+                RatingStartX,
+                endPos.y);
+
+        endPos.x = RatingEndX;
+
+        rect.anchoredPosition =
+            startPos;
+
+        float timer = 0f;
+
+        while (timer < m_ratingSlideTime)
+        {
+            timer += Time.deltaTime;
+
+            float t =
+                timer / m_ratingSlideTime;
+
+            // EaseOutCubic
+            t = 1f - Mathf.Pow(1f - t, 3f);
+
+            rect.anchoredPosition =
+                Vector2.Lerp(
+                    startPos,
+                    endPos,
+                    t);
+
+            yield return null;
+        }
+
+        rect.anchoredPosition =
+            endPos;
+    }
+
+    /// <summary>
+    /// Unityroomランキングへレート送信
+    /// </summary>
+    private void SendRatingScore(int rating)
+    {
+        // Unityroomで作成したランキングID
+        const int RatingScoreId = 2;
+
+
+        UnityroomApiClient.Instance.SendScore(
+            RatingScoreId,
+            rating,
+            ScoreboardWriteMode.HighScoreDesc
+        );
     }
 }

@@ -3,7 +3,8 @@ using UnityEngine;
 public enum GameMode
 {
     VSPlayer,
-    VSCPU
+    VSCPU,
+    Online
 }
 
 public class GameDataManager : MonoBehaviour

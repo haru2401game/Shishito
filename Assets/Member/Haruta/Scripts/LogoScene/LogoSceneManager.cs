@@ -1,7 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
-
+using TMPro;
 public class LogoSceneManager : SceneManagerBase
 {
     [Header("ロゴ画像")]
@@ -22,6 +22,10 @@ public class LogoSceneManager : SceneManagerBase
     [SerializeField]
     private float m_frameTime = 0.1f;
 
+    [Header("スキップ表示")]
+    [SerializeField]
+    private TMP_Text m_skipText;
+
 
     private bool m_isChangingScene = false;
 
@@ -30,6 +34,13 @@ public class LogoSceneManager : SceneManagerBase
     protected override void Start()
     {
         base.Start();
+
+        if (Cursor.visible != false)
+        {
+            Cursor.visible = false;
+        }
+
+        UpdateSkipText();
 
         FadeManager.Instance.FadeIn();
 
@@ -45,13 +56,39 @@ public class LogoSceneManager : SceneManagerBase
             return;
 
 
-        if (Input.GetKeyDown(KeyCode.Space))
+        if (IsMobile())
         {
-            ChangeTitleScene();
+            if (IsTouch())
+            {
+                ChangeTitleScene();
+            }
+        }
+        else
+        {
+            if (Input.GetKeyDown(KeyCode.Space))
+            {
+                ChangeTitleScene();
+            }
         }
     }
 
+    private void UpdateSkipText()
+    {
+        if (m_skipText == null)
+            return;
 
+
+        if (IsMobile())
+        {
+            m_skipText.text =
+                "画面タップでスキップ";
+        }
+        else
+        {
+            m_skipText.text =
+                "Spaceキーでスキップ";
+        }
+    }
 
     private IEnumerator PlayLogoSequence()
     {

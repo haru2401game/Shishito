@@ -13,6 +13,11 @@ public class PlayerController : MonoBehaviour
     [SerializeField]
     private bool m_isPlayer1 = true;
 
+    private GameObject m_currentCharacter;
+
+    public GameObject CurrentCharacter =>
+        m_currentCharacter;
+
     public bool IsPlayer1 => m_isPlayer1;
 
     [SerializeField]
@@ -35,6 +40,12 @@ public class PlayerController : MonoBehaviour
 
     public BodyPart[] BodyParts => m_bodyParts;
 
+    private float m_powerMultiplier = 1.0f;
+
+    public void SetPowerMultiplier(float multiplier)
+    {
+        m_powerMultiplier = multiplier;
+    }
 
     private IPlayerInput m_input;
 
@@ -76,22 +87,25 @@ public class PlayerController : MonoBehaviour
     /// <summary>
     /// キャラクター生成
     /// </summary>
+    /// <summary>
+    /// キャラクター生成
+    /// </summary>
     public void SpawnCharacter()
     {
         if (m_characterData == null)
             return;
 
 
-        GameObject character =
+        m_currentCharacter =
             Instantiate(
                 m_characterData.CharacterPrefab,
                 m_characterRoot);
 
 
-        character.transform.localPosition =
+        m_currentCharacter.transform.localPosition =
             Vector3.zero;
 
-        character.transform.localRotation =
+        m_currentCharacter.transform.localRotation =
             Quaternion.identity;
 
 
@@ -126,7 +140,7 @@ public class PlayerController : MonoBehaviour
 
 
             part.Rotate(
-                m_characterData.Torque,
+                m_characterData.Torque * m_powerMultiplier,
                 !m_isPlayer1);
         }
     }

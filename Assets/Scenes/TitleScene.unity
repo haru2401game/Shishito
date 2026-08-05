@@ -222,6 +222,9 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 1e81cafb0c10a774fb8ad5f93d292eda, type: 2}
   - {fileID: 11400000, guid: 9e5e034c46f7e2a4ca7cc2f6c485ff8a, type: 2}
   - {fileID: 11400000, guid: e892eb22c4f67bb478b7316ee18a87c8, type: 2}
+  - {fileID: 11400000, guid: af2c2e959c57cdf40b8d7e574e75253e, type: 2}
+  - {fileID: 11400000, guid: 2521b3c8847120a4bbb67df2d89eb568, type: 2}
+  - {fileID: 11400000, guid: 99c1d4cdb5ec69a4ca2543fced139bd8, type: 2}
   m_spawnPoints:
   - {fileID: 1172131684}
   - {fileID: 1743330514}
@@ -1209,10 +1212,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.CanvasScaler
-  m_UiScaleMode: 0
+  m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
-  m_ReferenceResolution: {x: 800, y: 600}
+  m_ReferenceResolution: {x: 1920, y: 1080}
   m_ScreenMatchMode: 0
   m_MatchWidthOrHeight: 0
   m_PhysicalUnit: 3

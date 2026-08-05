@@ -11,6 +11,16 @@ public class GamePlaySceneManager : SceneManagerBase
     [SerializeField]
     private GameObject m_player2Prefab;
 
+    [Header("カーソルプレハブ")]
+    [SerializeField]
+    private GameObject m_1PCursorPrefab;
+
+    [SerializeField]
+    private GameObject m_2PCursorPrefab;
+
+    [SerializeField]
+    private GameObject m_cpuCursorPrefab;
+
     [Header("スポーン位置")]
     [SerializeField]
     private Transform m_player1SpawnPoint;
@@ -29,6 +39,9 @@ public class GamePlaySceneManager : SceneManagerBase
     private GameObject m_koImage;
     private bool m_isKO;
 
+    [SerializeField]
+    private GameObject m_mobileCanvas;
+
     protected override void Awake()
     {
         base.Awake();
@@ -39,10 +52,17 @@ public class GamePlaySceneManager : SceneManagerBase
     {
         base.Start();
 
+        if (Cursor.visible != false)
+        {
+            Cursor.visible = false;
+        }
+
         if (m_koImage != null)
         {
             m_koImage.SetActive(false);
         }
+
+        m_mobileCanvas.SetActive(IsMobile());
 
         SpawnPlayers();
     }
@@ -80,6 +100,10 @@ public class GamePlaySceneManager : SceneManagerBase
 
         player1Controller.SpawnCharacter();
 
+        SpawnCursor(
+            player1Controller,
+            true);
+
         //========================
         // 2P
         //========================
@@ -114,6 +138,10 @@ public class GamePlaySceneManager : SceneManagerBase
 
         player2Controller.SpawnCharacter();
 
+        SpawnCursor(
+            player2Controller,
+            false);
+
         //========================
         // UI
         //========================
@@ -125,6 +153,62 @@ public class GamePlaySceneManager : SceneManagerBase
         BattleUIManager.Instance.SetPlayerCharacter(
             1,
             GameDataManager.Instance.Player2Character);
+    }
+
+    /// <summary>
+    /// カーソル生成
+    /// </summary>
+    private void SpawnCursor(
+        PlayerController player,
+        bool isPlayer1)
+    {
+        if (player == null)
+            return;
+
+
+        GameObject character =
+            player.CurrentCharacter;
+
+
+        if (character == null)
+        {
+            Debug.LogWarning(
+                "生成されたキャラクターがありません");
+            return;
+        }
+
+
+        GameObject prefab = null;
+
+
+        if (isPlayer1)
+        {
+            prefab = m_1PCursorPrefab;
+        }
+        else
+        {
+            prefab =
+                GameDataManager.Instance.CurrentGameMode == GameMode.VSCPU
+                ? m_cpuCursorPrefab
+                : m_2PCursorPrefab;
+        }
+
+
+        if (prefab == null)
+            return;
+
+
+        GameObject cursor =
+            Instantiate(
+                prefab,
+                character.transform);
+
+
+        cursor.transform.localPosition =
+            Vector3.zero;
+
+        cursor.transform.localRotation =
+            Quaternion.identity;
     }
 
     public void PlayKOSound()

@@ -6,42 +6,64 @@ public class HumanInputController : MonoBehaviour, IPlayerInput
 
     private bool m_enable;
 
-
     public void Initialize(PlayerController player)
     {
         m_player = player;
         m_enable = true;
     }
 
-
     public void SetActive(bool active)
     {
         m_enable = active;
     }
-
 
     public void InputUpdate()
     {
         if (!m_enable)
             return;
 
-
         if (BattleIntro.Instance.IsPlayingIntro)
             return;
 
-
         if (m_player.IsPlayer1)
         {
-            if (Input.GetKey(KeyCode.W))
+            bool up =
+                Input.GetKey(KeyCode.W);
+
+            bool left =
+                Input.GetKey(KeyCode.A);
+
+            bool down =
+                Input.GetKey(KeyCode.S);
+
+            bool right =
+                Input.GetKey(KeyCode.D);
+
+            if (SceneManagerBase.IsMobile())
+            {
+                up |= MobileInputManager.Instance.GetInput(
+                    MobileInputManager.InputType.Up);
+
+                left |= MobileInputManager.Instance.GetInput(
+                    MobileInputManager.InputType.Left);
+
+                down |= MobileInputManager.Instance.GetInput(
+                    MobileInputManager.InputType.Down);
+
+                right |= MobileInputManager.Instance.GetInput(
+                    MobileInputManager.InputType.Right);
+            }
+
+            if (up)
                 m_player.RotatePart(BodyPart.InputType.W);
 
-            if (Input.GetKey(KeyCode.A))
+            if (left)
                 m_player.RotatePart(BodyPart.InputType.A);
 
-            if (Input.GetKey(KeyCode.S))
+            if (down)
                 m_player.RotatePart(BodyPart.InputType.S);
 
-            if (Input.GetKey(KeyCode.D))
+            if (right)
                 m_player.RotatePart(BodyPart.InputType.D);
         }
         else

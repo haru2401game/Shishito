@@ -70,10 +70,35 @@ public class TitleSceneManager : SceneManagerBase
     {
         base.Start();
 
+        if (Cursor.visible != false)
+        {
+            Cursor.visible = false;
+        }
+
+        UpdateSkipText();
+
+        FadeManager.Instance.FadeIn();
+
         StartCoroutine(SpawnLoop());
     }
 
+    private void UpdateSkipText()
+    {
+        if (m_startText == null)
+            return;
 
+
+        if (IsMobile())
+        {
+            m_startText.text =
+                "画面タップでスタート";
+        }
+        else
+        {
+            m_startText.text =
+                "Spaceキーでスタート";
+        }
+    }
 
     private IEnumerator SpawnLoop()
     {
@@ -147,14 +172,29 @@ public class TitleSceneManager : SceneManagerBase
 
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Space)
-            && !m_isChangingScene)
+        if (IsMobile())
         {
-            m_isChangingScene = true;
+            if (IsTouch()
+            && !m_isChangingScene)
+            {
+                m_isChangingScene = true;
 
-            StartCoroutine(
-                TitleTransition());
+                StartCoroutine(
+                    TitleTransition());
+            }
         }
+        else
+        {
+            if (Input.GetKeyDown(KeyCode.Space)
+            && !m_isChangingScene)
+            {
+                m_isChangingScene = true;
+
+                StartCoroutine(
+                    TitleTransition());
+            }
+        }
+        
     }
 
     private IEnumerator TitleTransition()

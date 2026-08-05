@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 68af0cf86e09e0340945c7ab75a74ead, type: 3}
+  m_Name: Koutei
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterData
+  CharacterName: "\u30B3\u30A6\u30C6\u30A4"
+  CharacterImage: {fileID: 4080543751451202629, guid: 69fc03b1b794e0f48a287a5458443ab6, type: 3}
+  CharacterFullImage: {fileID: 81604212587513415, guid: 54392f7297b7df547942aa8e31031154, type: 3}
+  Description: "\u304C\u3093\u3058\u3087\u3046"
+  HeadBroken: {fileID: -1876492490376566699, guid: 8d339d4dbe1dc124a89218f1dca579ba, type: 3}
+  CharacterVoice: {fileID: 0}
+  Head: {fileID: 4179708374356802301, guid: 5f0abee8730adb24086d94d8bf8a2433, type: 3}
+  LeftArm: {fileID: 4260871112665562565, guid: 00dc81860d37fba459954b4314ec55a2, type: 3}
+  RightArm: {fileID: -7479749843620552090, guid: 18e81434e46accc43b9078b69cc6d993, type: 3}
+  LeftLeg: {fileID: -8108225478809444318, guid: b5d92077d6c289f4d9c6468fce796fa0, type: 3}
+  RightLeg: {fileID: 2510302852725499440, guid: cefb6ab1cfc0a644e83eaaad3a8ae32f, type: 3}
+  m_winAnimation1: []
+  m_winAnimation2:
+  - {fileID: 21300000, guid: e5e161d04557e6845ae4dc5c83b03655, type: 3}
+  - {fileID: 21300000, guid: 0c88e6e272c95504e8dfe5fefbee6325, type: 3}
+  - {fileID: 21300000, guid: 5e3b098174b0ce74c89fe871ceb6631a, type: 3}
+  - {fileID: 21300000, guid: ef83f69b4ceb18d47a1f023d7661c5a6, type: 3}
+  - {fileID: 21300000, guid: 6edaf0bc381983c4aa9a04ee02f2d4e5, type: 3}
+  - {fileID: 21300000, guid: ca4db4e5769171141bb3e622ea3d79fc, type: 3}
+  - {fileID: 21300000, guid: 34ae0ff385282ca4ea4c6ab83f08d407, type: 3}
+  m_loseAnimation1: []
+  m_loseAnimation2:
+  - {fileID: 21300000, guid: 3f6de2bdab84e1a4c99ab4aaea9e254b, type: 3}
+  - {fileID: 21300000, guid: 9a5d7ef7fec471f499cb04c4ccfa920a, type: 3}
+  m_damageSE: []
+  m_winVoices: []
+  m_loseVoices: []
+  m_characterPrefab: {fileID: 4021948337280290349, guid: 0ddd71d8a3048944c838a8d3d901a4d3, type: 3}
+  m_titleCharacterPrefab: {fileID: 4021948337280290349, guid: 00fe8e640b98c9143a78cd7c5e0c54d3, type: 3}
+  m_torque: 150
+  m_canBreakParts: 0
