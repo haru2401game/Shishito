@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 68af0cf86e09e0340945c7ab75a74ead, type: 3}
   m_Name: Ojisand
   m_EditorClassIdentifier: Assembly-CSharp::CharacterData
-  CharacterName: "\u304A\u3058\u3055\u3093\u3069"
+  CharacterName: "\u304A\u3062\u3055\u3093\u3069"
   CharacterImage: {fileID: -965979551442866639, guid: cdfadd8776de96046b4ed4ed54d6f795, type: 3}
   CharacterFullImage: {fileID: -2614868568377647349, guid: 4cd1f492356416c4b896923bdc109082, type: 3}
-  Description: "\u304A\u3058\u3055\u3093"
+  Description: "\u304A\u3062\u3055\u3093"
   HeadBroken: {fileID: -3750374584738927943, guid: 782ee7a4350ea3d43abde3d9c8f861d1, type: 3}
   CharacterVoice: {fileID: 0}
   Head: {fileID: 4023210022049421984, guid: f3ec10fe88d095a4b8c954153b1078e4, type: 3}

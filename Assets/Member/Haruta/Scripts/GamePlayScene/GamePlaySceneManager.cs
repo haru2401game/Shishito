@@ -39,6 +39,9 @@ public class GamePlaySceneManager : SceneManagerBase
     private GameObject m_koImage;
     private bool m_isKO;
 
+    [SerializeField]
+    private GameObject m_mobileCanvas;
+
     protected override void Awake()
     {
         base.Awake();
@@ -58,6 +61,8 @@ public class GamePlaySceneManager : SceneManagerBase
         {
             m_koImage.SetActive(false);
         }
+
+        m_mobileCanvas.SetActive(IsMobile());
 
         SpawnPlayers();
     }

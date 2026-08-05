@@ -27,7 +27,7 @@ public class BodyPart : MonoBehaviour
 
     [SerializeField]
     private SpriteRenderer[] m_spriteRenderers;
-
+    
 
     [SerializeField]
     private float m_torqueMultiplier = 1.0f;
@@ -50,6 +50,7 @@ public class BodyPart : MonoBehaviour
     [SerializeField]
     private GameObject m_bodyBreakEffectPrefab;
 
+    private Joint2D[] m_joints;
 
     public InputType AssignedInput => m_inputType;
 
@@ -81,6 +82,7 @@ public class BodyPart : MonoBehaviour
         m_rigidbodies =
             GetComponentsInChildren<Rigidbody2D>();
 
+        m_joints = GetComponentsInChildren<Joint2D>();
 
         SetAngularDamping(
             m_normalAngularDamping);
@@ -170,6 +172,15 @@ public class BodyPart : MonoBehaviour
                 {
                     m_spriteRenderers[0].sprite =
                         data.HeadBroken;
+                }
+            }
+
+            // ジョイントを外す
+            foreach (Joint2D joint in m_joints)
+            {
+                if (joint != null)
+                {
+                    Destroy(joint);
                 }
             }
 

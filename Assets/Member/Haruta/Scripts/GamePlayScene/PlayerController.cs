@@ -40,6 +40,12 @@ public class PlayerController : MonoBehaviour
 
     public BodyPart[] BodyParts => m_bodyParts;
 
+    private float m_powerMultiplier = 1.0f;
+
+    public void SetPowerMultiplier(float multiplier)
+    {
+        m_powerMultiplier = multiplier;
+    }
 
     private IPlayerInput m_input;
 
@@ -134,7 +140,7 @@ public class PlayerController : MonoBehaviour
 
 
             part.Rotate(
-                m_characterData.Torque,
+                m_characterData.Torque * m_powerMultiplier,
                 !m_isPlayer1);
         }
     }

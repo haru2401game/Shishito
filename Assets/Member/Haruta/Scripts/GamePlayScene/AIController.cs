@@ -12,12 +12,39 @@ public class AIController : MonoBehaviour, IPlayerInput
 
     private float m_timer;
 
+    private float m_powerMultiplier = 1.0f;
 
     public void Initialize(PlayerController player)
     {
         m_player = player;
         m_enable = true;
         m_timer = 0.0f;
+
+        int rating =
+            PlayerPrefs.GetInt(
+                "Rating",
+                1500);
+
+        // 1500～3000で1.0～2.0倍
+        m_powerMultiplier =
+            Mathf.Clamp(
+                1.0f + (rating - 1500) / 1500.0f,
+                1.0f,
+                2.0f);
+
+        // PlayerControllerへ渡す
+        m_player.SetPowerMultiplier(
+            m_powerMultiplier);
+
+        // レートが高いほど考える速度も速い
+        m_inputInterval =
+            Mathf.Lerp(
+                0.01f,
+                0.003f,
+                Mathf.InverseLerp(
+                    1500,
+                    3000,
+                    rating));
     }
 
 

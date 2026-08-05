@@ -6,13 +6,6 @@ using TMPro;
 
 public class ResultSceneManager : SceneManagerBase
 {
-    private const string RatingKey = "Rating";
-
-    private const int DefaultRating = 1500;
-    private const int CPURating = 1500;
-
-    private const float RatingK = 32.0f;
-
     [Header("キャラ表示用Image")]
     [SerializeField]
     private Image m_winnerImage;
@@ -123,32 +116,29 @@ public class ResultSceneManager : SceneManagerBase
         m_loserImage.gameObject.SetActive(false);
 
         // レート更新
-        int beforeRating =
-            PlayerPrefs.GetInt(
-                RatingKey,
-                DefaultRating);
+        int before = AIRatingManager.Rating;
 
+        int after =
+            AIRatingManager.UpdateRating(
+                GameDataManager.Instance.WinnerPlayer == 0);
 
-        int afterRating =
-            UpdateRating();
+        m_currentBeforeRating = before;
+        m_currentAfterRating = after;
 
+        SendRatingScore(m_currentAfterRating);
 
-        m_currentBeforeRating = beforeRating;
-        m_currentAfterRating = afterRating;
+        if (GameDataManager.Instance.CurrentGameMode == GameMode.VSCPU)
+        {
+            m_ratingPanel.SetActive(true);
 
-
-if (GameDataManager.Instance.CurrentGameMode == GameMode.VSCPU)
-{
-    m_ratingPanel.SetActive(true);
-
-    // 初期表示だけ設定
-    m_ratingText.text = beforeRating.ToString();
-    m_ratingChangeText.text = "";
-}
-else
-{
-    m_ratingPanel.SetActive(false);
-}
+            // 初期表示だけ設定
+            m_ratingText.text = before.ToString();
+            m_ratingChangeText.text = "";
+        }
+        else
+        {
+            m_ratingPanel.SetActive(false);
+        }
 
         m_winnerImage.rectTransform.localScale = Vector3.one;
         m_loserImage.rectTransform.localScale = Vector3.one;
@@ -169,18 +159,35 @@ else
         if (m_isChangingScene)
             return;
 
-
-        if (Input.GetKeyDown(KeyCode.Space) ||
-            Input.GetKeyDown(KeyCode.Return))
+        if (IsMobile())
         {
-            m_isChangingScene = true;
-
-
-            FadeManager.Instance.FadeOut(() =>
+            if (IsTouch()
+            && !m_isChangingScene)
             {
-                SceneChangeManager.Instance.ChangeScene(
-                    "CharacterSelectScene");
-            });
+                m_isChangingScene = true;
+
+
+                FadeManager.Instance.FadeOut(() =>
+                {
+                    SceneChangeManager.Instance.ChangeScene(
+                        "CharacterSelectScene");
+                });
+            }
+        }
+        else
+        {
+            if ((Input.GetKeyDown(KeyCode.Space) ||
+            Input.GetKeyDown(KeyCode.Return)) && !m_isChangingScene)
+            {
+                m_isChangingScene = true;
+
+
+                FadeManager.Instance.FadeOut(() =>
+                {
+                    SceneChangeManager.Instance.ChangeScene(
+                        "CharacterSelectScene");
+                });
+            }
         }
     }
 
@@ -459,88 +466,6 @@ else
         }
     }
 
-    /// <summary>
-    /// AI対戦時のレート更新
-    /// </summary>
-    /// <summary>
-    /// AI対戦時のレート更新
-    /// </summary>
-    private int UpdateRating()
-    {
-        if (GameDataManager.Instance.CurrentGameMode != GameMode.VSCPU)
-            return PlayerPrefs.GetInt(
-                RatingKey,
-                DefaultRating);
-
-
-        int playerRating =
-            PlayerPrefs.GetInt(
-                RatingKey,
-                DefaultRating);
-
-
-        int cpuRating = CPURating;
-
-
-        // 勝敗
-        float result;
-
-        if (GameDataManager.Instance.WinnerPlayer == 0)
-        {
-            // 勝利
-            result = 1.0f;
-        }
-        else
-        {
-            // 敗北
-            result = 0.0f;
-        }
-
-
-        // 期待勝率
-        float expected =
-            1.0f /
-            (
-                1.0f +
-                Mathf.Pow(
-                    10,
-                    (cpuRating - playerRating) / 400.0f)
-            );
-
-
-        // レート変動
-        int change =
-            Mathf.RoundToInt(
-                RatingK *
-                (result - expected));
-
-
-        playerRating += change;
-
-
-        // 下限
-        playerRating =
-            Mathf.Max(
-                0,
-                playerRating);
-
-
-        PlayerPrefs.SetInt(
-            RatingKey,
-            playerRating);
-
-
-        PlayerPrefs.Save();
-
-        // Unityroomランキング送信
-        SendRatingScore(playerRating);
-
-        Debug.Log(
-    $"レート変動:{change} 現在レート:{playerRating}");
-
-        return playerRating;
-    }
-
     private IEnumerator RatingAnimation(
     int before,
     int after)
@@ -640,12 +565,5 @@ else
             rating,
             ScoreboardWriteMode.HighScoreDesc
         );
-    }
-
-    public static int GetRating()
-    {
-        return PlayerPrefs.GetInt(
-            "Rating",
-            1500);
     }
 }

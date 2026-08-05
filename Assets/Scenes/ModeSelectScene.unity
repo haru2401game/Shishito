@@ -237,6 +237,7 @@ GameObject:
   - component: {fileID: 263912030}
   - component: {fileID: 263912029}
   - component: {fileID: 263912028}
+  - component: {fileID: 263912031}
   m_Layer: 5
   m_Name: CPUMode
   m_TagString: Untagged
@@ -301,6 +302,19 @@ RectTransform:
   m_AnchoredPosition: {x: -650, y: -100}
   m_SizeDelta: {x: 500, y: 350}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &263912031
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 263912027}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 712c2334670078f4baf0056ab35806b9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ModeSelectButton
+  m_mode: 1
 --- !u!1 &273844924
 GameObject:
   m_ObjectHideFlags: 0
@@ -826,6 +840,7 @@ GameObject:
   - component: {fileID: 1202338212}
   - component: {fileID: 1202338213}
   - component: {fileID: 1202338214}
+  - component: {fileID: 1202338215}
   m_Layer: 5
   m_Name: LocalMode
   m_TagString: Untagged
@@ -890,6 +905,19 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &1202338215
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1202338211}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 712c2334670078f4baf0056ab35806b9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ModeSelectButton
+  m_mode: 0
 --- !u!1 &1525461097
 GameObject:
   m_ObjectHideFlags: 0
