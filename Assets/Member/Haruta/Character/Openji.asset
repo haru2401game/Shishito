@@ -17,7 +17,7 @@ MonoBehaviour:
   CharacterFullImage: {fileID: 3303050523841482426, guid: cac2d06f14a4e83458bec0f3aeb24992, type: 3}
   Description: "\u307F\u304B\u3093\u3067\u3059"
   HeadBroken: {fileID: -4215009471226816381, guid: 1637772d1a271634ab6555316543678f, type: 3}
-  CharacterVoice: {fileID: 0}
+  CharacterVoice: {fileID: 8300000, guid: a9651b10dfddfa2488e3840d6eb75f7b, type: 3}
   Head: {fileID: 5650118960436145381, guid: b9f20a5747acef64fb78c94c1ed7545a, type: 3}
   LeftArm: {fileID: -4971675507955262671, guid: 3aeac671aa6a25245a4f1c8b0b747611, type: 3}
   RightArm: {fileID: -6303024636284247684, guid: 9305382f7e6b5284cb8981d5ad5375ef, type: 3}
@@ -35,6 +35,6 @@ MonoBehaviour:
   m_winVoices: []
   m_loseVoices: []
   m_characterPrefab: {fileID: 4021948337280290349, guid: 7dfddb76aa7201840ac5dfc4883ca817, type: 3}
-  m_titleCharacterPrefab: {fileID: 4021948337280290349, guid: 1b105fa7edf1ae8499aa33cc5df34673, type: 3}
-  m_torque: 50
+  m_titleCharacterPrefab: {fileID: 4021948337280290349, guid: c94f6cbc5665c4449975ff1f7bfb5348, type: 3}
+  m_torque: 100
   m_canBreakParts: 1
