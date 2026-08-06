@@ -33,8 +33,7 @@ public class PhotonManager :
 
     private void Awake()
     {
-        if (m_instance != null &&
-            m_instance != this)
+        if (m_instance != null)
         {
             Destroy(gameObject);
             return;
@@ -55,17 +54,6 @@ public class PhotonManager :
     {
         if (m_runner != null)
             return m_runner;
-
-
-        NetworkRunner existing =
-            GetComponent<NetworkRunner>();
-
-        if (existing != null)
-        {
-            m_runner = existing;
-
-            return m_runner;
-        }
 
 
         m_runner =
@@ -146,18 +134,14 @@ public class PhotonManager :
     /// ルーム参加
     /// </summary>
     public async Task<bool> JoinRoom(
-        string roomName)
+    string roomName)
     {
         if (string.IsNullOrEmpty(roomName))
             return false;
 
 
-        await ShutdownRunner();
-
-
         m_runner =
             CreateRunner();
-
 
 
         StartGameResult result =
@@ -167,15 +151,12 @@ public class PhotonManager :
                     GameMode =
                         Fusion.GameMode.Client,
 
-
                     SessionName =
                         roomName,
-
 
                     SceneManager =
                         new NetworkSceneManagerDefault()
                 });
-
 
 
         Debug.Log(
