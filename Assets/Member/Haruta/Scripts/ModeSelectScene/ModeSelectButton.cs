@@ -1,12 +1,12 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-public class ModeSelectButton : MonoBehaviour,
+public class ModeSelectButton :
+    MonoBehaviour,
     IPointerClickHandler
 {
     [SerializeField]
     private ModeSelectSceneManager.SelectMode m_mode;
-
 
     public void OnPointerClick(
         PointerEventData eventData)
@@ -14,8 +14,7 @@ public class ModeSelectButton : MonoBehaviour,
         if (!Application.isMobilePlatform)
             return;
 
-
-        ModeSelectSceneManager.Instance
-            .SelectMobileMode(m_mode);
+        ModeSelectSceneManager.Instance.ChangeMode(m_mode);
+        ModeSelectSceneManager.Instance.ConfirmMode();
     }
 }
