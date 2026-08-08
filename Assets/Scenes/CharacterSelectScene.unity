@@ -1366,6 +1366,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharacterSelectButton
   m_input: 1
+  m_normalColor: {r: 1, g: 1, b: 1, a: 1}
+  m_pressedColor: {r: 0, g: 0, b: 0, a: 1}
 --- !u!114 &529569644
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2639,6 +2641,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharacterSelectButton
   m_input: 3
+  m_normalColor: {r: 1, g: 1, b: 1, a: 1}
+  m_pressedColor: {r: 0, g: 0, b: 0, a: 1}
 --- !u!114 &1155596075
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2728,6 +2732,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharacterSelectButton
   m_input: 2
+  m_normalColor: {r: 1, g: 1, b: 1, a: 1}
+  m_pressedColor: {r: 0, g: 0, b: 0, a: 1}
 --- !u!114 &1162508500
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4263,6 +4269,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharacterSelectButton
   m_input: 0
+  m_normalColor: {r: 1, g: 1, b: 1, a: 1}
+  m_pressedColor: {r: 0, g: 0, b: 0, a: 1}
 --- !u!114 &1889229422
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4718,6 +4726,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharacterSelectButton
   m_input: 4
+  m_normalColor: {r: 1, g: 1, b: 1, a: 1}
+  m_pressedColor: {r: 0, g: 0, b: 0, a: 1}
 --- !u!114 &2016606941
 MonoBehaviour:
   m_ObjectHideFlags: 0

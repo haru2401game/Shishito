@@ -148,6 +148,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4da422411aa021541a056e2b011e1634, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PhotonManager
+  m_onlineGameDataPrefab: {fileID: 5933450224128223137, guid: 20d9fd5c5fab61d4184ce467f1c47287, type: 3}
 --- !u!4 &129121516
 Transform:
   m_ObjectHideFlags: 0

@@ -1,11 +1,10 @@
 using Fusion;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-
-public class RoomWaitingSceneManager : SceneManagerBase
+public class RoomWaitingSceneManager :
+    SceneManagerBase
 {
     private static RoomWaitingSceneManager m_instance;
 
@@ -13,14 +12,21 @@ public class RoomWaitingSceneManager : SceneManagerBase
         m_instance;
 
 
+
+    [Header("UI")]
     [SerializeField]
     private RoomWaitingUI m_ui;
+
+
+
+    private bool m_isRoomDisbanded;
+
 
 
     protected override void Awake()
     {
         if (m_instance != null &&
-           m_instance != this)
+            m_instance != this)
         {
             Destroy(gameObject);
             return;
@@ -28,6 +34,7 @@ public class RoomWaitingSceneManager : SceneManagerBase
 
 
         m_instance = this;
+
 
         base.Awake();
     }
@@ -37,6 +44,7 @@ public class RoomWaitingSceneManager : SceneManagerBase
     protected override void Start()
     {
         base.Start();
+
 
         FadeManager.Instance.FadeIn();
 
@@ -54,15 +62,50 @@ public class RoomWaitingSceneManager : SceneManagerBase
             PlayerLeft;
 
 
+        PhotonManager.Instance
+            .OnRoomDisbanded +=
+            RoomDisbanded;
+
+
         UpdatePlayerCount();
 
-        bool isHost =
-            PhotonManager.Instance.Runner.IsServer;
 
-        m_ui.SetCanStart(isHost);
+        // ホストかどうか
+        if (PhotonManager.Instance.Runner != null)
+        {
+            bool isHost =
+                PhotonManager.Instance
+                .Runner
+                .IsServer;
+
+
+            m_ui.SetCanStart(
+                isHost &&
+                GetPlayerCount() >= 2);
+        }
     }
 
+
+
     private void Update()
+    {
+        // ルーム解散後
+        if (m_isRoomDisbanded)
+        {
+            UpdateDisbandedInput();
+            return;
+        }
+
+
+        UpdateInput();
+    }
+
+
+
+    /// <summary>
+    /// 通常操作
+    /// </summary>
+    private void UpdateInput()
     {
         if (Input.GetKeyDown(KeyCode.W))
         {
@@ -82,6 +125,25 @@ public class RoomWaitingSceneManager : SceneManagerBase
         }
     }
 
+
+
+    /// <summary>
+    /// ルーム解散後の操作
+    /// </summary>
+    private void UpdateDisbandedInput()
+    {
+        if (!Input.anyKeyDown)
+            return;
+
+
+        ReturnToRoomMatch();
+    }
+
+
+
+    /// <summary>
+    /// 決定
+    /// </summary>
     private void Confirm()
     {
         switch (m_ui.CurrentSelect)
@@ -95,48 +157,210 @@ public class RoomWaitingSceneManager : SceneManagerBase
 
             case RoomWaitingUI.SelectMenu.Start:
 
-                if (!PhotonManager.Instance.Runner.IsServer)
-                    return;
-
-
                 StartGame();
 
                 break;
         }
     }
 
+
+
+    /// <summary>
+    /// ルーム退出
+    /// </summary>
     private async void LeaveRoom()
     {
-        await PhotonManager.Instance.LeaveRoom();
+        await PhotonManager.Instance
+            .LeaveRoom();
 
 
         FadeManager.Instance.FadeOut(() =>
         {
             SceneChangeManager.Instance
-                .ChangeScene("OnlineMenuScene");
+                .ChangeScene(
+                    "OnlineMenuScene");
         });
     }
 
+
+
+    /// <summary>
+    /// ゲーム開始
+    /// </summary>
     private void StartGame()
     {
-        if (PhotonManager.Instance.Runner == null)
-            return;
+        NetworkRunner runner =
+            PhotonManager.Instance.Runner;
 
-        int count =
-        PhotonManager.Instance.Runner
-        .ActivePlayers
-        .Count();
 
-        if (count < 2)
+        if (runner == null)
         {
-            Debug.Log("プレイヤー待機中");
+            Debug.LogWarning(
+                "NetworkRunnerが存在しません。");
+
             return;
         }
 
-        PhotonManager.Instance.Runner.LoadScene(
-            "CharacterSelectScene",
-            LoadSceneMode.Single);
+
+        // ホスト以外は開始できない
+        if (!runner.IsServer)
+        {
+            Debug.LogWarning(
+                "ゲーム開始はルーム主のみ可能です。");
+
+            return;
+        }
+
+
+        // プレイヤー人数確認
+        int playerCount =
+            GetPlayerCount();
+
+
+        if (playerCount < 2)
+        {
+            Debug.Log(
+                "プレイヤーが2人揃っていません。");
+
+            return;
+        }
+
+
+        Debug.Log(
+            "ゲーム開始");
+
+
+        Debug.Log(
+            "CharacterSelectSceneへ移動します。");
+
+
+        var result =
+            runner.LoadScene(
+                "CharacterSelectScene",
+                LoadSceneMode.Single);
+
+        Debug.Log(
+            $"LoadScene実行 : {result}");
     }
+
+
+
+    /// <summary>
+    /// プレイヤー参加
+    /// </summary>
+    private void PlayerJoined(
+        PlayerRef player)
+    {
+        Debug.Log(
+            $"プレイヤー参加 : {player}");
+
+
+        UpdatePlayerCount();
+    }
+
+
+
+    /// <summary>
+    /// プレイヤー退出
+    /// </summary>
+    private void PlayerLeft(
+        PlayerRef player)
+    {
+        Debug.Log(
+            $"プレイヤー退出 : {player}");
+
+
+        UpdatePlayerCount();
+    }
+
+
+
+    /// <summary>
+    /// プレイヤー人数更新
+    /// </summary>
+    private void UpdatePlayerCount()
+    {
+        int count =
+            GetPlayerCount();
+
+
+        m_ui.UpdatePlayerCount(
+            count);
+
+
+        // ホストだけSTART可能
+        NetworkRunner runner =
+            PhotonManager.Instance.Runner;
+
+
+        if (runner == null)
+            return;
+
+
+        bool isHost =
+            runner.IsServer;
+
+
+        m_ui.SetCanStart(
+            isHost &&
+            count >= 2);
+    }
+
+
+
+    /// <summary>
+    /// プレイヤー人数取得
+    /// </summary>
+    private int GetPlayerCount()
+    {
+        NetworkRunner runner =
+            PhotonManager.Instance.Runner;
+
+
+        if (runner == null)
+            return 0;
+
+
+        return runner.ActivePlayers.Count();
+    }
+
+
+
+    /// <summary>
+    /// ルーム解散
+    /// </summary>
+    private void RoomDisbanded()
+    {
+        if (m_isRoomDisbanded)
+            return;
+
+
+        Debug.Log(
+            "ルームが解散されました");
+
+
+        m_isRoomDisbanded = true;
+
+
+        m_ui.ShowRoomDisbanded();
+    }
+
+
+
+    /// <summary>
+    /// ルームマッチへ戻る
+    /// </summary>
+    private void ReturnToRoomMatch()
+    {
+        FadeManager.Instance.FadeOut(() =>
+        {
+            SceneChangeManager.Instance
+                .ChangeScene(
+                    "RoomMatchScene");
+        });
+    }
+
+
 
     private void OnDestroy()
     {
@@ -152,38 +376,10 @@ public class RoomWaitingSceneManager : SceneManagerBase
         PhotonManager.Instance
             .OnPlayerLeftRoom -=
             PlayerLeft;
-    }
 
 
-
-    private void PlayerJoined(
-        PlayerRef player)
-    {
-        UpdatePlayerCount();
-    }
-
-
-
-    private void PlayerLeft(
-        PlayerRef player)
-    {
-        UpdatePlayerCount();
-    }
-
-
-
-    private void UpdatePlayerCount()
-    {
-        if (PhotonManager.Instance.Runner == null)
-            return;
-
-
-        int count =
-            PhotonManager.Instance.Runner
-            .ActivePlayers
-            .Count();
-
-
-        m_ui.UpdatePlayerCount(count);
+        PhotonManager.Instance
+            .OnRoomDisbanded -=
+            RoomDisbanded;
     }
 }
