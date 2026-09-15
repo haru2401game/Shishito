@@ -2,9 +2,10 @@ using Fusion;
 using Fusion.Sockets;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using UnityEngine;
-
+using UnityEngine.SceneManagement;
 
 public class PhotonManager :
     MonoBehaviour,
@@ -16,6 +17,9 @@ public class PhotonManager :
         m_instance;
 
 
+    // =============================
+    // Runner
+    // =============================
 
     private NetworkRunner m_runner;
 
@@ -23,13 +27,41 @@ public class PhotonManager :
         m_runner;
 
 
+    // =============================
+    // Network Prefab
+    // =============================
+
+    [Header("Network Prefab")]
+    [SerializeField]
+    private NetworkObject m_onlineGameDataPrefab;
+
+    private NetworkObject m_onlineGameData;
+
+
+    // =============================
+    // Room Event
+    // =============================
 
     public Action<List<SessionInfo>>
         OnRoomListUpdated;
-    public Action<PlayerRef> OnPlayerJoinedRoom;
-    public Action<PlayerRef> OnPlayerLeftRoom;
+
+    public Action<PlayerRef>
+        OnPlayerJoinedRoom;
+
+    public Action<PlayerRef>
+        OnPlayerLeftRoom;
 
 
+    public Action
+        OnRoomDisbanded;
+
+
+    private bool m_isLeavingRoom;
+
+
+    // =============================
+    // Awake
+    // =============================
 
     private void Awake()
     {
@@ -43,29 +75,19 @@ public class PhotonManager :
 
         m_instance = this;
 
+
         DontDestroyOnLoad(gameObject);
     }
 
 
+    // =============================
+    // Runner生成
+    // =============================
 
-    /// <summary>
-    /// Runner生成
-    /// </summary>
     private NetworkRunner CreateRunner()
     {
         if (m_runner != null)
             return m_runner;
-
-
-        NetworkRunner existing =
-            GetComponent<NetworkRunner>();
-
-        if (existing != null)
-        {
-            m_runner = existing;
-
-            return m_runner;
-        }
 
 
         m_runner =
@@ -75,19 +97,45 @@ public class PhotonManager :
         m_runner.AddCallbacks(this);
 
 
+        Debug.Log(
+            "[Photon] NetworkRunner生成");
+
+
         return m_runner;
     }
 
 
+    // =============================
+    // Scene Manager
+    // =============================
 
-    /// <summary>
-    /// ロビー参加
-    /// </summary>
-    /// <summary>
-    /// ロビー参加
-    /// </summary>
+    private NetworkSceneManagerDefault CreateSceneManager()
+    {
+        NetworkSceneManagerDefault sceneManager =
+            GetComponent<NetworkSceneManagerDefault>();
+
+
+        if (sceneManager == null)
+        {
+            sceneManager =
+                gameObject.AddComponent<
+                    NetworkSceneManagerDefault>();
+        }
+
+
+        return sceneManager;
+    }
+
+
+    // =============================
+    // Lobby
+    // =============================
+
     public async Task<bool> JoinLobby()
     {
+        m_isLeavingRoom = false;
+
+
         m_runner =
             CreateRunner();
 
@@ -96,27 +144,39 @@ public class PhotonManager :
             await m_runner.JoinSessionLobby(
                 SessionLobby.Shared);
 
+
         Debug.Log(
             result.Ok
-            ? "ロビー接続成功"
-            : $"ロビー接続失敗 : {result.ShutdownReason}");
+                ? "[Photon] ロビー接続成功"
+                : $"[Photon] ロビー接続失敗 : " +
+                  $"{result.ShutdownReason}");
+
 
         return result.Ok;
     }
 
 
+    // =============================
+    // Create Room
+    // =============================
 
-    /// <summary>
-    /// ルーム作成
-    /// </summary>
     public async Task<bool> CreateRoom(
         string roomName)
     {
         if (string.IsNullOrEmpty(roomName))
             return false;
 
+
+        m_isLeavingRoom = false;
+
+
         m_runner =
             CreateRunner();
+
+
+        NetworkSceneManagerDefault sceneManager =
+            CreateSceneManager();
+
 
         StartGameResult result =
             await m_runner.StartGame(
@@ -129,22 +189,47 @@ public class PhotonManager :
                         roomName,
 
                     SceneManager =
-                        new NetworkSceneManagerDefault()
+                        sceneManager
                 });
 
-        Debug.Log(
-            result.Ok
-            ? $"ルーム作成成功 : {roomName}"
-            : $"作成失敗 : {result.ShutdownReason}");
 
-        return result.Ok;
+        if (!result.Ok)
+        {
+            Debug.LogError(
+                "[Photon] ルーム作成失敗 : " +
+                result.ShutdownReason);
+
+            return false;
+        }
+
+
+        Debug.Log(
+            "[Photon] ルーム作成成功 : " +
+            roomName);
+
+
+        Debug.Log(
+            "[Photon] Host起動完了\n" +
+            $"Players = {m_runner.ActivePlayers.Count()}\n" +
+            $"LocalPlayer = {m_runner.LocalPlayer}\n" +
+            $"IsServer = {m_runner.IsServer}");
+
+
+        // =============================
+        // すでに2人いる場合
+        // =============================
+
+        TrySpawnOnlineGameData();
+
+
+        return true;
     }
 
 
+    // =============================
+    // Join Room
+    // =============================
 
-    /// <summary>
-    /// ルーム参加
-    /// </summary>
     public async Task<bool> JoinRoom(
         string roomName)
     {
@@ -152,12 +237,15 @@ public class PhotonManager :
             return false;
 
 
-        await ShutdownRunner();
+        m_isLeavingRoom = false;
 
 
         m_runner =
             CreateRunner();
 
+
+        NetworkSceneManagerDefault sceneManager =
+            CreateSceneManager();
 
 
         StartGameResult result =
@@ -167,39 +255,54 @@ public class PhotonManager :
                     GameMode =
                         Fusion.GameMode.Client,
 
-
                     SessionName =
                         roomName,
 
-
                     SceneManager =
-                        new NetworkSceneManagerDefault()
+                        sceneManager
                 });
 
 
+        if (!result.Ok)
+        {
+            Debug.LogError(
+                "[Photon] 参加失敗 : " +
+                result.ShutdownReason);
+
+            return false;
+        }
+
 
         Debug.Log(
-            result.Ok
-            ? $"参加成功 : {roomName}"
-            : $"参加失敗 : {result.ShutdownReason}");
+            "[Photon] 参加成功 : " +
+            roomName);
 
 
-        return result.Ok;
+        Debug.Log(
+            "[Photon] Client起動完了\n" +
+            $"LocalPlayer = {m_runner.LocalPlayer}\n" +
+            $"IsServer = {m_runner.IsServer}");
+
+
+        return true;
     }
 
 
+    // =============================
+    // Leave
+    // =============================
 
-    /// <summary>
-    /// 退出
-    /// </summary>
     public async Task LeaveRoom()
     {
+        m_isLeavingRoom = true;
+
+
         await ShutdownRunner();
 
-        Debug.Log(
-            "Photon退出");
-    }
 
+        Debug.Log(
+            "[Photon] Photon退出");
+    }
 
 
     private async Task ShutdownRunner()
@@ -208,18 +311,24 @@ public class PhotonManager :
             return;
 
 
-        await m_runner.Shutdown();
-
-
-        Destroy(m_runner);
+        NetworkRunner runner =
+            m_runner;
 
 
         m_runner = null;
 
 
+        m_onlineGameData = null;
+
+
+        await runner.Shutdown();
+
+
+        Destroy(runner.gameObject);
+
+
         await Task.Yield();
     }
-
 
 
     public bool IsConnected =>
@@ -227,17 +336,17 @@ public class PhotonManager :
         m_runner.IsRunning;
 
 
-
-    //=============================
+    // =============================
     // Session List
-    //=============================
+    // =============================
 
     public void OnSessionListUpdated(
         NetworkRunner runner,
         List<SessionInfo> sessionList)
     {
         Debug.Log(
-            $"公開ルーム数 : {sessionList.Count}");
+            $"[Photon] 公開ルーム数 : " +
+            $"{sessionList.Count}");
 
 
         OnRoomListUpdated?.Invoke(
@@ -245,37 +354,291 @@ public class PhotonManager :
     }
 
 
-
-    //=============================
-    // Callbacks
-    //=============================
+    // =============================
+    // Player Joined
+    // =============================
 
     public void OnPlayerJoined(
-    NetworkRunner runner,
-    PlayerRef player)
+        NetworkRunner runner,
+        PlayerRef player)
     {
         Debug.Log(
-            $"プレイヤー参加 : {player}");
+            "[Photon] プレイヤー参加 : " +
+            $"{player}");
 
-        OnPlayerJoinedRoom?.Invoke(player);
+
+        OnPlayerJoinedRoom?.Invoke(
+            player);
+
+
+        if (!runner.IsServer)
+            return;
+
+
+        Debug.Log(
+            "[Photon] Host側 Player数 : " +
+            $"{runner.ActivePlayers.Count()}");
+
+
+        // 2人以上なら生成
+        TrySpawnOnlineGameData();
     }
 
+
+    // =============================
+    // Player Left
+    // =============================
 
     public void OnPlayerLeft(
-    NetworkRunner runner,
-    PlayerRef player)
+        NetworkRunner runner,
+        PlayerRef player)
     {
         Debug.Log(
-            $"プレイヤー退出 : {player}");
+            "[Photon] プレイヤー退出 : " +
+            $"{player}");
 
-        OnPlayerLeftRoom?.Invoke(player);
+
+        OnPlayerLeftRoom?.Invoke(
+            player);
+
+
+        if (!runner.IsServer)
+            return;
+
+
+        // 2人未満になったらReadyをリセット
+        if (m_onlineGameData != null &&
+            runner.ActivePlayers.Count() < 2)
+        {
+            OnlineGameData data =
+                m_onlineGameData.GetComponent<
+                    OnlineGameData>();
+
+
+            if (data != null)
+            {
+                data.Player1Ready = false;
+                data.Player2Ready = false;
+
+
+                Debug.Log(
+                    "[Photon] プレイヤー退出によりReadyをリセット");
+            }
+        }
     }
 
+
+    // =============================
+    // OnlineGameData
+    // =============================
+
+    private void TrySpawnOnlineGameData()
+    {
+        if (m_runner == null)
+            return;
+
+
+        if (!m_runner.IsRunning)
+            return;
+
+
+        if (!m_runner.IsServer)
+            return;
+
+
+        int playerCount =
+            m_runner.ActivePlayers.Count();
+
+
+        if (playerCount < 2)
+        {
+            Debug.Log(
+                "[Photon] " +
+                $"OnlineGameData待機中 : " +
+                $"PlayerCount={playerCount}");
+
+            return;
+        }
+
+
+        SpawnOnlineGameData(
+            m_runner);
+    }
+
+
+    private void SpawnOnlineGameData(
+        NetworkRunner runner)
+    {
+        if (!runner.IsServer)
+            return;
+
+
+        if (m_onlineGameData != null)
+        {
+            Debug.Log(
+                "[Photon] " +
+                "OnlineGameDataは既に存在します。");
+
+            return;
+        }
+
+
+        if (m_onlineGameDataPrefab == null)
+        {
+            Debug.LogError(
+                "[Photon] " +
+                "OnlineGameDataPrefabが設定されていません。");
+
+            return;
+        }
+
+
+        Debug.Log(
+            "[Photon] OnlineGameData Spawn開始");
+
+
+        m_onlineGameData =
+            runner.Spawn(
+                m_onlineGameDataPrefab,
+                Vector3.zero,
+                Quaternion.identity);
+
+
+        if (m_onlineGameData == null)
+        {
+            Debug.LogError(
+                "[Photon] " +
+                "OnlineGameData Spawn失敗");
+
+            return;
+        }
+
+
+        Debug.Log(
+            "[Photon] OnlineGameData Spawn成功\n" +
+            $"NetworkObject = {m_onlineGameData}\n" +
+            $"NetworkId = {m_onlineGameData.Id}");
+    }
+
+
+    // =============================
+    // Shutdown
+    // =============================
+
+    public void OnShutdown(
+        NetworkRunner runner,
+        ShutdownReason shutdownReason)
+    {
+        Debug.Log(
+            "[Photon] Shutdown : " +
+            shutdownReason);
+
+
+        if (!m_isLeavingRoom &&
+            !runner.IsServer)
+        {
+            Debug.Log(
+                "[Photon] " +
+                "ホストが退出したためルーム解散");
+
+
+            OnRoomDisbanded?.Invoke();
+        }
+
+
+        m_onlineGameData = null;
+
+
+        m_isLeavingRoom = false;
+    }
+
+
+    // =============================
+    // Network Input
+    // =============================
 
     public void OnInput(
         NetworkRunner runner,
         NetworkInput input)
     {
+        NetworkInputData data =
+            new NetworkInputData();
+
+        NetworkButtons buttons =
+            default;
+
+        // =========================
+        // 1P / 2P入力
+        // =========================
+
+        if (runner.IsServer)
+        {
+            // Host = 1P
+
+            if (Input.GetKey(KeyCode.W))
+            {
+                buttons.Set(
+                    NetworkInputButton.Up,
+                    true);
+            }
+
+            if (Input.GetKey(KeyCode.A))
+            {
+                buttons.Set(
+                    NetworkInputButton.Left,
+                    true);
+            }
+
+            if (Input.GetKey(KeyCode.S))
+            {
+                buttons.Set(
+                    NetworkInputButton.Down,
+                    true);
+            }
+
+            if (Input.GetKey(KeyCode.D))
+            {
+                buttons.Set(
+                    NetworkInputButton.Right,
+                    true);
+            }
+        }
+        else
+        {
+            // Client = 2P
+
+            if (Input.GetKey(KeyCode.UpArrow))
+            {
+                buttons.Set(
+                    NetworkInputButton.Up,
+                    true);
+            }
+
+            if (Input.GetKey(KeyCode.LeftArrow))
+            {
+                buttons.Set(
+                    NetworkInputButton.Left,
+                    true);
+            }
+
+            if (Input.GetKey(KeyCode.DownArrow))
+            {
+                buttons.Set(
+                    NetworkInputButton.Down,
+                    true);
+            }
+
+            if (Input.GetKey(KeyCode.RightArrow))
+            {
+                buttons.Set(
+                    NetworkInputButton.Right,
+                    true);
+            }
+        }
+
+        data.Buttons = buttons;
+
+        input.Set(data);
     }
 
 
@@ -287,20 +650,15 @@ public class PhotonManager :
     }
 
 
-    public void OnShutdown(
-        NetworkRunner runner,
-        ShutdownReason shutdownReason)
-    {
-        Debug.Log(
-            shutdownReason);
-    }
-
+    // =============================
+    // Connection
+    // =============================
 
     void INetworkRunnerCallbacks.OnConnectedToServer(
-    NetworkRunner runner)
+        NetworkRunner runner)
     {
         Debug.Log(
-            "Server接続");
+            "[Photon] Server接続");
     }
 
 
@@ -309,6 +667,7 @@ public class PhotonManager :
         NetDisconnectReason reason)
     {
         Debug.Log(
+            "[Photon] Server切断 : " +
             reason);
     }
 
@@ -326,8 +685,15 @@ public class PhotonManager :
         NetAddress remoteAddress,
         NetConnectFailedReason reason)
     {
+        Debug.LogError(
+            "[Photon] 接続失敗 : " +
+            reason);
     }
 
+
+    // =============================
+    // Simulation
+    // =============================
 
     public void OnUserSimulationMessage(
         NetworkRunner runner,
@@ -354,17 +720,38 @@ public class PhotonManager :
     }
 
 
-    public void OnSceneLoadDone(
-        NetworkRunner runner)
-    {
-    }
-
+    // =============================
+    // Scene
+    // =============================
 
     public void OnSceneLoadStart(
         NetworkRunner runner)
     {
+        Debug.Log(
+            "[Photon] シーンロード開始 : " +
+            $"{runner.SimulationUnityScene.name}");
     }
 
+
+    public void OnSceneLoadDone(
+        NetworkRunner runner)
+    {
+        Debug.Log(
+            "[Photon] シーンロード完了 : " +
+            $"{SceneManager.GetActiveScene().name}");
+
+
+        // HostならOnlineGameDataを再確認
+        if (runner.IsServer)
+        {
+            TrySpawnOnlineGameData();
+        }
+    }
+
+
+    // =============================
+    // AOI
+    // =============================
 
     public void OnObjectEnterAOI(
         NetworkRunner runner,
@@ -382,12 +769,20 @@ public class PhotonManager :
     }
 
 
+    // =============================
+    // Host Migration
+    // =============================
+
     public void OnHostMigration(
         NetworkRunner runner,
         HostMigrationToken token)
     {
     }
 
+
+    // =============================
+    // Authentication
+    // =============================
 
     public void OnCustomAuthenticationResponse(
         NetworkRunner runner,

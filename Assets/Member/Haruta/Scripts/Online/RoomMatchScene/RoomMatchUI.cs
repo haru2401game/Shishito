@@ -4,45 +4,59 @@ using System.Collections.Generic;
 using Fusion;
 using UnityEngine.UI;
 
+
 public class RoomMatchUI : MonoBehaviour
 {
     [Header("固定選択UI")]
     [SerializeField]
     private Image m_backImage;
 
+
     [SerializeField]
     private Image m_createImage;
+
 
 
     [Header("公開ルーム一覧")]
     [SerializeField]
     private Transform m_roomListRoot;
 
+
     [SerializeField]
     private RoomItemUI m_roomItemPrefab;
 
+
     [SerializeField]
     private ScrollRect m_scrollRect;
+
 
 
     [Header("選択色")]
     [SerializeField]
     private Color m_normalColor = Color.white;
 
+
     [SerializeField]
     private Color m_selectedColor = Color.yellow;
 
-
-
-    private List<Image> m_selectImages =
-        new List<Image>();
 
 
     private List<RoomItemUI> m_items =
         new List<RoomItemUI>();
 
 
-    private int m_selectIndex;
+    private enum SelectArea
+    {
+        Back,
+        Create,
+        Room
+    }
+
+
+    private SelectArea m_area;
+
+
+    private int m_roomIndex;
 
 
 
@@ -53,20 +67,11 @@ public class RoomMatchUI : MonoBehaviour
 
     public void Initialize()
     {
-        m_selectImages.Clear();
+        m_area =
+            SelectArea.Create;
 
 
-        // 0番 戻る
-        m_selectImages.Add(
-            m_backImage);
-
-
-        // 1番 作成
-        m_selectImages.Add(
-            m_createImage);
-
-
-        m_selectIndex = 1;
+        m_roomIndex = 0;
 
 
         UpdateSelect();
@@ -75,19 +80,22 @@ public class RoomMatchUI : MonoBehaviour
 
 
     /// <summary>
-    /// 選択表示更新
+    /// 選択更新
     /// </summary>
     private void UpdateSelect()
     {
-        for (int i = 0;
-            i < m_selectImages.Count;
-            i++)
-        {
-            m_selectImages[i].color =
-                i == m_selectIndex
-                ? m_selectedColor
-                : m_normalColor;
-        }
+        // 固定UI
+        m_backImage.color =
+            m_area == SelectArea.Back
+            ? m_selectedColor
+            : m_normalColor;
+
+
+        m_createImage.color =
+            m_area == SelectArea.Create
+            ? m_selectedColor
+            : m_normalColor;
+
 
 
         UpdateRoomSelect();
@@ -96,8 +104,134 @@ public class RoomMatchUI : MonoBehaviour
 
 
     /// <summary>
-    /// ルーム一覧更新
+    /// 入力移動
     /// </summary>
+    public void MoveSelect(int value)
+    {
+        // 下
+        if (value > 0)
+        {
+            if (m_area != SelectArea.Room)
+            {
+                if (m_items.Count > 0)
+                {
+                    m_area = SelectArea.Room;
+                    m_roomIndex = 0;
+                }
+            }
+            else
+            {
+                m_roomIndex++;
+
+                if (m_roomIndex >= m_items.Count)
+                    m_roomIndex = 0;
+            }
+        }
+
+
+        // 上
+        else
+        {
+            if (m_area == SelectArea.Room)
+            {
+                if (m_roomIndex == 0)
+                {
+                    m_area = SelectArea.Create;
+                }
+                else
+                {
+                    m_roomIndex--;
+                }
+            }
+        }
+
+
+        UpdateSelect();
+    }
+
+
+
+    /// <summary>
+    /// Aキー
+    /// </summary>
+    public void SelectBack()
+    {
+        m_area =
+            SelectArea.Back;
+
+        UpdateSelect();
+    }
+
+
+
+    /// <summary>
+    /// Dキー
+    /// </summary>
+    public void SelectCreate()
+    {
+        m_area =
+            SelectArea.Create;
+
+        UpdateSelect();
+    }
+
+
+
+    /// <summary>
+    /// 決定
+    /// </summary>
+    public void Confirm()
+    {
+        Debug.Log(
+            $"決定 : {m_area}");
+
+        switch (m_area)
+        {
+            case SelectArea.Back:
+
+                RoomMatchSceneManager.Instance
+                    .Back();
+
+                break;
+
+
+            case SelectArea.Create:
+
+                RoomMatchSceneManager.Instance
+                    .OpenCreatePanel();
+
+                break;
+
+
+            case SelectArea.Room:
+
+                Debug.Log(
+                    $"選択ルーム番号 : {m_roomIndex}");
+
+                Debug.Log(
+                    $"ルーム数 : {m_items.Count}");
+
+
+                if (m_roomIndex < 0 ||
+                   m_roomIndex >= m_items.Count)
+                    return;
+
+
+                Debug.Log(
+                    $"参加ルーム : {m_items[m_roomIndex].RoomName}");
+
+
+                RoomMatchSceneManager.Instance
+                    .JoinRoom(
+                        m_items[m_roomIndex]
+                        .RoomName);
+
+                break;
+        }
+    }
+
+
+
     private void OnEnable()
     {
         PhotonManager.Instance
@@ -118,15 +252,14 @@ public class RoomMatchUI : MonoBehaviour
 
 
 
+    /// <summary>
+    /// ルーム一覧更新
+    /// </summary>
     private void UpdateRoomList(
         List<SessionInfo> rooms)
     {
         foreach (var item in m_items)
         {
-            m_selectImages.Remove(
-                item.Image);
-
-
             Destroy(item.gameObject);
         }
 
@@ -147,105 +280,30 @@ public class RoomMatchUI : MonoBehaviour
 
 
             m_items.Add(item);
-
-
-            // 選択対象に追加
-            m_selectImages.Add(
-                item.Image);
         }
 
 
 
-        if (m_selectIndex >= m_selectImages.Count)
+        if (m_roomIndex >= m_items.Count)
         {
-            m_selectIndex =
-                m_selectImages.Count - 1;
+            m_roomIndex =
+                Mathf.Max(
+                    0,
+                    m_items.Count - 1);
         }
 
 
-        UpdateSelect();
+        if (m_items.Count > 0 &&
+    m_area == SelectArea.Room)
+        {
+            m_roomIndex = 0;
+        }
     }
 
 
 
     /// <summary>
-    /// W/S選択移動
-    /// </summary>
-    public void MoveSelect(int value)
-    {
-        if (m_selectImages.Count == 0)
-            return;
-
-
-        m_selectIndex += value;
-
-
-        if (m_selectIndex < 0)
-        {
-            m_selectIndex =
-                m_selectImages.Count - 1;
-        }
-
-
-        if (m_selectIndex >= m_selectImages.Count)
-        {
-            m_selectIndex = 0;
-        }
-
-
-        UpdateSelect();
-    }
-
-
-
-    /// <summary>
-    /// 決定
-    /// </summary>
-    public void Confirm()
-    {
-        // 戻る
-        if (m_selectIndex == 0)
-        {
-            RoomMatchSceneManager.Instance
-                .Back();
-
-            return;
-        }
-
-
-
-        // 作成
-        if (m_selectIndex == 1)
-        {
-            RoomMatchSceneManager.Instance
-                .OpenCreatePanel();
-
-            return;
-        }
-
-
-
-        // ルーム参加
-        int roomIndex =
-            m_selectIndex - 2;
-
-
-        if (roomIndex < 0 ||
-           roomIndex >= m_items.Count)
-            return;
-
-
-
-        RoomMatchSceneManager.Instance
-            .JoinRoom(
-                m_items[roomIndex]
-                .RoomName);
-    }
-
-
-
-    /// <summary>
-    /// RoomItem選択表示
+    /// ルーム選択色更新
     /// </summary>
     private void UpdateRoomSelect()
     {
@@ -253,13 +311,10 @@ public class RoomMatchUI : MonoBehaviour
             i < m_items.Count;
             i++)
         {
-            int index =
-                i + 2;
-
-
             m_items[i]
                 .SetSelect(
-                    index == m_selectIndex);
+                    m_area == SelectArea.Room &&
+                    i == m_roomIndex);
         }
 
 
@@ -270,11 +325,7 @@ public class RoomMatchUI : MonoBehaviour
 
     private void ScrollToSelected()
     {
-        int roomIndex =
-            m_selectIndex - 2;
-
-
-        if (roomIndex < 0)
+        if (m_area != SelectArea.Room)
             return;
 
 
@@ -285,7 +336,7 @@ public class RoomMatchUI : MonoBehaviour
 
         float value =
             1f -
-            (float)roomIndex /
+            (float)m_roomIndex /
             (m_items.Count - 1);
 
 

@@ -90,6 +90,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c237287b3421d804fb87115a216b30e8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RoomItemUI
+  m_image: {fileID: 9020284792251221838}
   m_text: {fileID: 6329022681476462843}
 --- !u!1 &6203702290008593318
 GameObject:

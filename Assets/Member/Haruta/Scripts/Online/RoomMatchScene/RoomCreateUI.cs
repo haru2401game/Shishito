@@ -80,15 +80,16 @@ public class RoomCreateUI : MonoBehaviour
 
         m_roomNameInput.text = "";
 
+
+        m_roomNameInput.interactable = true;
+
+
         m_currentSelect =
             SelectArea.Input;
 
+
         UpdateSelect();
 
-        // Success表示をリセット
-        m_selectImages[m_selectImages.Length - 1]
-            .GetComponent<UnityEngine.UI.Image>()
-            .color = m_normalColor;
 
         StartSlide(
             m_showPosition);
@@ -144,12 +145,18 @@ public class RoomCreateUI : MonoBehaviour
 
             case SelectArea.Input:
 
+                m_roomNameInput.Select();
+
                 m_roomNameInput.ActivateInputField();
 
                 break;
 
 
             case SelectArea.Create:
+
+                Debug.Log(
+                    $"作成ボタン押下 : {GetRoomName()}");
+
 
                 RoomMatchSceneManager.Instance
                     .CreateRoom(

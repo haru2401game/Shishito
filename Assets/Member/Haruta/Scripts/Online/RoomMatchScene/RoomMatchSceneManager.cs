@@ -83,6 +83,18 @@ public class RoomMatchSceneManager : SceneManagerBase
 
     private void UpdateInput()
     {
+        if (Input.GetKeyDown(KeyCode.A))
+        {
+            m_ui.SelectBack();
+        }
+
+
+        if (Input.GetKeyDown(KeyCode.D))
+        {
+            m_ui.SelectCreate();
+        }
+
+
         if (Input.GetKeyDown(KeyCode.W))
         {
             m_ui.MoveSelect(-1);
@@ -147,11 +159,17 @@ public class RoomMatchSceneManager : SceneManagerBase
     /// ルーム作成
     /// </summary>
     public async void CreateRoom(
-        string roomName)
+    string roomName)
     {
+        Debug.Log($"作成開始 : {roomName}");
+
+
         bool result =
             await PhotonManager.Instance
             .CreateRoom(roomName);
+
+
+        Debug.Log($"作成結果 : {result}");
 
 
         if (result)
