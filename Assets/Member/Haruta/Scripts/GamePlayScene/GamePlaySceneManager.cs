@@ -1,4 +1,5 @@
 using Fusion;
+using System.Collections;
 using UnityEngine;
 
 public class GamePlaySceneManager :
@@ -40,6 +41,18 @@ public class GamePlaySceneManager :
         return m_characterData[index];
     }
 
+    [Header("操作説明UI")]
+    [SerializeField]
+    private CanvasGroup m_player1OperationUI;
+
+    [SerializeField]
+    private CanvasGroup m_player2OperationUI;
+
+    [SerializeField]
+    private float m_operationUIDisplayTime = 3.0f;
+
+    [SerializeField]
+    private float m_operationUIFadeTime = 0.5f;
 
     [Header("カーソルプレハブ")]
     [SerializeField]
@@ -126,10 +139,137 @@ public class GamePlaySceneManager :
             // =========================
 
             SpawnPlayers();
+
+            StartCoroutine(ShowOperationUI());
         }
     }
 
+    /// <summary>
+    /// 操作説明UIを表示
+    /// </summary>
+    private IEnumerator ShowOperationUI()
+    {
+        //========================
+        // モバイル版
+        //========================
 
+        if (IsMobile())
+        {
+            HideOperationUI();
+
+            yield break;
+        }
+
+
+        //========================
+        // ゲームモード
+        //========================
+
+        bool isCPU =
+            GameDataManager.Instance.CurrentGameMode
+            == GameMode.VSCPU;
+
+
+        //========================
+        // 1P操作説明
+        //========================
+
+        if (m_player1OperationUI != null)
+        {
+            m_player1OperationUI.gameObject.SetActive(true);
+            m_player1OperationUI.alpha = 1.0f;
+        }
+
+
+        //========================
+        // 2P操作説明
+        //========================
+
+        if (m_player2OperationUI != null)
+        {
+            // CPU戦では2P操作説明を表示しない
+            if (isCPU)
+            {
+                m_player2OperationUI.gameObject.SetActive(false);
+            }
+            else
+            {
+                m_player2OperationUI.gameObject.SetActive(true);
+                m_player2OperationUI.alpha = 1.0f;
+            }
+        }
+
+
+        //========================
+        // 3秒待機
+        //========================
+
+        yield return new WaitForSeconds(
+            m_operationUIDisplayTime);
+
+
+        //========================
+        // フェードアウト
+        //========================
+
+        float time = 0.0f;
+
+        while (time < m_operationUIFadeTime)
+        {
+            time += Time.deltaTime;
+
+            float alpha =
+                1.0f -
+                time / m_operationUIFadeTime;
+
+
+            // 1P
+            if (m_player1OperationUI != null)
+            {
+                m_player1OperationUI.alpha =
+                    alpha;
+            }
+
+
+            // 2P
+            if (m_player2OperationUI != null &&
+                !isCPU)
+            {
+                m_player2OperationUI.alpha =
+                    alpha;
+            }
+
+
+            yield return null;
+        }
+
+
+        //========================
+        // 完全に消す
+        //========================
+
+        HideOperationUI();
+    }
+
+
+    /// <summary>
+    /// 操作説明UIを非表示
+    /// </summary>
+    private void HideOperationUI()
+    {
+        if (m_player1OperationUI != null)
+        {
+            m_player1OperationUI.alpha = 0.0f;
+            m_player1OperationUI.gameObject.SetActive(false);
+        }
+
+
+        if (m_player2OperationUI != null)
+        {
+            m_player2OperationUI.alpha = 0.0f;
+            m_player2OperationUI.gameObject.SetActive(false);
+        }
+    }
 
 
     /// <summary>
@@ -302,9 +442,12 @@ public class GamePlaySceneManager :
             return;
 
 
+        //========================
+        // キャラクター取得
+        //========================
+
         GameObject character =
             player.CurrentCharacter;
-
 
         if (character == null)
         {
@@ -315,8 +458,29 @@ public class GamePlaySceneManager :
         }
 
 
-        GameObject prefab = null;
+        //========================
+        // BodyPart取得
+        //========================
 
+        Transform bodyPart =
+            FindChildRecursive(
+                character.transform,
+                "1PBody");
+
+        if (bodyPart == null)
+        {
+            Debug.LogWarning(
+                "キャラクター内にBodyPartが見つかりません。");
+
+            return;
+        }
+
+
+        //========================
+        // カーソル選択
+        //========================
+
+        GameObject prefab;
 
         if (isPlayer1)
         {
@@ -335,13 +499,26 @@ public class GamePlaySceneManager :
 
 
         if (prefab == null)
-            return;
+        {
+            Debug.LogWarning(
+                "カーソルプレハブが設定されていません。");
 
+            return;
+        }
+
+
+        //========================
+        // カーソル生成
+        //========================
 
         GameObject cursor =
-            Instantiate(
-                prefab,
-                character.transform);
+            Instantiate(prefab);
+
+
+        // BodyPartの子にする
+        cursor.transform.SetParent(
+            bodyPart,
+            false);
 
 
         cursor.transform.localPosition =
@@ -349,6 +526,40 @@ public class GamePlaySceneManager :
 
         cursor.transform.localRotation =
             Quaternion.identity;
+
+        cursor.transform.localScale =
+            Vector3.one;
+    }
+
+
+    /// <summary>
+    /// 子オブジェクトを再帰的に検索
+    /// </summary>
+    private Transform FindChildRecursive(
+        Transform parent,
+        string childName)
+    {
+        foreach (Transform child in parent)
+        {
+            if (child.name == childName)
+            {
+                return child;
+            }
+
+
+            Transform result =
+                FindChildRecursive(
+                    child,
+                    childName);
+
+            if (result != null)
+            {
+                return result;
+            }
+        }
+
+
+        return null;
     }
 
 

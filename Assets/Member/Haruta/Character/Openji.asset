@@ -31,9 +31,15 @@ MonoBehaviour:
   m_loseAnimation2:
   - {fileID: 21300000, guid: 925c2c761e2267648b4522afcabd1122, type: 3}
   - {fileID: 21300000, guid: 71de7b670a2dbe34b93f9fa052ab975e, type: 3}
-  m_damageSE: []
-  m_winVoices: []
-  m_loseVoices: []
+  m_damageSE:
+  - {fileID: 8300000, guid: dc9bc8d40891c79469fbc7addd8023a2, type: 3}
+  - {fileID: 8300000, guid: efb4245a2782b964d96bc11435321e3a, type: 3}
+  m_winVoices:
+  - {fileID: 8300000, guid: fc6b6de6afe926b43a18817f574704f5, type: 3}
+  - {fileID: 8300000, guid: 4c60c3ca0282b5247bf050563e9adbc9, type: 3}
+  m_loseVoices:
+  - {fileID: 8300000, guid: 92507895ef211d74aa8d35b2393a1538, type: 3}
+  - {fileID: 8300000, guid: 3af6586d4abb14d4dad55f9230195f7f, type: 3}
   m_characterPrefab: {fileID: 4021948337280290349, guid: 7dfddb76aa7201840ac5dfc4883ca817, type: 3}
   m_titleCharacterPrefab: {fileID: 4021948337280290349, guid: c94f6cbc5665c4449975ff1f7bfb5348, type: 3}
   m_torque: 100
