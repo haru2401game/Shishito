@@ -1,4 +1,3 @@
-using Fusion;
 using System.Collections;
 using UnityEngine;
 
@@ -41,6 +40,7 @@ public class GamePlaySceneManager :
         return m_characterData[index];
     }
 
+
     [Header("操作説明UI")]
     [SerializeField]
     private CanvasGroup m_player1OperationUI;
@@ -53,6 +53,7 @@ public class GamePlaySceneManager :
 
     [SerializeField]
     private float m_operationUIFadeTime = 0.5f;
+
 
     [Header("カーソルプレハブ")]
     [SerializeField]
@@ -125,24 +126,14 @@ public class GamePlaySceneManager :
 
 
         // =========================
-        // オンライン
+        // プレイヤー生成
         // =========================
 
-        if (GameDataManager.Instance.CurrentGameMode == GameMode.Online)
-        {
-            StartOnlineGame();
-        }
-        else
-        {
-            // =========================
-            // オフライン
-            // =========================
+        SpawnPlayers();
 
-            SpawnPlayers();
-
-            StartCoroutine(ShowOperationUI());
-        }
+        StartCoroutine(ShowOperationUI());
     }
+
 
     /// <summary>
     /// 操作説明UIを表示
@@ -273,54 +264,7 @@ public class GamePlaySceneManager :
 
 
     /// <summary>
-    /// オンラインゲーム開始
-    /// </summary>
-    private void StartOnlineGame()
-    {
-        PhotonManager photon =
-            PhotonManager.Instance;
-
-
-        if (photon == null ||
-            photon.Runner == null)
-        {
-            Debug.LogError(
-                "PhotonManager / Runnerがありません。");
-
-            return;
-        }
-
-
-        NetworkRunner runner =
-            photon.Runner;
-
-
-        // NetworkGameManagerの生成は
-        // ホスト側だけで行う
-        if (!runner.IsServer)
-            return;
-
-
-        NetworkGameManager networkGameManager =
-            FindFirstObjectByType<NetworkGameManager>();
-
-
-        if (networkGameManager == null)
-        {
-            Debug.LogError(
-                "NetworkGameManagerがGamePlaySceneに存在しません。");
-
-            return;
-        }
-
-
-        Debug.Log(
-            "オンラインゲーム開始");
-    }
-
-
-    /// <summary>
-    /// オフラインプレイヤー生成
+    /// プレイヤー生成
     /// </summary>
     private void SpawnPlayers()
     {
