@@ -5,24 +5,25 @@ public class ModeSelectSceneManager : SceneManagerBase
     private static ModeSelectSceneManager m_instance;
     public static ModeSelectSceneManager Instance => m_instance;
 
+
     public enum SelectMode
     {
         Local,
-        Online,
-        AI
+        AI,
+        BackToTitle
     }
+
 
     [Header("UI")]
     [SerializeField]
     private ModeSelectUI m_ui;
 
-    [Header("モバイル")]
-    [SerializeField]
-    private GameObject m_localDisableImage;
-    [SerializeField]
-    private GameObject m_onlineDisableImage;
 
     private SelectMode m_currentMode;
+
+    // 「タイトルに戻る」を選択する直前のモード
+    private SelectMode m_previousMode;
+
 
     protected override void Awake()
     {
@@ -38,130 +39,249 @@ public class ModeSelectSceneManager : SceneManagerBase
         base.Awake();
     }
 
+
     protected override void Start()
     {
         base.Start();
 
         Cursor.visible = false;
 
-        bool mobile = Application.isMobilePlatform;
+        // 最初はローカルを選択
+        m_previousMode = SelectMode.Local;
 
-        if (m_localDisableImage != null)
+        ChangeMode(SelectMode.Local);
+
+        if (FadeManager.Instance != null)
         {
-            m_localDisableImage.SetActive(mobile);
+            FadeManager.Instance.FadeIn();
         }
-
-#if UNITY_WEBGL
-        if (m_onlineDisableImage != null)
-        {
-            m_onlineDisableImage.SetActive(true);
-        }
-#else
-if (m_onlineDisableImage != null)
-{
-    m_onlineDisableImage.SetActive(mobile);
-}
-#endif
-
-        // モバイルはAIを初期選択、PCはローカルを初期選択
-        ChangeMode(
-            mobile
-                ? SelectMode.AI
-                : SelectMode.Local);
-
-        FadeManager.Instance.FadeIn();
     }
+
 
     private void Update()
     {
-        if (Application.isMobilePlatform)
-            return;
-
-        if (Input.GetKeyDown(KeyCode.W))
+        // A / 左キー → ローカル
+        if (Input.GetKeyDown(KeyCode.A) ||
+            Input.GetKeyDown(KeyCode.LeftArrow))
         {
-            ChangeMode(SelectMode.Local);
+            SelectLocalMode();
         }
 
-        if (Input.GetKeyDown(KeyCode.A))
+
+        // D / 右キー → AI
+        if (Input.GetKeyDown(KeyCode.D) ||
+            Input.GetKeyDown(KeyCode.RightArrow))
         {
-            ChangeMode(SelectMode.AI);
+            SelectAIMode();
         }
 
-        if (Input.GetKeyDown(KeyCode.D))
+
+        // W / 上キー → タイトルに戻る
+        if (Input.GetKeyDown(KeyCode.W) ||
+            Input.GetKeyDown(KeyCode.UpArrow))
         {
-            ChangeMode(SelectMode.Online);
+            SelectBackToTitle();
         }
 
-        if (Input.GetKeyDown(KeyCode.Space))
+
+        // S / 下キー → 元のモードに戻る
+        if (Input.GetKeyDown(KeyCode.S) ||
+            Input.GetKeyDown(KeyCode.DownArrow))
+        {
+            ReturnToPreviousMode();
+        }
+
+
+        // Space / Enter → 決定
+        if (Input.GetKeyDown(KeyCode.Space) ||
+            Input.GetKeyDown(KeyCode.Return))
         {
             ConfirmMode();
         }
     }
 
-    public void ChangeMode(SelectMode mode)
-    {
-        m_currentMode = mode;
 
-        m_ui.UpdateMode(m_currentMode);
-    }
-
-    public void ConfirmMode()
+    private void SelectLocalMode()
     {
-        if (!CanSelectMode(m_currentMode))
+        // 背景アニメーション中は入力を無視
+        if (m_ui != null &&
+            m_ui.IsBackgroundAnimating())
         {
             return;
         }
 
 
+        // 「タイトルに戻る」選択中は入力を無視
+        if (m_currentMode == SelectMode.BackToTitle)
+        {
+            return;
+        }
+
+
+        // すでにローカルなら何もしない
+        if (m_currentMode == SelectMode.Local)
+        {
+            return;
+        }
+
+
+        ChangeMode(SelectMode.Local);
+    }
+
+
+    private void SelectAIMode()
+    {
+        // 背景アニメーション中は入力を無視
+        if (m_ui != null &&
+            m_ui.IsBackgroundAnimating())
+        {
+            return;
+        }
+
+
+        // 「タイトルに戻る」選択中は入力を無視
+        if (m_currentMode == SelectMode.BackToTitle)
+        {
+            return;
+        }
+
+
+        // すでにAIなら何もしない
+        if (m_currentMode == SelectMode.AI)
+        {
+            return;
+        }
+
+
+        ChangeMode(SelectMode.AI);
+    }
+
+
+    private void SelectBackToTitle()
+    {
+        // すでに戻るを選択している場合は何もしない
+        if (m_currentMode == SelectMode.BackToTitle)
+        {
+            return;
+        }
+
+
+        // 現在のモードを記憶
+        m_previousMode = m_currentMode;
+
+
+        ChangeMode(
+            SelectMode.BackToTitle);
+    }
+
+
+    private void ReturnToPreviousMode()
+    {
+        // 「タイトルに戻る」選択中のみ戻す
+        if (m_currentMode != SelectMode.BackToTitle)
+        {
+            return;
+        }
+
+
+        // 背景をスライドさせずに元のモードへ戻る
+        ChangeMode(
+            m_previousMode,
+            false);
+    }
+
+
+    public void ChangeMode(
+        SelectMode mode,
+        bool slideBackground = true)
+    {
+        m_currentMode = mode;
+
+
+        if (m_ui != null)
+        {
+            m_ui.UpdateMode(
+                m_currentMode,
+                slideBackground);
+        }
+    }
+
+
+    public void ConfirmMode()
+    {
+        switch (m_currentMode)
+        {
+            case SelectMode.Local:
+                SelectLocal();
+                break;
+
+
+            case SelectMode.AI:
+                SelectAI();
+                break;
+
+
+            case SelectMode.BackToTitle:
+                BackToTitle();
+                break;
+        }
+    }
+
+
+    private void SelectLocal()
+    {
         GameDataManager.Instance.CurrentGameMode =
-            ConvertGameMode(m_currentMode);
+            GameMode.VSPlayer;
 
-        if (m_currentMode != SelectMode.Online)
-        {
-            FadeManager.Instance.FadeOut(() =>
-            {
-                SceneChangeManager.Instance.ChangeScene(
-                    "CharacterSelectScene");
-            });
-        }
-        else
-        {
-            FadeManager.Instance.FadeOut(() =>
-            {
-                SceneChangeManager.Instance.ChangeScene(
-                    "OnlineMenuScene");
-            });
-        }
+
+        StartCharacterSelect();
     }
 
-    private GameMode ConvertGameMode(
-        SelectMode mode)
+
+    private void SelectAI()
     {
-        return mode switch
-        {
-            SelectMode.Local => GameMode.VSPlayer,
-            SelectMode.AI => GameMode.VSCPU,
-            SelectMode.Online => GameMode.Online,
-            _ => GameMode.VSPlayer
-        };
+        GameDataManager.Instance.CurrentGameMode =
+            GameMode.VSCPU;
+
+
+        StartCharacterSelect();
     }
 
-    private bool CanSelectMode(SelectMode mode)
+
+    private void StartCharacterSelect()
     {
-        // モバイルではAIのみ
-        if (Application.isMobilePlatform)
+        if (FadeManager.Instance == null)
         {
-            return mode == SelectMode.AI;
+            SceneChangeManager.Instance.ChangeScene(
+                "CharacterSelectScene");
+
+            return;
         }
 
-#if UNITY_WEBGL
-        // WebGLではOnline不可
-        if (mode == SelectMode.Online)
-        {
-            return false;
-        }
-#endif
 
-        return true;
+        FadeManager.Instance.FadeOut(() =>
+        {
+            SceneChangeManager.Instance.ChangeScene(
+                "CharacterSelectScene");
+        });
+    }
+
+
+    private void BackToTitle()
+    {
+        if (FadeManager.Instance == null)
+        {
+            SceneChangeManager.Instance.ChangeScene(
+                "TitleScene");
+
+            return;
+        }
+
+
+        FadeManager.Instance.FadeOut(() =>
+        {
+            SceneChangeManager.Instance.ChangeScene(
+                "TitleScene");
+        });
     }
 }

@@ -14,13 +14,13 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/ModeSelectScene.unity
     guid: 83121589ed40128479e904988208c49e
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/Online/OnlineMenuScene.unity
     guid: 7b10863688991d04293da7ae0fcec35f
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/Online/RoomMatchScene.unity
     guid: a174898ec89c75c468582790321d2b53
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/Online/RoomWaitingScene.unity
     guid: 219f2772076d6ae41a802fab7f076747
   - enabled: 1

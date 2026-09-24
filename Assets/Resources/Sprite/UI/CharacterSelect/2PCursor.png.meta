@@ -8,9 +8,6 @@ TextureImporter:
   - first:
       213: -3696844614349651230
     second: 2PCursor_1
-  - first:
-      213: 4050024127039312526
-    second: 2PCursor_2
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -52,7 +49,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 2
+  spriteMode: 1
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -122,12 +119,12 @@ TextureImporter:
       name: 2PCursor_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 128
-        height: 128
+        x: 8
+        y: 1
+        width: 32
+        height: 36
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -144,12 +141,12 @@ TextureImporter:
       name: 2PCursor_1
       rect:
         serializedVersion: 2
-        x: 80
-        y: 89
-        width: 13
-        height: 18
+        x: 16
+        y: 28
+        width: 22
+        height: 22
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -162,33 +159,11 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
-    - serializedVersion: 2
-      name: 2PCursor_2
-      rect:
-        serializedVersion: 2
-        x: 93
-        y: 89
-        width: 12
-        height: 18
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: e8290ff4c73943830800000000000000
-      internalID: 4050024127039312526
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 2f1f270a24d2f084e83d98fe505d9b35
+    spriteID: 5e97eb03825dee720800000000000000
     internalID: 0
     vertices: []
     indices: 
@@ -200,7 +175,6 @@ TextureImporter:
     nameFileIdTable:
       2PCursor_0: 2854678447063969717
       2PCursor_1: -3696844614349651230
-      2PCursor_2: 4050024127039312526
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
