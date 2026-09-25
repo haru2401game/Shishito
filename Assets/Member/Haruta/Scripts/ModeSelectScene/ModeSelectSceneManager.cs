@@ -3,8 +3,14 @@ using UnityEngine;
 public class ModeSelectSceneManager : SceneManagerBase
 {
     private static ModeSelectSceneManager m_instance;
-    public static ModeSelectSceneManager Instance => m_instance;
 
+    public static ModeSelectSceneManager Instance =>
+        m_instance;
+
+
+    // =============================
+    // Select Mode
+    // =============================
 
     public enum SelectMode
     {
@@ -14,16 +20,43 @@ public class ModeSelectSceneManager : SceneManagerBase
     }
 
 
+    // =============================
+    // UI
+    // =============================
+
     [Header("UI")]
     [SerializeField]
     private ModeSelectUI m_ui;
 
 
+    // =============================
+    // Mobile UI
+    // =============================
+
+    [Header("モバイルUI")]
+    [Tooltip("モバイル版でローカル対戦の上に表示するImage")]
+    [SerializeField]
+    private GameObject m_mobileLocalOverlay;
+
+
+    // =============================
+    // Current Mode
+    // =============================
+
     private SelectMode m_currentMode;
+
+
+    // =============================
+    // Previous Mode
+    // =============================
 
     // 「タイトルに戻る」を選択する直前のモード
     private SelectMode m_previousMode;
 
+
+    // =============================
+    // Awake
+    // =============================
 
     protected override void Awake()
     {
@@ -40,16 +73,43 @@ public class ModeSelectSceneManager : SceneManagerBase
     }
 
 
+    // =============================
+    // Start
+    // =============================
+
     protected override void Start()
     {
         base.Start();
 
         Cursor.visible = false;
 
-        // 最初はローカルを選択
-        m_previousMode = SelectMode.Local;
 
-        ChangeMode(SelectMode.Local);
+        // =============================
+        // 初期状態
+        // =============================
+
+        m_previousMode =
+            SelectMode.Local;
+
+
+        // =============================
+        // モバイル用Image初期化
+        // =============================
+
+        UpdateMobileLocalOverlay();
+
+
+        // =============================
+        // 最初はローカル
+        // =============================
+
+        ChangeMode(
+            SelectMode.Local);
+
+
+        // =============================
+        // Fade
+        // =============================
 
         if (FadeManager.Instance != null)
         {
@@ -58,52 +118,93 @@ public class ModeSelectSceneManager : SceneManagerBase
     }
 
 
+    // =============================
+    // Update
+    // =============================
+
     private void Update()
     {
-        // A / 左キー → ローカル
-        if (Input.GetKeyDown(KeyCode.A) ||
-            Input.GetKeyDown(KeyCode.LeftArrow))
+        // =============================
+        // A / 左キー
+        // ローカル
+        // =============================
+
+        if (Input.GetKeyDown(
+            KeyCode.A) ||
+            Input.GetKeyDown(
+            KeyCode.LeftArrow))
         {
             SelectLocalMode();
         }
 
 
-        // D / 右キー → AI
-        if (Input.GetKeyDown(KeyCode.D) ||
-            Input.GetKeyDown(KeyCode.RightArrow))
+        // =============================
+        // D / 右キー
+        // AI
+        // =============================
+
+        if (Input.GetKeyDown(
+            KeyCode.D) ||
+            Input.GetKeyDown(
+            KeyCode.RightArrow))
         {
             SelectAIMode();
         }
 
 
-        // W / 上キー → タイトルに戻る
-        if (Input.GetKeyDown(KeyCode.W) ||
-            Input.GetKeyDown(KeyCode.UpArrow))
+        // =============================
+        // W / 上キー
+        // タイトルに戻る
+        // =============================
+
+        if (Input.GetKeyDown(
+            KeyCode.W) ||
+            Input.GetKeyDown(
+            KeyCode.UpArrow))
         {
             SelectBackToTitle();
         }
 
 
-        // S / 下キー → 元のモードに戻る
-        if (Input.GetKeyDown(KeyCode.S) ||
-            Input.GetKeyDown(KeyCode.DownArrow))
+        // =============================
+        // S / 下キー
+        // 元のモードに戻る
+        // =============================
+
+        if (Input.GetKeyDown(
+            KeyCode.S) ||
+            Input.GetKeyDown(
+            KeyCode.DownArrow))
         {
             ReturnToPreviousMode();
         }
 
 
-        // Space / Enter → 決定
-        if (Input.GetKeyDown(KeyCode.Space) ||
-            Input.GetKeyDown(KeyCode.Return))
+        // =============================
+        // Space / Enter
+        // 決定
+        // =============================
+
+        if (Input.GetKeyDown(
+            KeyCode.Space) ||
+            Input.GetKeyDown(
+            KeyCode.Return))
         {
             ConfirmMode();
         }
     }
 
 
+    // =============================
+    // Select Local
+    // =============================
+
     private void SelectLocalMode()
     {
-        // 背景アニメーション中は入力を無視
+        // =============================
+        // 背景アニメーション中
+        // =============================
+
         if (m_ui != null &&
             m_ui.IsBackgroundAnimating())
         {
@@ -111,27 +212,43 @@ public class ModeSelectSceneManager : SceneManagerBase
         }
 
 
-        // 「タイトルに戻る」選択中は入力を無視
-        if (m_currentMode == SelectMode.BackToTitle)
+        // =============================
+        // タイトルに戻る選択中
+        // =============================
+
+        if (m_currentMode ==
+            SelectMode.BackToTitle)
         {
             return;
         }
 
 
-        // すでにローカルなら何もしない
-        if (m_currentMode == SelectMode.Local)
+        // =============================
+        // すでにローカル
+        // =============================
+
+        if (m_currentMode ==
+            SelectMode.Local)
         {
             return;
         }
 
 
-        ChangeMode(SelectMode.Local);
+        ChangeMode(
+            SelectMode.Local);
     }
 
+
+    // =============================
+    // Select AI
+    // =============================
 
     private void SelectAIMode()
     {
-        // 背景アニメーション中は入力を無視
+        // =============================
+        // 背景アニメーション中
+        // =============================
+
         if (m_ui != null &&
             m_ui.IsBackgroundAnimating())
         {
@@ -139,35 +256,56 @@ public class ModeSelectSceneManager : SceneManagerBase
         }
 
 
-        // 「タイトルに戻る」選択中は入力を無視
-        if (m_currentMode == SelectMode.BackToTitle)
+        // =============================
+        // タイトルに戻る選択中
+        // =============================
+
+        if (m_currentMode ==
+            SelectMode.BackToTitle)
         {
             return;
         }
 
 
-        // すでにAIなら何もしない
-        if (m_currentMode == SelectMode.AI)
+        // =============================
+        // すでにAI
+        // =============================
+
+        if (m_currentMode ==
+            SelectMode.AI)
         {
             return;
         }
 
 
-        ChangeMode(SelectMode.AI);
+        ChangeMode(
+            SelectMode.AI);
     }
 
 
+    // =============================
+    // Select Back
+    // =============================
+
     private void SelectBackToTitle()
     {
-        // すでに戻るを選択している場合は何もしない
-        if (m_currentMode == SelectMode.BackToTitle)
+        // =============================
+        // すでに戻るを選択
+        // =============================
+
+        if (m_currentMode ==
+            SelectMode.BackToTitle)
         {
             return;
         }
 
 
-        // 現在のモードを記憶
-        m_previousMode = m_currentMode;
+        // =============================
+        // 現在のモードを保存
+        // =============================
+
+        m_previousMode =
+            m_currentMode;
 
 
         ChangeMode(
@@ -175,28 +313,48 @@ public class ModeSelectSceneManager : SceneManagerBase
     }
 
 
+    // =============================
+    // Return Previous Mode
+    // =============================
+
     private void ReturnToPreviousMode()
     {
-        // 「タイトルに戻る」選択中のみ戻す
-        if (m_currentMode != SelectMode.BackToTitle)
+        // =============================
+        // 戻る選択中ではない
+        // =============================
+
+        if (m_currentMode !=
+            SelectMode.BackToTitle)
         {
             return;
         }
 
 
-        // 背景をスライドさせずに元のモードへ戻る
+        // =============================
+        // 背景を動かさず戻す
+        // =============================
+
         ChangeMode(
             m_previousMode,
             false);
     }
 
 
+    // =============================
+    // Change Mode
+    // =============================
+
     public void ChangeMode(
         SelectMode mode,
         bool slideBackground = true)
     {
-        m_currentMode = mode;
+        m_currentMode =
+            mode;
 
+
+        // =============================
+        // UI更新
+        // =============================
 
         if (m_ui != null)
         {
@@ -204,29 +362,87 @@ public class ModeSelectSceneManager : SceneManagerBase
                 m_currentMode,
                 slideBackground);
         }
+
+
+        // =============================
+        // モバイル用Image更新
+        // =============================
+
+        UpdateMobileLocalOverlay();
     }
 
+
+    // =============================
+    // Mobile Local Overlay
+    // =============================
+
+    private void UpdateMobileLocalOverlay()
+    {
+        if (m_mobileLocalOverlay == null)
+            return;
+
+
+        // =============================
+        // モバイル版か
+        // =============================
+
+        bool isMobile =
+            IsMobile();
+
+
+        // =============================
+        // ローカル選択中か
+        // =============================
+
+        bool isLocal =
+            m_currentMode ==
+            SelectMode.Local;
+
+
+        // =============================
+        // 表示
+        // =============================
+
+        m_mobileLocalOverlay.SetActive(
+            isMobile &&
+            isLocal);
+    }
+
+
+    // =============================
+    // Confirm
+    // =============================
 
     public void ConfirmMode()
     {
         switch (m_currentMode)
         {
             case SelectMode.Local:
+
                 SelectLocal();
+
                 break;
 
 
             case SelectMode.AI:
+
                 SelectAI();
+
                 break;
 
 
             case SelectMode.BackToTitle:
+
                 BackToTitle();
+
                 break;
         }
     }
 
+
+    // =============================
+    // Local
+    // =============================
 
     private void SelectLocal()
     {
@@ -238,6 +454,10 @@ public class ModeSelectSceneManager : SceneManagerBase
     }
 
 
+    // =============================
+    // AI
+    // =============================
+
     private void SelectAI()
     {
         GameDataManager.Instance.CurrentGameMode =
@@ -247,6 +467,10 @@ public class ModeSelectSceneManager : SceneManagerBase
         StartCharacterSelect();
     }
 
+
+    // =============================
+    // Character Select
+    // =============================
 
     private void StartCharacterSelect()
     {
@@ -266,6 +490,10 @@ public class ModeSelectSceneManager : SceneManagerBase
         });
     }
 
+
+    // =============================
+    // Back To Title
+    // =============================
 
     private void BackToTitle()
     {
