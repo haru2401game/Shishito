@@ -1,5 +1,7 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class CharacterSelectSceneManager : SceneManagerBase
 {
@@ -22,6 +24,15 @@ public class CharacterSelectSceneManager : SceneManagerBase
 
 
     // =============================
+    // Controller Operation UI
+    // =============================
+
+    [Header("コントローラー操作説明")]
+    [SerializeField]
+    private Image m_controllerOperationImage;
+
+
+    // =============================
     // Mobile
     // =============================
 
@@ -33,13 +44,21 @@ public class CharacterSelectSceneManager : SceneManagerBase
 
 
     // =============================
+    // Controller
+    // =============================
+
+    [Header("コントローラー")]
+    [SerializeField]
+    private float m_controllerDeadZone = 0.2f;
+
+    [SerializeField]
+    private float m_controllerMoveSpeedMultiplier = 2.0f;
+
+
+    // =============================
     // Selection
     // =============================
 
-    /// <summary>
-    /// 各プレイヤーがキャラクターを
-    /// 決定済みかどうか
-    /// </summary>
     private bool[] m_isSelected =
     {
         false,
@@ -47,10 +66,6 @@ public class CharacterSelectSceneManager : SceneManagerBase
     };
 
 
-    /// <summary>
-    /// 各プレイヤーが選択した
-    /// キャラクター
-    /// </summary>
     private CharacterData[] m_selectedCharacters =
     {
         null,
@@ -62,10 +77,6 @@ public class CharacterSelectSceneManager : SceneManagerBase
     // Selection Lock
     // =============================
 
-    /// <summary>
-    /// シーン遷移などを開始したあとに
-    /// 入力を受け付けないようにする
-    /// </summary>
     private bool m_isSelectionLocked;
 
 
@@ -155,6 +166,13 @@ public class CharacterSelectSceneManager : SceneManagerBase
 
 
         // =============================
+        // Controller Operation UI
+        // =============================
+
+        UpdateControllerOperationUI();
+
+
+        // =============================
         // CPU
         // =============================
 
@@ -181,6 +199,17 @@ public class CharacterSelectSceneManager : SceneManagerBase
 
     private void Update()
     {
+        // =============================
+        // Controller Operation UI
+        // =============================
+
+        UpdateControllerOperationUI();
+
+
+        // =============================
+        // Selection Lock
+        // =============================
+
         if (m_isSelectionLocked)
             return;
 
@@ -197,10 +226,29 @@ public class CharacterSelectSceneManager : SceneManagerBase
 
 
         // =============================
-        // Keyboard
+        // PC
         // =============================
 
         UpdateSelect();
+    }
+
+
+    // =============================
+    // Controller Operation UI
+    // =============================
+
+    private void UpdateControllerOperationUI()
+    {
+        if (m_controllerOperationImage == null)
+            return;
+
+
+        bool controllerConnected =
+            Gamepad.all.Count > 0;
+
+
+        m_controllerOperationImage.gameObject.SetActive(
+            controllerConnected);
     }
 
 
@@ -228,21 +276,21 @@ public class CharacterSelectSceneManager : SceneManagerBase
     }
 
 
-    // =============================
+    // =========================================================
     // 1P Input
-    // =============================
+    // =========================================================
 
     private void UpdatePlayer1Input()
     {
-        // =============================
-        // キーボード移動
-        // =============================
-
         if (!m_isSelected[0])
         {
             Vector2 direction =
                 Vector2.zero;
 
+
+            // =============================
+            // キーボード
+            // =============================
 
             if (Input.GetKey(KeyCode.W))
                 direction.y += 1f;
@@ -257,16 +305,82 @@ public class CharacterSelectSceneManager : SceneManagerBase
                 direction.x += 1f;
 
 
-            if (direction.sqrMagnitude > 0f)
+            // =============================
+            // コントローラー
+            // =============================
+
+            Gamepad gamepad =
+                GetGamepad(0);
+
+
+            float speedMultiplier =
+                1.0f;
+
+
+            if (gamepad != null)
             {
-                m_ui.MoveCursor(
-                    0,
-                    direction);
+                // =============================
+                // 左スティック
+                // =============================
+
+                Vector2 leftStick =
+                    gamepad.leftStick.ReadValue();
+
+
+                if (leftStick.magnitude >=
+                    m_controllerDeadZone)
+                {
+                    direction += leftStick;
+                }
+
+
+                // =============================
+                // 右スティック
+                // =============================
+
+                Vector2 rightStick =
+                    gamepad.rightStick.ReadValue();
+
+
+                if (rightStick.magnitude >=
+                    m_controllerDeadZone)
+                {
+                    direction += rightStick;
+                }
+
+
+                // =============================
+                // LT / RT 加速
+                // =============================
+
+                bool speedUp =
+                    gamepad.leftTrigger.isPressed ||
+                    gamepad.rightTrigger.isPressed;
+
+
+                if (speedUp)
+                {
+                    speedMultiplier =
+                        m_controllerMoveSpeedMultiplier;
+                }
             }
 
 
             // =============================
-            // Character Preview
+            // カーソル移動
+            // =============================
+
+            if (direction.sqrMagnitude > 0f)
+            {
+                m_ui.MoveCursor(
+                    0,
+                    direction,
+                    speedMultiplier);
+            }
+
+
+            // =============================
+            // キャラクターPreview
             // =============================
 
             UpdateCharacterPreview(0);
@@ -274,31 +388,41 @@ public class CharacterSelectSceneManager : SceneManagerBase
 
 
         // =============================
-        // キーボード決定
+        // 決定
         // =============================
 
-        if (Input.GetKeyDown(KeyCode.Space))
+        bool keyboardConfirm =
+            Input.GetKeyDown(
+                KeyCode.Space);
+
+
+        bool controllerConfirm =
+            IsControllerConfirmPressed(0);
+
+
+        if (keyboardConfirm ||
+            controllerConfirm)
         {
             ConfirmCursor(0);
         }
     }
 
 
-    // =============================
+    // =========================================================
     // 2P Input
-    // =============================
+    // =========================================================
 
     private void UpdatePlayer2Input()
     {
-        // =============================
-        // キーボード移動
-        // =============================
-
         if (!m_isSelected[1])
         {
             Vector2 direction =
                 Vector2.zero;
 
+
+            // =============================
+            // キーボード
+            // =============================
 
             if (Input.GetKey(KeyCode.UpArrow))
                 direction.y += 1f;
@@ -313,16 +437,82 @@ public class CharacterSelectSceneManager : SceneManagerBase
                 direction.x += 1f;
 
 
-            if (direction.sqrMagnitude > 0f)
+            // =============================
+            // コントローラー
+            // =============================
+
+            Gamepad gamepad =
+                GetGamepad(1);
+
+
+            float speedMultiplier =
+                1.0f;
+
+
+            if (gamepad != null)
             {
-                m_ui.MoveCursor(
-                    1,
-                    direction);
+                // =============================
+                // 左スティック
+                // =============================
+
+                Vector2 leftStick =
+                    gamepad.leftStick.ReadValue();
+
+
+                if (leftStick.magnitude >=
+                    m_controllerDeadZone)
+                {
+                    direction += leftStick;
+                }
+
+
+                // =============================
+                // 右スティック
+                // =============================
+
+                Vector2 rightStick =
+                    gamepad.rightStick.ReadValue();
+
+
+                if (rightStick.magnitude >=
+                    m_controllerDeadZone)
+                {
+                    direction += rightStick;
+                }
+
+
+                // =============================
+                // LT / RT 加速
+                // =============================
+
+                bool speedUp =
+                    gamepad.leftTrigger.isPressed ||
+                    gamepad.rightTrigger.isPressed;
+
+
+                if (speedUp)
+                {
+                    speedMultiplier =
+                        m_controllerMoveSpeedMultiplier;
+                }
             }
 
 
             // =============================
-            // Character Preview
+            // カーソル移動
+            // =============================
+
+            if (direction.sqrMagnitude > 0f)
+            {
+                m_ui.MoveCursor(
+                    1,
+                    direction,
+                    speedMultiplier);
+            }
+
+
+            // =============================
+            // キャラクターPreview
             // =============================
 
             UpdateCharacterPreview(1);
@@ -330,19 +520,63 @@ public class CharacterSelectSceneManager : SceneManagerBase
 
 
         // =============================
-        // キーボード決定
+        // 決定
         // =============================
 
-        if (Input.GetKeyDown(KeyCode.Return))
+        bool keyboardConfirm =
+            Input.GetKeyDown(
+                KeyCode.Return);
+
+
+        bool controllerConfirm =
+            IsControllerConfirmPressed(1);
+
+
+        if (keyboardConfirm ||
+            controllerConfirm)
         {
             ConfirmCursor(1);
         }
     }
 
 
-    // =============================
+    // =========================================================
+    // Gamepad
+    // =========================================================
+
+    private Gamepad GetGamepad(
+        int player)
+    {
+        if (Gamepad.all.Count <= player)
+            return null;
+
+        return Gamepad.all[player];
+    }
+
+
+    // =========================================================
+    // Controller Confirm
+    // =========================================================
+
+    private bool IsControllerConfirmPressed(
+        int player)
+    {
+        Gamepad gamepad =
+            GetGamepad(player);
+
+
+        if (gamepad == null)
+            return false;
+
+
+        // XboxコントローラーのAボタン
+        return gamepad.buttonSouth.wasPressedThisFrame;
+    }
+
+
+    // =========================================================
     // Character Preview
-    // =============================
+    // =========================================================
 
     private void UpdateCharacterPreview(
         int player)
@@ -368,14 +602,18 @@ public class CharacterSelectSceneManager : SceneManagerBase
         }
 
 
+        // =============================
+        // キャラクターから外れた
+        // =============================
+
         m_ui.ShowNotSelected(
             player);
     }
 
 
-    // =============================
+    // =========================================================
     // Confirm
-    // =============================
+    // =========================================================
 
     private void ConfirmCursor(
         int player)
@@ -388,11 +626,12 @@ public class CharacterSelectSceneManager : SceneManagerBase
 
 
         // =============================
-        // すでに決定済み
+        // 決定済み
         // =============================
 
         if (m_isSelected[player])
         {
+            // VS Playerならキャンセル可能
             if (!IsVSCPU())
             {
                 CancelCharacterSelect(
@@ -425,7 +664,7 @@ public class CharacterSelectSceneManager : SceneManagerBase
 
 
         // =============================
-        // 戻る判定
+        // 戻る
         // =============================
 
         if (m_ui.IsCursorOverBack(
@@ -439,9 +678,9 @@ public class CharacterSelectSceneManager : SceneManagerBase
     }
 
 
-    // =============================
+    // =========================================================
     // Character Select Cancel
-    // =============================
+    // =========================================================
 
     private void CancelCharacterSelect(
         int player)
@@ -473,12 +712,16 @@ public class CharacterSelectSceneManager : SceneManagerBase
         m_ui.SetCursorVisible(
             player,
             true);
+
+
+        Debug.Log(
+            $"[CharacterSelect] Player {player + 1} の選択をキャンセルしました。");
     }
 
 
-    // =============================
+    // =========================================================
     // Character Select
-    // =============================
+    // =========================================================
 
     private void SelectCharacter(
         int player,
@@ -498,6 +741,10 @@ public class CharacterSelectSceneManager : SceneManagerBase
         }
 
 
+        // =============================
+        // 選択
+        // =============================
+
         m_isSelected[player] =
             true;
 
@@ -506,6 +753,10 @@ public class CharacterSelectSceneManager : SceneManagerBase
             m_characterData[
                 characterIndex];
 
+
+        // =============================
+        // UI
+        // =============================
 
         m_ui.UpdateCharacter(
             player,
@@ -517,6 +768,10 @@ public class CharacterSelectSceneManager : SceneManagerBase
             player,
             true);
 
+
+        // =============================
+        // Voice
+        // =============================
 
         m_ui.PlayCharacterVoice(
             m_characterData[
@@ -551,9 +806,9 @@ public class CharacterSelectSceneManager : SceneManagerBase
     }
 
 
-    // =============================
+    // =========================================================
     // CPU
-    // =============================
+    // =========================================================
 
     private void DecideRandomCPUCharacter()
     {
@@ -582,9 +837,9 @@ public class CharacterSelectSceneManager : SceneManagerBase
     }
 
 
-    // =============================
-    // All Ready
-    // =============================
+    // =========================================================
+    // All Selected
+    // =========================================================
 
     private bool IsAllSelected()
     {
@@ -601,9 +856,9 @@ public class CharacterSelectSceneManager : SceneManagerBase
     }
 
 
-    // =============================
-    // Game Start
-    // =============================
+    // =========================================================
+    // Start Game
+    // =========================================================
 
     private void StartGame()
     {
@@ -617,6 +872,7 @@ public class CharacterSelectSceneManager : SceneManagerBase
 
         int player1Index =
             FindSelectedCharacterIndex(0);
+
 
         int player2Index =
             FindSelectedCharacterIndex(1);
@@ -639,6 +895,7 @@ public class CharacterSelectSceneManager : SceneManagerBase
             m_characterData[
                 player1Index];
 
+
         GameDataManager.Instance.Player2Character =
             m_characterData[
                 player2Index];
@@ -649,9 +906,9 @@ public class CharacterSelectSceneManager : SceneManagerBase
     }
 
 
-    // =============================
+    // =========================================================
     // Selected Character
-    // =============================
+    // =========================================================
 
     private int FindSelectedCharacterIndex(
         int player)
@@ -687,9 +944,9 @@ public class CharacterSelectSceneManager : SceneManagerBase
     }
 
 
-    // =============================
-    // Game Start Coroutine
-    // =============================
+    // =========================================================
+    // Start Game Coroutine
+    // =========================================================
 
     private IEnumerator StartGameCoroutine()
     {
@@ -716,9 +973,9 @@ public class CharacterSelectSceneManager : SceneManagerBase
     }
 
 
-    // =============================
+    // =========================================================
     // VS CPU
-    // =============================
+    // =========================================================
 
     private bool IsVSCPU()
     {
@@ -728,9 +985,9 @@ public class CharacterSelectSceneManager : SceneManagerBase
     }
 
 
-    // =============================
+    // =========================================================
     // Back
-    // =============================
+    // =========================================================
 
     private IEnumerator BackToModeSelect()
     {
@@ -762,9 +1019,9 @@ public class CharacterSelectSceneManager : SceneManagerBase
     }
 
 
-    // =============================
+    // =========================================================
     // Mobile Touch
-    // =============================
+    // =========================================================
 
     private void UpdateMobileTouch()
     {
@@ -777,15 +1034,11 @@ public class CharacterSelectSceneManager : SceneManagerBase
 
 
         if (touch.phase !=
-            TouchPhase.Began)
+            UnityEngine.TouchPhase.Began)
         {
             return;
         }
 
-
-        // =============================
-        // タップ位置
-        // =============================
 
         Vector2 tapPosition =
             touch.position;
@@ -801,7 +1054,7 @@ public class CharacterSelectSceneManager : SceneManagerBase
 
 
         // =============================
-        // ダブルタップ判定
+        // ダブルタップ
         // =============================
 
         float currentTime =

@@ -6,6 +6,10 @@ using TMPro;
 
 public class ResultSceneManager : SceneManagerBase
 {
+    // =============================
+    // キャラ表示用Image
+    // =============================
+
     [Header("キャラ表示用Image")]
     [SerializeField]
     private Image m_winnerImage;
@@ -13,6 +17,10 @@ public class ResultSceneManager : SceneManagerBase
     [SerializeField]
     private Image m_loserImage;
 
+
+    // =============================
+    // WIN表示
+    // =============================
 
     [Header("WIN表示")]
     [SerializeField]
@@ -25,19 +33,36 @@ public class ResultSceneManager : SceneManagerBase
     private Sprite m_player2WinSprite;
 
 
+    // =============================
+    // 登場演出
+    // =============================
+
     [Header("登場演出")]
     [SerializeField]
     private float m_winPopTime = 0.2f;
 
+
+    // =============================
+    // アニメ速度
+    // =============================
 
     [Header("アニメ速度")]
     [SerializeField]
     private float m_frameTime = 0.1f;
 
 
+    // =============================
+    // ボイス
+    // =============================
+
     [Header("ボイス")]
     [SerializeField]
     private AudioSource m_audioSource;
+
+
+    // =============================
+    // レート表示
+    // =============================
 
     [Header("レート表示")]
     [SerializeField]
@@ -58,13 +83,20 @@ public class ResultSceneManager : SceneManagerBase
     private const float RatingStartX = -1920f;
     private const float RatingEndX = -510f;
 
-
     [SerializeField]
     private float m_ratingAnimTime = 1.0f;
+
+
+    // =============================
+    // Scene Change
+    // =============================
 
     private bool m_isChangingScene = false;
 
 
+    // =============================
+    // Start
+    // =============================
 
     protected override void Start()
     {
@@ -72,14 +104,37 @@ public class ResultSceneManager : SceneManagerBase
 
         base.Start();
 
+
+        // =============================
+        // マウスカーソル非表示
+        // =============================
+
         if (Cursor.visible != false)
         {
             Cursor.visible = false;
         }
 
-        FadeManager.Instance.FadeIn();
+
+        // =============================
+        // Fade
+        // =============================
+
+        if (FadeManager.Instance != null)
+        {
+            FadeManager.Instance.FadeIn();
+        }
+
+
+        // =============================
+        // WIN画像非表示
+        // =============================
 
         m_winImage.gameObject.SetActive(false);
+
+
+        // =============================
+        // キャラクター取得
+        // =============================
 
         CharacterData winner =
             GameDataManager.Instance.WinnerCharacter;
@@ -87,19 +142,29 @@ public class ResultSceneManager : SceneManagerBase
         CharacterData loser =
             GameDataManager.Instance.LoserCharacter;
 
+
         if (winner == null)
         {
-            Debug.LogError("WinnerCharacter が nullです");
+            Debug.LogError(
+                "WinnerCharacter が nullです");
+
             return;
         }
+
 
         if (loser == null)
         {
-            Debug.LogError("LoserCharacter が nullです");
+            Debug.LogError(
+                "LoserCharacter が nullです");
+
             return;
         }
 
+
+        // =============================
         // WIN画像設定
+        // =============================
+
         if (GameDataManager.Instance.WinnerPlayer == 0)
         {
             m_winImage.sprite =
@@ -111,40 +176,80 @@ public class ResultSceneManager : SceneManagerBase
                 m_player2WinSprite;
         }
 
+
+        // =============================
         // 初期状態
+        // =============================
+
         m_winnerImage.gameObject.SetActive(false);
         m_loserImage.gameObject.SetActive(false);
 
+
+        // =============================
         // レート更新
-        int before = AIRatingManager.Rating;
+        // =============================
+
+        int before =
+            AIRatingManager.Rating;
+
 
         int after =
             AIRatingManager.UpdateRating(
                 GameDataManager.Instance.WinnerPlayer == 0);
 
-        m_currentBeforeRating = before;
-        m_currentAfterRating = after;
 
-        SendRatingScore(m_currentAfterRating);
+        m_currentBeforeRating =
+            before;
 
-        if (GameDataManager.Instance.CurrentGameMode == GameMode.VSCPU)
+        m_currentAfterRating =
+            after;
+
+
+        SendRatingScore(
+            m_currentAfterRating);
+
+
+        // =============================
+        // レート表示
+        // =============================
+
+        if (GameDataManager.Instance.CurrentGameMode ==
+            GameMode.VSCPU)
         {
             m_ratingPanel.SetActive(true);
 
-            // 初期表示だけ設定
-            m_ratingText.text = before.ToString();
-            m_ratingChangeText.text = "";
+
+            // 初期表示
+            m_ratingText.text =
+                before.ToString();
+
+
+            m_ratingChangeText.text =
+                "";
         }
         else
         {
             m_ratingPanel.SetActive(false);
         }
 
-        m_winnerImage.rectTransform.localScale = Vector3.one;
-        m_loserImage.rectTransform.localScale = Vector3.one;
+
+        // =============================
+        // スケール初期化
+        // =============================
+
+        m_winnerImage.rectTransform.localScale =
+            Vector3.one;
+
+        m_loserImage.rectTransform.localScale =
+            Vector3.one;
 
         m_winImage.rectTransform.localScale =
             Vector3.zero;
+
+
+        // =============================
+        // リザルト演出開始
+        // =============================
 
         StartCoroutine(
             ResultSequence(
@@ -153,61 +258,121 @@ public class ResultSceneManager : SceneManagerBase
     }
 
 
+    // =============================
+    // Update
+    // =============================
 
     private void Update()
     {
+        // =============================
+        // すでにシーン遷移中
+        // =============================
+
         if (m_isChangingScene)
+        {
             return;
+        }
+
+
+        // =============================
+        // Mobile
+        // =============================
 
         if (IsMobile())
         {
-            if (IsTouch()
-            && !m_isChangingScene)
+            if (IsTouch())
             {
-                m_isChangingScene = true;
+                StartReturnToCharacterSelect();
 
-
-                FadeManager.Instance.FadeOut(() =>
-                {
-                    SceneChangeManager.Instance.ChangeScene(
-                        "CharacterSelectScene");
-                });
+                return;
             }
         }
-        else
+
+
+        // =============================
+        // Keyboard
+        // =============================
+
+        if (Input.GetKeyDown(
+            KeyCode.Space) ||
+            Input.GetKeyDown(
+                KeyCode.Return))
         {
-            if ((Input.GetKeyDown(KeyCode.Space) ||
-            Input.GetKeyDown(KeyCode.Return)) && !m_isChangingScene)
-            {
-                m_isChangingScene = true;
+            StartReturnToCharacterSelect();
+
+            return;
+        }
 
 
-                FadeManager.Instance.FadeOut(() =>
-                {
-                    SceneChangeManager.Instance.ChangeScene(
-                        "CharacterSelectScene");
-                });
-            }
+        // =============================
+        // Xbox 360 Controller
+        // A Button
+        // =============================
+
+        if (Input.GetKeyDown(
+            KeyCode.JoystickButton0))
+        {
+            StartReturnToCharacterSelect();
+
+            return;
         }
     }
 
 
+    // =============================
+    // Character Selectへ戻る
+    // =============================
 
-    /// <summary>
-    /// リザルト演出
-    /// </summary>
-    /// <summary>
-    /// リザルト演出
-    /// </summary>
+    private void StartReturnToCharacterSelect()
+    {
+        // =============================
+        // 二重実行防止
+        // =============================
+
+        if (m_isChangingScene)
+        {
+            return;
+        }
+
+
+        m_isChangingScene = true;
+
+
+        // =============================
+        // Fade
+        // =============================
+
+        if (FadeManager.Instance == null)
+        {
+            SceneChangeManager.Instance.ChangeScene(
+                "CharacterSelectScene");
+
+            return;
+        }
+
+
+        FadeManager.Instance.FadeOut(() =>
+        {
+            SceneChangeManager.Instance.ChangeScene(
+                "CharacterSelectScene");
+        });
+    }
+
+
+    // =============================
+    // リザルト演出
+    // =============================
+
     private IEnumerator ResultSequence(
         CharacterData winner,
         CharacterData loser)
     {
-        // =========================
+        // =============================
         // 勝者表示
-        // =========================
+        // =============================
 
         m_winnerImage.gameObject.SetActive(true);
+
 
         if (winner.WinAnimation1 != null &&
             winner.WinAnimation1.Length > 0)
@@ -215,6 +380,7 @@ public class ResultSceneManager : SceneManagerBase
             m_winnerImage.sprite =
                 winner.WinAnimation1[0];
         }
+
 
         // 即アニメーション開始
         StartCoroutine(
@@ -224,31 +390,31 @@ public class ResultSceneManager : SceneManagerBase
                 winner.WinAnimation2));
 
 
+        yield return new WaitForSeconds(
+            0.2f);
 
-        yield return new WaitForSeconds(0.2f);
 
-
-
-        // =========================
+        // =============================
         // WIN表示
-        // =========================
+        // =============================
 
         m_winImage.gameObject.SetActive(true);
+
 
         yield return StartCoroutine(
             WinPopAnimation());
 
 
+        yield return new WaitForSeconds(
+            0.3f);
 
-        yield return new WaitForSeconds(0.3f);
 
-
-
-        // =========================
+        // =============================
         // 敗者表示
-        // =========================
+        // =============================
 
         m_loserImage.gameObject.SetActive(true);
+
 
         if (loser.LoseAnimation1 != null &&
             loser.LoseAnimation1.Length > 0)
@@ -257,6 +423,7 @@ public class ResultSceneManager : SceneManagerBase
                 loser.LoseAnimation1[0];
         }
 
+
         StartCoroutine(
             PlayAnimation(
                 m_loserImage,
@@ -264,20 +431,30 @@ public class ResultSceneManager : SceneManagerBase
                 loser.LoseAnimation2));
 
 
-
+        // =============================
         // ボイス
+        // =============================
+
         StartCoroutine(
             PlayResultVoices(
                 winner,
                 loser));
 
 
+        // =============================
         // レート表示
-        if (GameDataManager.Instance.CurrentGameMode == GameMode.VSCPU)
-        {
-            yield return new WaitForSeconds(0.5f);
+        // =============================
 
-            yield return StartCoroutine(SlideInRatingPanel());
+        if (GameDataManager.Instance.CurrentGameMode ==
+            GameMode.VSCPU)
+        {
+            yield return new WaitForSeconds(
+                0.5f);
+
+
+            yield return StartCoroutine(
+                SlideInRatingPanel());
+
 
             yield return StartCoroutine(
                 RatingAnimation(
@@ -285,6 +462,11 @@ public class ResultSceneManager : SceneManagerBase
                     m_currentAfterRating));
         }
     }
+
+
+    // =============================
+    // WIN Pop Animation
+    // =============================
 
     private IEnumerator WinPopAnimation()
     {
@@ -299,20 +481,19 @@ public class ResultSceneManager : SceneManagerBase
             Vector3.one;
 
 
-
         m_winImage.rectTransform.localScale =
             start;
 
 
-
         while (timer < m_winPopTime)
         {
-            timer += Time.deltaTime;
+            timer +=
+                Time.deltaTime;
 
 
             float t =
-                timer / m_winPopTime;
-
+                timer /
+                m_winPopTime;
 
 
             m_winImage.rectTransform.localScale =
@@ -322,15 +503,12 @@ public class ResultSceneManager : SceneManagerBase
                     t);
 
 
-
             yield return null;
         }
 
 
-
         m_winImage.rectTransform.localScale =
             end;
-
 
 
         if (CameraEffect.Instance != null)
@@ -342,21 +520,22 @@ public class ResultSceneManager : SceneManagerBase
     }
 
 
+    // =============================
+    // 勝敗ボイス
+    // =============================
 
-    /// <summary>
-    /// 勝敗ボイス
-    /// </summary>
     private IEnumerator PlayResultVoices(
         CharacterData winner,
         CharacterData loser)
     {
         if (m_audioSource == null)
+        {
             yield break;
+        }
 
 
-
-        yield return new WaitForSeconds(0.5f);
-
+        yield return new WaitForSeconds(
+            0.5f);
 
 
         AudioClip winClip =
@@ -364,10 +543,10 @@ public class ResultSceneManager : SceneManagerBase
                 winner.WinVoices);
 
 
-
         if (winClip != null)
         {
-            m_audioSource.PlayOneShot(winClip);
+            m_audioSource.PlayOneShot(
+                winClip);
 
 
             yield return new WaitForSeconds(
@@ -375,15 +554,13 @@ public class ResultSceneManager : SceneManagerBase
         }
 
 
-
-        yield return new WaitForSeconds(0.2f);
-
+        yield return new WaitForSeconds(
+            0.2f);
 
 
         AudioClip loseClip =
             GetRandomVoice(
                 loser.LoseVoices);
-
 
 
         if (loseClip != null)
@@ -394,13 +571,18 @@ public class ResultSceneManager : SceneManagerBase
     }
 
 
+    // =============================
+    // ランダムボイス
+    // =============================
 
     private AudioClip GetRandomVoice(
         AudioClip[] voices)
     {
         if (voices == null ||
             voices.Length == 0)
+        {
             return null;
+        }
 
 
         return voices[
@@ -410,21 +592,25 @@ public class ResultSceneManager : SceneManagerBase
     }
 
 
+    // =============================
+    // アニメーション
+    // =============================
 
-    /// <summary>
-    /// 1→2→ループアニメーション
-    /// </summary>
     private IEnumerator PlayAnimation(
         Image image,
         Sprite[] firstAnimation,
         Sprite[] loopAnimation)
     {
         if (image == null)
+        {
             yield break;
+        }
 
 
+        // =============================
+        // 登場アニメーション
+        // =============================
 
-        // 登場時に1枚目を使っているため2枚目から
         if (firstAnimation != null &&
             firstAnimation.Length > 1)
         {
@@ -442,11 +628,15 @@ public class ResultSceneManager : SceneManagerBase
         }
 
 
+        // =============================
+        // ループアニメーション
+        // =============================
 
         if (loopAnimation == null ||
             loopAnimation.Length == 0)
+        {
             yield break;
-
+        }
 
 
         while (true)
@@ -466,26 +656,33 @@ public class ResultSceneManager : SceneManagerBase
         }
     }
 
+
+    // =============================
+    // Rating Animation
+    // =============================
+
     private IEnumerator RatingAnimation(
-    int before,
-    int after)
+        int before,
+        int after)
     {
         float timer = 0;
 
 
         m_ratingChangeText.text =
-            after - before >= 0 ?
-            $"+{after - before}" :
-            $"{after - before}";
+            after - before >= 0
+            ? $"+{after - before}"
+            : $"{after - before}";
 
 
         while (timer < m_ratingAnimTime)
         {
-            timer += Time.deltaTime;
+            timer +=
+                Time.deltaTime;
 
 
             float t =
-                timer / m_ratingAnimTime;
+                timer /
+                m_ratingAnimTime;
 
 
             int value =
@@ -508,35 +705,56 @@ public class ResultSceneManager : SceneManagerBase
             after.ToString();
     }
 
+
+    // =============================
+    // Rating Panel Slide
+    // =============================
+
     private IEnumerator SlideInRatingPanel()
     {
         RectTransform rect =
             m_ratingPanel.GetComponent<RectTransform>();
 
+
         Vector2 endPos =
             rect.anchoredPosition;
+
 
         Vector2 startPos =
             new Vector2(
                 RatingStartX,
                 endPos.y);
 
-        endPos.x = RatingEndX;
+
+        endPos.x =
+            RatingEndX;
+
 
         rect.anchoredPosition =
             startPos;
 
+
         float timer = 0f;
+
 
         while (timer < m_ratingSlideTime)
         {
-            timer += Time.deltaTime;
+            timer +=
+                Time.deltaTime;
+
 
             float t =
-                timer / m_ratingSlideTime;
+                timer /
+                m_ratingSlideTime;
+
 
             // EaseOutCubic
-            t = 1f - Mathf.Pow(1f - t, 3f);
+            t =
+                1f -
+                Mathf.Pow(
+                    1f - t,
+                    3f);
+
 
             rect.anchoredPosition =
                 Vector2.Lerp(
@@ -544,17 +762,22 @@ public class ResultSceneManager : SceneManagerBase
                     endPos,
                     t);
 
+
             yield return null;
         }
+
 
         rect.anchoredPosition =
             endPos;
     }
 
-    /// <summary>
-    /// Unityroomランキングへレート送信
-    /// </summary>
-    private void SendRatingScore(int rating)
+
+    // =============================
+    // Unityroomランキングへ
+    // =============================
+
+    private void SendRatingScore(
+        int rating)
     {
         // Unityroomで作成したランキングID
         const int RatingScoreId = 2;
@@ -563,7 +786,6 @@ public class ResultSceneManager : SceneManagerBase
         UnityroomApiClient.Instance.SendScore(
             RatingScoreId,
             rating,
-            ScoreboardWriteMode.HighScoreDesc
-        );
+            ScoreboardWriteMode.HighScoreDesc);
     }
 }

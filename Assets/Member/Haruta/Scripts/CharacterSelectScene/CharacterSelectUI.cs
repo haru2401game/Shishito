@@ -299,7 +299,8 @@ public class CharacterSelectUI : MonoBehaviour
 
     public void MoveCursor(
         int player,
-        Vector2 direction)
+        Vector2 direction,
+        float speedMultiplier = 1.0f)
     {
         RectTransform cursor =
             GetCursor(player);
@@ -313,8 +314,27 @@ public class CharacterSelectUI : MonoBehaviour
             return;
 
 
+        // =============================
+        // 方向だけ正規化
+        // =============================
+
         direction.Normalize();
 
+
+        // =============================
+        // 移動速度
+        // =============================
+
+        float moveSpeed =
+            m_cursorMoveSpeed *
+            Mathf.Max(
+                0f,
+                speedMultiplier);
+
+
+        // =============================
+        // 移動
+        // =============================
 
         Vector2 screenPosition =
             GetCursorScreenPosition(
@@ -323,9 +343,13 @@ public class CharacterSelectUI : MonoBehaviour
 
         screenPosition +=
             direction *
-            m_cursorMoveSpeed *
+            moveSpeed *
             Time.deltaTime;
 
+
+        // =============================
+        // 画面外制限
+        // =============================
 
         screenPosition.x =
             Mathf.Clamp(
@@ -530,10 +554,6 @@ public class CharacterSelectUI : MonoBehaviour
         // =============================
         // カーソルが非表示の場合
         // =============================
-        //
-        // VS CPUの2Pカーソルなど。
-        // 非表示カーソルは判定しない。
-        // =============================
 
         if (!cursor.gameObject.activeInHierarchy)
             return false;
@@ -572,7 +592,10 @@ public class CharacterSelectUI : MonoBehaviour
             return false;
 
 
+        // =============================
         // 非表示カーソルは判定しない
+        // =============================
+
         if (!cursor.gameObject.activeInHierarchy)
             return false;
 
@@ -598,6 +621,10 @@ public class CharacterSelectUI : MonoBehaviour
         int player,
         CharacterData data)
     {
+        if (m_characterFullImages == null)
+            return;
+
+
         if (player < 0 ||
             player >= m_characterFullImages.Length)
         {
@@ -616,14 +643,18 @@ public class CharacterSelectUI : MonoBehaviour
         }
 
 
-        if (m_characterNames[player] != null)
+        if (m_characterNames != null &&
+            player < m_characterNames.Length &&
+            m_characterNames[player] != null)
         {
             m_characterNames[player].text =
                 data.CharacterName;
         }
 
 
-        if (m_characterDescriptions[player] != null)
+        if (m_characterDescriptions != null &&
+            player < m_characterDescriptions.Length &&
+            m_characterDescriptions[player] != null)
         {
             m_characterDescriptions[player].text =
                 data.Description;
@@ -639,6 +670,10 @@ public class CharacterSelectUI : MonoBehaviour
         int player,
         bool ready)
     {
+        if (m_readyImages == null)
+            return;
+
+
         if (player < 0 ||
             player >= m_readyImages.Length)
         {
@@ -688,6 +723,10 @@ public class CharacterSelectUI : MonoBehaviour
     public void ShowNotSelected(
         int player)
     {
+        if (m_characterFullImages == null)
+            return;
+
+
         if (player < 0 ||
             player >= m_characterFullImages.Length)
         {
@@ -704,14 +743,18 @@ public class CharacterSelectUI : MonoBehaviour
         }
 
 
-        if (m_characterNames[player] != null)
+        if (m_characterNames != null &&
+            player < m_characterNames.Length &&
+            m_characterNames[player] != null)
         {
             m_characterNames[player].text =
                 "[未選択]";
         }
 
 
-        if (m_characterDescriptions[player] != null)
+        if (m_characterDescriptions != null &&
+            player < m_characterDescriptions.Length &&
+            m_characterDescriptions[player] != null)
         {
             m_characterDescriptions[player].text =
                 "選択されていません";
@@ -752,7 +795,8 @@ public class CharacterSelectUI : MonoBehaviour
         // 2P Ready
         // =============================
 
-        if (m_readyImages.Length > 1 &&
+        if (m_readyImages != null &&
+            m_readyImages.Length > 1 &&
             m_readyImages[1] != null)
         {
             m_readyImages[1].sprite =
@@ -764,7 +808,8 @@ public class CharacterSelectUI : MonoBehaviour
         // 2P キャラクター画像
         // =============================
 
-        if (m_characterFullImages.Length > 1 &&
+        if (m_characterFullImages != null &&
+            m_characterFullImages.Length > 1 &&
             m_characterFullImages[1] != null)
         {
             m_characterFullImages[1].sprite =
@@ -776,7 +821,8 @@ public class CharacterSelectUI : MonoBehaviour
         // 名前
         // =============================
 
-        if (m_characterNames.Length > 1 &&
+        if (m_characterNames != null &&
+            m_characterNames.Length > 1 &&
             m_characterNames[1] != null)
         {
             m_characterNames[1].text =
@@ -788,7 +834,8 @@ public class CharacterSelectUI : MonoBehaviour
         // 説明
         // =============================
 
-        if (m_characterDescriptions.Length > 1 &&
+        if (m_characterDescriptions != null &&
+            m_characterDescriptions.Length > 1 &&
             m_characterDescriptions[1] != null)
         {
             m_characterDescriptions[1].text =

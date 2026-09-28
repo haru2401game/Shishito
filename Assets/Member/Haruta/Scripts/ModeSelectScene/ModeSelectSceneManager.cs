@@ -1,4 +1,6 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class ModeSelectSceneManager : SceneManagerBase
 {
@@ -40,6 +42,26 @@ public class ModeSelectSceneManager : SceneManagerBase
 
 
     // =============================
+    // Controller Operation UI
+    // =============================
+
+    [Header("コントローラー操作説明")]
+    [Tooltip("コントローラー接続時のみ表示するImage")]
+    [SerializeField]
+    private Image m_controllerOperationImage;
+
+
+    // =============================
+    // Controller
+    // =============================
+
+    [Header("コントローラー")]
+    [Tooltip("左スティックを入力したと判定するしきい値")]
+    [SerializeField]
+    private float m_controllerStickThreshold = 0.5f;
+
+
+    // =============================
     // Current Mode
     // =============================
 
@@ -50,8 +72,23 @@ public class ModeSelectSceneManager : SceneManagerBase
     // Previous Mode
     // =============================
 
-    // 「タイトルに戻る」を選択する直前のモード
+    /// <summary>
+    /// 「タイトルに戻る」を選択する直前のモード
+    /// </summary>
     private SelectMode m_previousMode;
+
+
+    // =============================
+    // Controller Stick State
+    // =============================
+
+    /// <summary>
+    /// 左スティックが一度入力されたかどうか。
+    ///
+    /// スティックを倒しっぱなしにした場合、
+    /// 毎フレームモード変更されるのを防ぐ。
+    /// </summary>
+    private bool m_controllerStickUsed;
 
 
     // =============================
@@ -67,7 +104,9 @@ public class ModeSelectSceneManager : SceneManagerBase
             return;
         }
 
+
         m_instance = this;
+
 
         base.Awake();
     }
@@ -81,7 +120,15 @@ public class ModeSelectSceneManager : SceneManagerBase
     {
         base.Start();
 
+
         Cursor.visible = false;
+
+
+        // =============================
+        // Controller
+        // =============================
+
+        m_controllerStickUsed = false;
 
 
         // =============================
@@ -97,6 +144,13 @@ public class ModeSelectSceneManager : SceneManagerBase
         // =============================
 
         UpdateMobileLocalOverlay();
+
+
+        // =============================
+        // コントローラー操作説明UI
+        // =============================
+
+        UpdateControllerOperationUI();
 
 
         // =============================
@@ -125,14 +179,67 @@ public class ModeSelectSceneManager : SceneManagerBase
     private void Update()
     {
         // =============================
+        // コントローラー操作説明UI
+        // =============================
+
+        UpdateControllerOperationUI();
+
+
+        // =============================
+        // Keyboard
+        // =============================
+
+        UpdateKeyboardInput();
+
+
+        // =============================
+        // Controller
+        // =============================
+
+        UpdateControllerInput();
+    }
+
+
+    // =============================
+    // Controller Operation UI
+    // =============================
+
+    private void UpdateControllerOperationUI()
+    {
+        if (m_controllerOperationImage == null)
+            return;
+
+
+        // =============================
+        // コントローラー接続確認
+        // =============================
+
+        bool controllerConnected =
+            Gamepad.all.Count > 0;
+
+
+        // =============================
+        // 表示 / 非表示
+        // =============================
+
+        m_controllerOperationImage.gameObject.SetActive(
+            controllerConnected);
+    }
+
+
+    // =============================
+    // Keyboard Input
+    // =============================
+
+    private void UpdateKeyboardInput()
+    {
+        // =============================
         // A / 左キー
         // ローカル
         // =============================
 
-        if (Input.GetKeyDown(
-            KeyCode.A) ||
-            Input.GetKeyDown(
-            KeyCode.LeftArrow))
+        if (Input.GetKeyDown(KeyCode.A) ||
+            Input.GetKeyDown(KeyCode.LeftArrow))
         {
             SelectLocalMode();
         }
@@ -143,10 +250,8 @@ public class ModeSelectSceneManager : SceneManagerBase
         // AI
         // =============================
 
-        if (Input.GetKeyDown(
-            KeyCode.D) ||
-            Input.GetKeyDown(
-            KeyCode.RightArrow))
+        if (Input.GetKeyDown(KeyCode.D) ||
+            Input.GetKeyDown(KeyCode.RightArrow))
         {
             SelectAIMode();
         }
@@ -157,10 +262,8 @@ public class ModeSelectSceneManager : SceneManagerBase
         // タイトルに戻る
         // =============================
 
-        if (Input.GetKeyDown(
-            KeyCode.W) ||
-            Input.GetKeyDown(
-            KeyCode.UpArrow))
+        if (Input.GetKeyDown(KeyCode.W) ||
+            Input.GetKeyDown(KeyCode.UpArrow))
         {
             SelectBackToTitle();
         }
@@ -171,10 +274,8 @@ public class ModeSelectSceneManager : SceneManagerBase
         // 元のモードに戻る
         // =============================
 
-        if (Input.GetKeyDown(
-            KeyCode.S) ||
-            Input.GetKeyDown(
-            KeyCode.DownArrow))
+        if (Input.GetKeyDown(KeyCode.S) ||
+            Input.GetKeyDown(KeyCode.DownArrow))
         {
             ReturnToPreviousMode();
         }
@@ -185,12 +286,179 @@ public class ModeSelectSceneManager : SceneManagerBase
         // 決定
         // =============================
 
-        if (Input.GetKeyDown(
-            KeyCode.Space) ||
-            Input.GetKeyDown(
-            KeyCode.Return))
+        if (Input.GetKeyDown(KeyCode.Space) ||
+            Input.GetKeyDown(KeyCode.Return))
         {
             ConfirmMode();
+        }
+    }
+
+
+    // =============================
+    // Controller Input
+    // =============================
+
+    private void UpdateControllerInput()
+    {
+        // =============================
+        // 決定
+        // Xbox Aボタン
+        // =============================
+
+        if (Input.GetKeyDown(
+            KeyCode.JoystickButton0))
+        {
+            ConfirmMode();
+
+            return;
+        }
+
+
+        // =============================
+        // 十字キー
+        // =============================
+
+        UpdateControllerDPad();
+
+
+        // =============================
+        // 左スティック
+        // =============================
+
+        UpdateControllerStick();
+    }
+
+
+    // =============================
+    // Controller D-Pad
+    // =============================
+
+    private void UpdateControllerDPad()
+    {
+        // =============================
+        // 左
+        // =============================
+
+        if (Input.GetKeyDown(
+            KeyCode.JoystickButton14))
+        {
+            SelectLocalMode();
+        }
+
+
+        // =============================
+        // 右
+        // =============================
+
+        if (Input.GetKeyDown(
+            KeyCode.JoystickButton15))
+        {
+            SelectAIMode();
+        }
+
+
+        // =============================
+        // 上
+        // =============================
+
+        if (Input.GetKeyDown(
+            KeyCode.JoystickButton13))
+        {
+            SelectBackToTitle();
+        }
+
+
+        // =============================
+        // 下
+        // =============================
+
+        if (Input.GetKeyDown(
+            KeyCode.JoystickButton12))
+        {
+            ReturnToPreviousMode();
+        }
+    }
+
+
+    // =============================
+    // Controller Stick
+    // =============================
+
+    private void UpdateControllerStick()
+    {
+        float horizontal =
+            Input.GetAxis("Horizontal");
+
+        float vertical =
+            Input.GetAxis("Vertical");
+
+
+        Vector2 stick =
+            new Vector2(
+                horizontal,
+                vertical);
+
+
+        // =============================
+        // ニュートラル判定
+        // =============================
+
+        if (stick.magnitude <
+            m_controllerStickThreshold)
+        {
+            m_controllerStickUsed =
+                false;
+
+            return;
+        }
+
+
+        // =============================
+        // 入力済みなら無視
+        // =============================
+
+        if (m_controllerStickUsed)
+        {
+            return;
+        }
+
+
+        m_controllerStickUsed =
+            true;
+
+
+        // =============================
+        // 入力方向判定
+        // =============================
+
+        // 横方向を優先
+        if (Mathf.Abs(horizontal) >
+            Mathf.Abs(vertical))
+        {
+            if (horizontal < 0f)
+            {
+                SelectLocalMode();
+            }
+            else
+            {
+                SelectAIMode();
+            }
+
+            return;
+        }
+
+
+        // =============================
+        // 縦方向
+        // =============================
+
+        if (vertical > 0f)
+        {
+            SelectBackToTitle();
+        }
+        else
+        {
+            ReturnToPreviousMode();
         }
     }
 
