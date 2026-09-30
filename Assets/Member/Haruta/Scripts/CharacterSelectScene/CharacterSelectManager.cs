@@ -56,6 +56,20 @@ public class CharacterSelectSceneManager : SceneManagerBase
 
 
     // =============================
+    // Audio
+    // =============================
+
+    [Header("Audio")]
+    [Tooltip("モードセレクトに戻るを決定したときに再生するSE")]
+    [SerializeField]
+    private AudioSource m_audioSource;
+
+    [Tooltip("モードセレクトに戻る決定SE")]
+    [SerializeField]
+    private AudioClip m_confirmSE;
+
+
+    // =============================
     // Selection
     // =============================
 
@@ -93,7 +107,9 @@ public class CharacterSelectSceneManager : SceneManagerBase
             return;
         }
 
+
         m_instance = this;
+
 
         base.Awake();
     }
@@ -106,6 +122,7 @@ public class CharacterSelectSceneManager : SceneManagerBase
     protected override void Start()
     {
         base.Start();
+
 
         Debug.Log(
             "[CharacterSelect] Start");
@@ -550,6 +567,7 @@ public class CharacterSelectSceneManager : SceneManagerBase
         if (Gamepad.all.Count <= player)
             return null;
 
+
         return Gamepad.all[player];
     }
 
@@ -571,6 +589,25 @@ public class CharacterSelectSceneManager : SceneManagerBase
 
         // XboxコントローラーのAボタン
         return gamepad.buttonSouth.wasPressedThisFrame;
+    }
+
+
+    // =========================================================
+    // Confirm SE
+    // =========================================================
+
+    private void PlayConfirmSE()
+    {
+        if (m_audioSource == null)
+            return;
+
+
+        if (m_confirmSE == null)
+            return;
+
+
+        m_audioSource.PlayOneShot(
+            m_confirmSE);
     }
 
 
@@ -670,6 +707,13 @@ public class CharacterSelectSceneManager : SceneManagerBase
         if (m_ui.IsCursorOverBack(
             player))
         {
+            // =============================
+            // モードセレクトに戻る決定SE
+            // =============================
+
+            PlayConfirmSE();
+
+
             StartCoroutine(
                 BackToModeSelect());
 
@@ -851,6 +895,7 @@ public class CharacterSelectSceneManager : SceneManagerBase
                 return false;
             }
         }
+
 
         return true;
     }

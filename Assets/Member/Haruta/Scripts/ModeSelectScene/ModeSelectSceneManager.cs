@@ -62,6 +62,24 @@ public class ModeSelectSceneManager : SceneManagerBase
 
 
     // =============================
+    // Audio
+    // =============================
+
+    [Header("Audio")]
+    [Tooltip("モード選択を切り替えたときに再生するSE")]
+    [SerializeField]
+    private AudioSource m_audioSource;
+
+    [Tooltip("モード選択切り替えSE")]
+    [SerializeField]
+    private AudioClip m_selectModeSE;
+
+    [Tooltip("モードを決定したときに再生するSE")]
+    [SerializeField]
+    private AudioClip m_confirmSE;
+
+
+    // =============================
     // Current Mode
     // =============================
 
@@ -157,8 +175,11 @@ public class ModeSelectSceneManager : SceneManagerBase
         // 最初はローカル
         // =============================
 
+        // 初期化時なのでSEは鳴らさない
         ChangeMode(
-            SelectMode.Local);
+            SelectMode.Local,
+            false,
+            false);
 
 
         // =============================
@@ -614,8 +635,34 @@ public class ModeSelectSceneManager : SceneManagerBase
 
     public void ChangeMode(
         SelectMode mode,
-        bool slideBackground = true)
+        bool slideBackground = true,
+        bool playSE = true)
     {
+        // =============================
+        // モードが変わっていない
+        // =============================
+
+        if (m_currentMode ==
+            mode)
+        {
+            return;
+        }
+
+
+        // =============================
+        // 選択変更SE
+        // =============================
+
+        if (playSE)
+        {
+            PlaySelectModeSE();
+        }
+
+
+        // =============================
+        // モード更新
+        // =============================
+
         m_currentMode =
             mode;
 
@@ -637,6 +684,44 @@ public class ModeSelectSceneManager : SceneManagerBase
         // =============================
 
         UpdateMobileLocalOverlay();
+    }
+
+
+    // =============================
+    // Select Mode SE
+    // =============================
+
+    private void PlaySelectModeSE()
+    {
+        if (m_audioSource == null)
+            return;
+
+
+        if (m_selectModeSE == null)
+            return;
+
+
+        m_audioSource.PlayOneShot(
+            m_selectModeSE);
+    }
+
+
+    // =============================
+    // Confirm Mode SE
+    // =============================
+
+    private void PlayConfirmSE()
+    {
+        if (m_audioSource == null)
+            return;
+
+
+        if (m_confirmSE == null)
+            return;
+
+
+        m_audioSource.PlayOneShot(
+            m_confirmSE);
     }
 
 
@@ -683,6 +768,17 @@ public class ModeSelectSceneManager : SceneManagerBase
 
     public void ConfirmMode()
     {
+        // =============================
+        // 決定SE
+        // =============================
+
+        PlayConfirmSE();
+
+
+        // =============================
+        // 現在のモードを決定
+        // =============================
+
         switch (m_currentMode)
         {
             case SelectMode.Local:

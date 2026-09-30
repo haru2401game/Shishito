@@ -17,8 +17,9 @@ public class TitleSceneManager : SceneManagerBase
     [SerializeField]
     private AudioSource m_audioSource;
 
+    [Tooltip("タイトルスタート時に同時再生するSE")]
     [SerializeField]
-    private AudioClip m_audioClip;
+    private AudioClip[] m_audioClips;
 
 
     // =============================
@@ -87,7 +88,6 @@ public class TitleSceneManager : SceneManagerBase
         m_instance;
 
 
-
     // =============================
     // Awake
     // =============================
@@ -107,7 +107,6 @@ public class TitleSceneManager : SceneManagerBase
 
         base.Awake();
     }
-
 
 
     // =============================
@@ -158,7 +157,6 @@ public class TitleSceneManager : SceneManagerBase
         StartCoroutine(
             SpawnLoop());
     }
-
 
 
     // =============================
@@ -227,7 +225,6 @@ public class TitleSceneManager : SceneManagerBase
     }
 
 
-
     // =============================
     // Controller Connection
     // =============================
@@ -255,7 +252,6 @@ public class TitleSceneManager : SceneManagerBase
 
         UpdateSkipText();
     }
-
 
 
     // =============================
@@ -289,7 +285,6 @@ public class TitleSceneManager : SceneManagerBase
 
         return false;
     }
-
 
 
     // =============================
@@ -339,7 +334,6 @@ public class TitleSceneManager : SceneManagerBase
     }
 
 
-
     // =============================
     // Spawn Loop
     // =============================
@@ -355,7 +349,6 @@ public class TitleSceneManager : SceneManagerBase
                 m_spawnInterval);
         }
     }
-
 
 
     // =============================
@@ -438,7 +431,6 @@ public class TitleSceneManager : SceneManagerBase
     }
 
 
-
     // =============================
     // Start Transition
     // =============================
@@ -459,7 +451,6 @@ public class TitleSceneManager : SceneManagerBase
     }
 
 
-
     // =============================
     // Title Transition
     // =============================
@@ -478,15 +469,60 @@ public class TitleSceneManager : SceneManagerBase
         // SE再生
         // =============================
 
+        float longestClipLength = 0f;
+
+
         if (m_audioSource != null &&
-            m_audioClip != null)
+            m_audioClips != null)
         {
-            m_audioSource.PlayOneShot(
-                m_audioClip);
+            for (int i = 0;
+                 i < m_audioClips.Length;
+                 i++)
+            {
+                AudioClip clip =
+                    m_audioClips[i];
 
 
+                // =============================
+                // nullチェック
+                // =============================
+
+                if (clip == null)
+                {
+                    continue;
+                }
+
+
+                // =============================
+                // SE再生
+                // =============================
+
+                m_audioSource.PlayOneShot(
+                    clip);
+
+
+                // =============================
+                // 一番長いSEを取得
+                // =============================
+
+                if (clip.length >
+                    longestClipLength)
+                {
+                    longestClipLength =
+                        clip.length;
+                }
+            }
+        }
+
+
+        // =============================
+        // SE再生終了待機
+        // =============================
+
+        if (longestClipLength > 0f)
+        {
             yield return new WaitForSeconds(
-                m_audioClip.length);
+                longestClipLength);
         }
 
 
@@ -511,7 +547,6 @@ public class TitleSceneManager : SceneManagerBase
                     "ModeSelectScene");
         });
     }
-
 
 
     // =============================

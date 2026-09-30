@@ -3208,9 +3208,11 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 99c1d4cdb5ec69a4ca2543fced139bd8, type: 2}
   m_ui: {fileID: 1338676424}
   m_controllerOperationImage: {fileID: 2055138281}
-  m_doubleTapTime: 0.3
+  m_doubleTapTime: 0.15
   m_controllerDeadZone: 0.2
   m_controllerMoveSpeedMultiplier: 2
+  m_audioSource: {fileID: 1446702707}
+  m_confirmSE: {fileID: 8300000, guid: ce00b73125aff214da6a99552c41c1e8, type: 3}
 --- !u!4 &1446702706
 Transform:
   m_ObjectHideFlags: 0
