@@ -186,36 +186,32 @@ public class ResultSceneManager : SceneManagerBase
 
 
         // =============================
-        // レート更新
-        // =============================
-
-        int before =
-            AIRatingManager.Rating;
-
-
-        int after =
-            AIRatingManager.UpdateRating(
-                GameDataManager.Instance.WinnerPlayer == 0);
-
-
-        m_currentBeforeRating =
-            before;
-
-        m_currentAfterRating =
-            after;
-
-
-        SendRatingScore(
-            m_currentAfterRating);
-
-
-        // =============================
-        // レート表示
+        // CPU対戦時のみレート更新・表示
         // =============================
 
         if (GameDataManager.Instance.CurrentGameMode ==
             GameMode.VSCPU)
         {
+            int before =
+                AIRatingManager.Rating;
+
+
+            int after =
+                AIRatingManager.UpdateRating(
+                    GameDataManager.Instance.WinnerPlayer == 0);
+
+
+            m_currentBeforeRating =
+                before;
+
+            m_currentAfterRating =
+                after;
+
+
+            SendRatingScore(
+                m_currentAfterRating);
+
+
             m_ratingPanel.SetActive(true);
 
 

@@ -110,6 +110,13 @@ public class ModeSelectSceneManager : SceneManagerBase
 
 
     // =============================
+    // Scene Change
+    // =============================
+
+    private bool m_isChangingScene;
+
+
+    // =============================
     // Awake
     // =============================
 
@@ -153,8 +160,13 @@ public class ModeSelectSceneManager : SceneManagerBase
         // 初期状態
         // =============================
 
+        SelectMode initialMode =
+            IsMobile()
+            ? SelectMode.AI
+            : SelectMode.Local;
+
         m_previousMode =
-            SelectMode.Local;
+            initialMode;
 
 
         // =============================
@@ -172,13 +184,13 @@ public class ModeSelectSceneManager : SceneManagerBase
 
 
         // =============================
-        // 最初はローカル
+        // モバイルはAI、PCはローカル
         // =============================
 
         // 初期化時なのでSEは鳴らさない
         ChangeMode(
-            SelectMode.Local,
-            false,
+            initialMode,
+            IsMobile(),
             false);
 
 
@@ -199,6 +211,9 @@ public class ModeSelectSceneManager : SceneManagerBase
 
     private void Update()
     {
+        if (m_isChangingScene)
+            return;
+
         // =============================
         // コントローラー操作説明UI
         // =============================
@@ -211,6 +226,9 @@ public class ModeSelectSceneManager : SceneManagerBase
         // =============================
 
         UpdateKeyboardInput();
+
+        if (m_isChangingScene)
+            return;
 
 
         // =============================
@@ -638,6 +656,12 @@ public class ModeSelectSceneManager : SceneManagerBase
         bool slideBackground = true,
         bool playSE = true)
     {
+        if (m_isChangingScene)
+            return;
+
+        if (IsMobile() && mode == SelectMode.Local)
+            return;
+
         // =============================
         // モードが変わっていない
         // =============================
@@ -736,29 +760,11 @@ public class ModeSelectSceneManager : SceneManagerBase
 
 
         // =============================
-        // モバイル版か
-        // =============================
-
-        bool isMobile =
-            IsMobile();
-
-
-        // =============================
-        // ローカル選択中か
-        // =============================
-
-        bool isLocal =
-            m_currentMode ==
-            SelectMode.Local;
-
-
-        // =============================
         // 表示
         // =============================
 
         m_mobileLocalOverlay.SetActive(
-            isMobile &&
-            isLocal);
+            IsMobile());
     }
 
 
@@ -768,6 +774,14 @@ public class ModeSelectSceneManager : SceneManagerBase
 
     public void ConfirmMode()
     {
+        if (m_isChangingScene)
+            return;
+
+        if (IsMobile() && m_currentMode == SelectMode.Local)
+            return;
+
+        m_isChangingScene = true;
+
         // =============================
         // 決定SE
         // =============================
