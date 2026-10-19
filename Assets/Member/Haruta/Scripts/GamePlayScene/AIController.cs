@@ -8,7 +8,7 @@ public class AIController : MonoBehaviour, IPlayerInput
     private bool m_enable;
 
     [SerializeField]
-    private float m_inputInterval = 0.01f;
+    private float m_inputInterval = 0.04f;
 
     private float m_timer;
 
@@ -36,11 +36,11 @@ public class AIController : MonoBehaviour, IPlayerInput
         m_player.SetPowerMultiplier(
             m_powerMultiplier);
 
-        // レートが高いほど考える速度も速い
+        // 1500～3000で0.04～0.02秒間隔（25～50回/秒）
         m_inputInterval =
             Mathf.Lerp(
-                0.01f,
-                0.003f,
+                0.04f,
+                0.02f,
                 Mathf.InverseLerp(
                     1500,
                     3000,
@@ -67,7 +67,7 @@ public class AIController : MonoBehaviour, IPlayerInput
         if (m_timer < m_inputInterval)
             return;
 
-        m_timer = 0.0f;
+        m_timer -= m_inputInterval;
 
         List<BodyPart.InputType> inputs =
             new List<BodyPart.InputType>();

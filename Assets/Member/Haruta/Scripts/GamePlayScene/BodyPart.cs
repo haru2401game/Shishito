@@ -131,8 +131,13 @@ public class BodyPart : MonoBehaviour
 
     public void Damage()
     {
+        GamePlaySceneManager gamePlaySceneManager =
+            GamePlaySceneManager.Instance;
+
         if (m_isBroken ||
-            GamePlaySceneManager.Instance.IsKO())
+            gamePlaySceneManager == null ||
+            !gamePlaySceneManager.IsBattleStarted ||
+            gamePlaySceneManager.IsKO())
             return;
 
 

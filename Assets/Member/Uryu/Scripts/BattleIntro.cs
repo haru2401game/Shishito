@@ -42,7 +42,7 @@ public class BattleIntro : MonoBehaviour
         if (m_audioSource == null)
         {
             Debug.Log("AudioSourceÇ™ê›íËÇ≥ÇÍÇƒÇ¢Ç‹ÇπÇÒ");
-            m_isPlayingIntro = false;
+            CompleteIntro();
             yield break;
         }
 
@@ -62,16 +62,26 @@ public class BattleIntro : MonoBehaviour
         if (m_fightClip != null)
             m_audioSource.PlayOneShot(m_fightClip);
 
-        GameTimer timer = GetComponent<GameTimer>();
-
-        if (timer != null)
-            timer.StartTimer();
-
         yield return new WaitForSeconds(1.0f);
 
         m_fightUI.gameObject.SetActive(false);
 
         // ÉCÉìÉgÉçèIóπ
+        CompleteIntro();
+    }
+
+    private void CompleteIntro()
+    {
         m_isPlayingIntro = false;
+
+        if (GamePlaySceneManager.Instance != null)
+        {
+            GamePlaySceneManager.Instance.StartBattle();
+        }
+
+        GameTimer timer = GetComponent<GameTimer>();
+
+        if (timer != null)
+            timer.StartTimer();
     }
 }

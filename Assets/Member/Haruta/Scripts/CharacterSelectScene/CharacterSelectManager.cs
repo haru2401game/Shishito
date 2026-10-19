@@ -42,6 +42,16 @@ public class CharacterSelectSceneManager : SceneManagerBase
 
     private float m_lastTapTime = -1f;
 
+    private const int MobileNoTarget = -1;
+    private const int MobileBackTarget = -2;
+    private int m_lastTapTarget = MobileNoTarget;
+
+    [Tooltip("キャラクターボイス終了後、選択解除を受け付ける時間")]
+    [SerializeField]
+    private float m_mobileConfirmGraceTime = 0.5f;
+
+    private Coroutine m_mobileStartCoroutine;
+
 
     // =============================
     // Controller
@@ -164,6 +174,7 @@ public class CharacterSelectSceneManager : SceneManagerBase
         m_isSelectionLocked = false;
 
         m_lastTapTime = -1f;
+        m_lastTapTarget = MobileNoTarget;
 
 
         // =============================
@@ -743,6 +754,19 @@ public class CharacterSelectSceneManager : SceneManagerBase
         m_selectedCharacters[player] =
             null;
 
+        if (IsMobile())
+        {
+            StopMobileGameStart();
+            m_ui.StopCharacterVoice();
+
+            if (IsVSCPU() && player == 0)
+            {
+                m_isSelected[1] = false;
+                m_selectedCharacters[1] = null;
+                m_ui.SetCPUCharacter();
+            }
+        }
+
 
         m_ui.SetReady(
             player,
@@ -832,7 +856,16 @@ public class CharacterSelectSceneManager : SceneManagerBase
             {
                 DecideRandomCPUCharacter();
 
-                StartGame();
+                if (IsMobile())
+                {
+                    StopMobileGameStart();
+                    m_mobileStartCoroutine =
+                        StartCoroutine(StartMobileGameCoroutine());
+                }
+                else
+                {
+                    StartGame();
+                }
             }
 
             return;
@@ -1089,31 +1122,55 @@ public class CharacterSelectSceneManager : SceneManagerBase
             touch.position;
 
 
-        // =============================
-        // カーソル移動
-        // =============================
+        int target =
+            m_ui.GetCharacterIndexAtScreenPosition(tapPosition);
 
-        m_ui.MoveCursorToScreenPosition(
-            0,
-            tapPosition);
+        if (target >= m_characterData.Length)
+            target = MobileNoTarget;
 
+        if (target == MobileNoTarget &&
+            m_ui.IsScreenPositionOverBack(tapPosition))
+        {
+            target = MobileBackTarget;
+        }
 
-        // =============================
-        // ダブルタップ
-        // =============================
+        // 決定済みのキャラクターは、同じキャラクターのダブルタップで解除する。
+        if (m_isSelected[0] && target >= 0 &&
+            m_selectedCharacters[0] != m_characterData[target])
+        {
+            ResetMobileTap();
+            return;
+        }
+
+        if (!m_isSelected[0] || target != MobileNoTarget)
+        {
+            m_ui.MoveCursorToScreenPosition(0, tapPosition);
+        }
+
+        if (!m_isSelected[0])
+        {
+            UpdateCharacterPreview(0);
+        }
+
+        if (target == MobileNoTarget)
+        {
+            ResetMobileTap();
+            return;
+        }
 
         float currentTime =
             Time.unscaledTime;
 
 
         bool isDoubleTap =
-            currentTime -
-            m_lastTapTime <=
-            m_doubleTapTime;
+            m_lastTapTime >= 0f &&
+            m_lastTapTarget == target &&
+            currentTime - m_lastTapTime <= m_doubleTapTime;
 
 
         m_lastTapTime =
             currentTime;
+        m_lastTapTarget = target;
 
 
         // =============================
@@ -1122,10 +1179,63 @@ public class CharacterSelectSceneManager : SceneManagerBase
 
         if (isDoubleTap)
         {
-            ConfirmCursor(0);
+            ResetMobileTap();
 
-            m_lastTapTime =
-                -1f;
+            if (target == MobileBackTarget)
+            {
+                StopMobileGameStart();
+                m_ui.StopCharacterVoice();
+                PlayConfirmSE();
+                StartCoroutine(BackToModeSelect());
+            }
+            else if (m_isSelected[0])
+            {
+                CancelCharacterSelect(0);
+                UpdateCharacterPreview(0);
+            }
+            else
+            {
+                SelectCharacter(0, target);
+            }
+        }
+    }
+
+    private void ResetMobileTap()
+    {
+        m_lastTapTime = -1f;
+        m_lastTapTarget = MobileNoTarget;
+    }
+
+    private void StopMobileGameStart()
+    {
+        if (m_mobileStartCoroutine == null)
+            return;
+
+        StopCoroutine(m_mobileStartCoroutine);
+        m_mobileStartCoroutine = null;
+    }
+
+    private IEnumerator StartMobileGameCoroutine()
+    {
+        while (m_ui.IsVoicePlaying())
+        {
+            yield return null;
+        }
+
+        float elapsed = 0f;
+        float graceTime = Mathf.Max(0f, m_mobileConfirmGraceTime);
+
+        while (elapsed < graceTime)
+        {
+            elapsed += Time.unscaledDeltaTime;
+            yield return null;
+        }
+
+        m_mobileStartCoroutine = null;
+
+        if (m_isSelected[0] && IsAllSelected())
+        {
+            StartGame();
         }
     }
 }

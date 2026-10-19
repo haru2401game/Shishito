@@ -13,7 +13,8 @@ public class CameraEffect : MonoBehaviour
     private float m_defaultSize;
     private Quaternion m_defaultRotation;
 
-    private Vector3 m_defaultPosition;
+    private Vector3 m_basePosition;
+    private Vector3 m_shakeOffset;
     private Coroutine m_shakeCoroutine;
 
     private void Awake()
@@ -26,7 +27,7 @@ public class CameraEffect : MonoBehaviour
 
         Instance = this;
 
-        m_defaultPosition = transform.localPosition;
+        m_basePosition = transform.localPosition;
         m_defaultRotation = transform.rotation;
 
         if (m_camera == null)
@@ -63,17 +64,23 @@ public class CameraEffect : MonoBehaviour
         {
             Vector2 offset = Random.insideUnitCircle * power;
 
-            transform.localPosition =
-                m_defaultPosition +
-                new Vector3(offset.x, offset.y, 0.0f);
+            m_shakeOffset = new Vector3(offset.x, offset.y, 0.0f);
+            ApplyCameraPosition();
 
             timer += Time.unscaledDeltaTime;
 
             yield return null;
         }
 
-        transform.localPosition = m_defaultPosition;
+        m_shakeOffset = Vector3.zero;
+        ApplyCameraPosition();
         m_shakeCoroutine = null;
+    }
+
+    private void ApplyCameraPosition()
+    {
+        // 揺れの終了時も、ズームで移動した位置を維持する。
+        transform.localPosition = m_basePosition + m_shakeOffset;
     }
 
     /// <summary>
@@ -102,6 +109,8 @@ public class CameraEffect : MonoBehaviour
     float duration,
     float zoomSize)
     {
+        // 揺れのオフセットを除いた位置からズームを開始する。
+        transform.localPosition = m_basePosition;
         Vector3 startPos =
             transform.position;
 
@@ -132,7 +141,8 @@ public class CameraEffect : MonoBehaviour
 
         while (timer < duration)
         {
-            timer += Time.deltaTime;
+            // KO中のスローにかかわらず、指定した実時間でズームを完了する。
+            timer += Time.unscaledDeltaTime;
 
             float t = timer / duration;
 
@@ -144,6 +154,9 @@ public class CameraEffect : MonoBehaviour
                     startPos,
                     targetPos,
                     t);
+
+            m_basePosition = transform.localPosition;
+            ApplyCameraPosition();
 
             transform.rotation =
                 Quaternion.Lerp(

@@ -10,6 +10,8 @@ public class GamePlaySceneManager :
         private set;
     }
 
+    public bool IsBattleStarted { get; private set; }
+
 
     [Header("プレイヤープレハブ")]
     [SerializeField]
@@ -504,6 +506,12 @@ public class GamePlaySceneManager :
 
 
         return null;
+    }
+
+
+    public void StartBattle()
+    {
+        IsBattleStarted = true;
     }
 
 

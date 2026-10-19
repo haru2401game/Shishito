@@ -614,6 +614,40 @@ public class CharacterSelectUI : MonoBehaviour
 
 
     // =============================
+    // Mobile Hit Check
+    // =============================
+
+    public int GetCharacterIndexAtScreenPosition(Vector2 screenPosition)
+    {
+        if (m_characterIcons == null)
+            return -1;
+
+        for (int i = 0; i < m_characterIcons.Length; i++)
+        {
+            Image icon = m_characterIcons[i];
+
+            if (icon == null || !icon.gameObject.activeInHierarchy)
+                continue;
+
+            if (RectTransformUtility.RectangleContainsScreenPoint(
+                icon.rectTransform, screenPosition, GetEventCamera()))
+            {
+                return i;
+            }
+        }
+
+        return -1;
+    }
+
+    public bool IsScreenPositionOverBack(Vector2 screenPosition)
+    {
+        return m_backImage != null &&
+            m_backImage.gameObject.activeInHierarchy &&
+            RectTransformUtility.RectangleContainsScreenPoint(
+                m_backImage.rectTransform, screenPosition, GetEventCamera());
+    }
+
+    // =============================
     // Character Information
     // =============================
 
@@ -773,6 +807,14 @@ public class CharacterSelectUI : MonoBehaviour
 
 
         return m_audioSource.isPlaying;
+    }
+
+    public void StopCharacterVoice()
+    {
+        if (m_audioSource != null)
+        {
+            m_audioSource.Stop();
+        }
     }
 
 

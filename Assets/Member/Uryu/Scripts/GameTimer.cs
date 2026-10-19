@@ -18,7 +18,7 @@ public class GameTimer : MonoBehaviour
     //ゲームストッククラス
     private GameStock gameStock;
 
-    void Start()
+    void Awake()
     {
         //制限時間を経過時間にセット
         currentTimer = timeLimit;
