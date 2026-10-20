@@ -59,7 +59,8 @@ public class AIController : MonoBehaviour, IPlayerInput
         if (!m_enable)
             return;
 
-        if (BattleIntro.Instance.IsPlayingIntro)
+        if (BattleIntro.Instance != null &&
+            BattleIntro.Instance.IsPlayingIntro)
             return;
 
         m_timer += Time.fixedDeltaTime;
