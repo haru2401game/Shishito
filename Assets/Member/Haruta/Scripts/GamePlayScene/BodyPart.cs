@@ -200,7 +200,7 @@ public class BodyPart : MonoBehaviour
                 CameraEffect.Instance.KOEffect(
                     transform,
                     0.5f,
-                    0.7f);
+                    3.5f);
             }
 
 
