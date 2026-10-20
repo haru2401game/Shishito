@@ -19,7 +19,7 @@ public class StockManager : MonoBehaviour
         }
     }
 
-    //Ÿ—˜”‚ð•ÛŽ‚·‚éƒf[ƒ^ƒvƒƒpƒeƒB
+    //å‹åˆ©æ•°ã‚’ä¿æŒã™ã‚‹ãƒ‡ãƒ¼ã‚¿ãƒ—ãƒ­ãƒ‘ãƒ†ã‚£
     public int Player1Wins { get; set; }
     public int Player2Wins { get; set; }
 
@@ -41,7 +41,7 @@ public class StockManager : MonoBehaviour
     }
 
     /// <summary>
-    /// ‘S‘Ì‚ÌƒŠƒZƒbƒg
+    /// å…¨ä½“ã®ãƒªã‚»ãƒƒãƒˆ
     /// </summary>
     public void ResetWins()
     {

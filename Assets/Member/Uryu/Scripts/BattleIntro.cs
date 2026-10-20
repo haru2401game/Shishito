@@ -15,11 +15,11 @@ public class BattleIntro : MonoBehaviour
 
     [SerializeField] private float m_delayTiming = 1.0f;
 
-    // ƒCƒ“ƒgƒÄ¶’†‚©
+    // ã‚¤ãƒ³ãƒˆãƒ­å†ç”Ÿä¸­ã‹
     private bool m_isPlayingIntro = false;
 
     /// <summary>
-    /// ƒCƒ“ƒgƒÄ¶’†‚©
+    /// ã‚¤ãƒ³ãƒˆãƒ­å†ç”Ÿä¸­ã‹
     /// </summary>
     public bool IsPlayingIntro => m_isPlayingIntro;
 
@@ -41,7 +41,7 @@ public class BattleIntro : MonoBehaviour
 
         if (m_audioSource == null)
         {
-            Debug.Log("AudioSource‚ªİ’è‚³‚ê‚Ä‚¢‚Ü‚¹‚ñ");
+            Debug.Log("AudioSourceãŒè¨­å®šã•ã‚Œã¦ã„ã¾ã›ã‚“");
             CompleteIntro();
             yield break;
         }
@@ -66,7 +66,7 @@ public class BattleIntro : MonoBehaviour
 
         m_fightUI.gameObject.SetActive(false);
 
-        // ƒCƒ“ƒgƒI—¹
+        // ã‚¤ãƒ³ãƒˆãƒ­çµ‚äº†
         CompleteIntro();
     }
 

@@ -3,34 +3,34 @@ using TMPro;
 
 public class GameTimer : MonoBehaviour
 {
-    [Tooltip("§ŒÀŠÔ")]
+    [Tooltip("åˆ¶é™æ™‚é–“")]
     [SerializeField] private float timeLimit = 60.0f;
 
-    [Tooltip("ƒeƒLƒXƒgƒƒbƒVƒ…ƒvƒ")]
+    [Tooltip("ãƒ†ã‚­ã‚¹ãƒˆãƒ¡ãƒƒã‚·ãƒ¥ãƒ—ãƒ­")]
     [SerializeField] private TextMeshProUGUI timerText;
 
-    //Œ»İ‚Ìc‚èŠÔ
+    //ç¾åœ¨ã®æ®‹ã‚Šæ™‚é–“
     private float currentTimer;
 
-    //ƒ^ƒCƒ}[‚ª“®‚¢‚Ä‚é‚©‚Ç‚¤‚©
+    //ã‚¿ã‚¤ãƒãƒ¼ãŒå‹•ã„ã¦ã‚‹ã‹ã©ã†ã‹
     private bool isTimerRunning = false;
 
-    //ƒQ[ƒ€ƒXƒgƒbƒNƒNƒ‰ƒX
+    //ã‚²ãƒ¼ãƒ ã‚¹ãƒˆãƒƒã‚¯ã‚¯ãƒ©ã‚¹
     private GameStock gameStock;
 
     void Awake()
     {
-        //§ŒÀŠÔ‚ğŒo‰ßŠÔ‚ÉƒZƒbƒg
+        //åˆ¶é™æ™‚é–“ã‚’çµŒéæ™‚é–“ã«ã‚»ãƒƒãƒˆ
         currentTimer = timeLimit;
 
-        //ƒJƒEƒ“ƒgƒ_ƒEƒ“‚ğŠJn
+        //ã‚«ã‚¦ãƒ³ãƒˆãƒ€ã‚¦ãƒ³ã‚’é–‹å§‹
         isTimerRunning = false;
 
-        //GameStock‚ğæ“¾
+        //GameStockã‚’å–å¾—
         gameStock = GetComponent<GameStock>();
 
-        //ƒfƒoƒbƒO‚Ì•\¦
-        Debug.Log("ƒJƒEƒ“ƒgƒ_ƒEƒ“‚ğŠJn‚µ‚Ü‚·{timeLimit}");
+        //ãƒ‡ãƒãƒƒã‚°ã®è¡¨ç¤º
+        Debug.Log("ã‚«ã‚¦ãƒ³ãƒˆãƒ€ã‚¦ãƒ³ã‚’é–‹å§‹ã—ã¾ã™{timeLimit}");
 
     }
 
@@ -42,34 +42,34 @@ public class GameTimer : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        //ƒ^ƒCƒ}[‚ª“®‚¢‚Ä‚¢‚È‚¢‚È‚çA‚±‚êˆÈ~‚Ìˆ—‚ğ‚µ‚È‚¢
+        //ã‚¿ã‚¤ãƒãƒ¼ãŒå‹•ã„ã¦ã„ãªã„ãªã‚‰ã€ã“ã‚Œä»¥é™ã®å‡¦ç†ã‚’ã—ãªã„
         if (!isTimerRunning) return;
 
-        //ŠÔ‚ÌŒo‰ß
+        //æ™‚é–“ã®çµŒé
         currentTimer -= Time.deltaTime;
 
-        //ƒ^ƒCƒ}[ƒeƒLƒXƒg‚ªnull‚¶‚á‚È‚¢‚È‚ç
+        //ã‚¿ã‚¤ãƒãƒ¼ãƒ†ã‚­ã‚¹ãƒˆãŒnullã˜ã‚ƒãªã„ãªã‚‰
         if (timerText != null)
         {
-            //³”‚Æ‚µ‚ÄƒeƒLƒXƒg‚É”½‰f
+            //æ­£æ•°ã¨ã—ã¦ãƒ†ã‚­ã‚¹ãƒˆã«åæ˜ 
             timerText.text = Mathf.Ceil(currentTimer).ToString();
         }
 
-        //ƒ^ƒCƒ}[‚ª0‚É‚È‚Á‚½‚ç
+        //ã‚¿ã‚¤ãƒãƒ¼ãŒ0ã«ãªã£ãŸã‚‰
         if (currentTimer <= 0)
         {
-            //ƒ^ƒCƒ}[‚ğ0‚Éİ’è
+            //ã‚¿ã‚¤ãƒãƒ¼ã‚’0ã«è¨­å®š
             currentTimer = 0;
 
-            Debug.Log("I—¹!");
+            Debug.Log("çµ‚äº†!");
 
-            //ƒXƒgƒbƒN‚ªnull‚¶‚á‚È‚¢‚È‚ç
+            //ã‚¹ãƒˆãƒƒã‚¯ãŒnullã˜ã‚ƒãªã„ãªã‚‰
             if (gameStock != null)
             {
 
                 isTimerRunning = false;
 
-                //ƒTƒhƒ“ƒfƒX‚ğ•\¦
+                //ã‚µãƒ‰ãƒ³ãƒ‡ã‚¹ã‚’è¡¨ç¤º
                 if (timerText != null) timerText.text = "SUDDEN DEATH";
                 gameStock.EnableSuddenDeath();
               

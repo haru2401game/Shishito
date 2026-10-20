@@ -3,20 +3,20 @@ using UnityEngine.UI;
 
 public class GameStock : MonoBehaviour
 {
-    //ƒCƒ“ƒXƒ^ƒ“ƒX‰»
+    //ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹åŒ–
     public static GameStock Instance { get; private set; }
 
-    [Tooltip("ƒvƒŒƒCƒ„[‚ÌƒXƒgƒbƒN")]
+    [Tooltip("ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®ã‚¹ãƒˆãƒƒã‚¯")]
     [SerializeField] private Image[] playerStockImages;
     
-    [Tooltip("“G‚ÌƒXƒgƒbƒN")]
+    [Tooltip("æ•µã®ã‚¹ãƒˆãƒƒã‚¯")]
     [SerializeField] private Image[] enemyStockImages;
 
-    //Œ»İ‚ÌƒvƒŒƒCƒ„[‚ÆƒGƒlƒ~[‚ÌƒXƒgƒbƒN‚Ì”
+    //ç¾åœ¨ã®ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã¨ã‚¨ãƒãƒŸãƒ¼ã®ã‚¹ãƒˆãƒƒã‚¯ã®æ•°
     private int playerWins;
     private int enemyWins;
 
-    //ƒQ[ƒ€‚ªI—¹‚µ‚Ä‚¢‚é‚©‚Ç‚¤‚©
+    //ã‚²ãƒ¼ãƒ ãŒçµ‚äº†ã—ã¦ã„ã‚‹ã‹ã©ã†ã‹
     private bool isGameFinished = false;
 
     public void Awake()
@@ -35,26 +35,26 @@ public class GameStock : MonoBehaviour
 
     void Start()
     {
-        //ƒV[ƒ“‚ğƒŠƒXƒ^[ƒg‚µ‚½‚Æ‚«‚ÉŸ”s‚ğƒ[ƒh
+        //ã‚·ãƒ¼ãƒ³ã‚’ãƒªã‚¹ã‚¿ãƒ¼ãƒˆã—ãŸã¨ãã«å‹æ•—ã‚’ãƒ­ãƒ¼ãƒ‰
         if (StockManager.Instance != null)
         {
             playerWins = StockManager.Instance.Player1Wins;
             enemyWins = StockManager.Instance.Player2Wins;
         }
 
-        //ƒXƒgƒbƒNUI‚ÌXVŠÖ”
+        //ã‚¹ãƒˆãƒƒã‚¯UIã®æ›´æ–°é–¢æ•°
         UpdateStockUI();
     }
 
-    //ƒvƒŒƒCƒ„[‚ÌŸ—˜‚ğæ“¾
+    //ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®å‹åˆ©ã‚’å–å¾—
     public int GetPlayerWins() { return playerWins; }
 
-    //“G‚ÌŸ—˜‚Ìæ“¾
+    //æ•µã®å‹åˆ©ã®å–å¾—
     public int GetEnemyWins() { return enemyWins; }
 
     public void EnableSuddenDeath()
     { 
-        Debug.Log("ƒTƒhƒ“ƒfƒX");
+        Debug.Log("ã‚µãƒ‰ãƒ³ãƒ‡ã‚¹");
     }
 
     public void ForceEndGame(bool isPlayerWinner)
@@ -64,7 +64,7 @@ public class GameStock : MonoBehaviour
 
         if (isPlayerWinner)
         {
-            // Œ‹‰Ê‚Ìˆø‚«“n‚µ
+            // çµæœã®å¼•ãæ¸¡ã—
             GameDataManager.Instance.SetResult(
                 0,
                 GameDataManager.Instance.Player1Character,
@@ -73,7 +73,7 @@ public class GameStock : MonoBehaviour
         }
         else
         {
-            // Œ‹‰Ê‚Ìˆø‚«“n‚µ
+            // çµæœã®å¼•ãæ¸¡ã—
             GameDataManager.Instance.SetResult(
                 1,
                 GameDataManager.Instance.Player2Character,
@@ -87,10 +87,10 @@ public class GameStock : MonoBehaviour
         });
     }
 
-    //ƒXƒgƒbƒNUI‚ÌXVŠÖ”
+    //ã‚¹ãƒˆãƒƒã‚¯UIã®æ›´æ–°é–¢æ•°
     private void UpdateStockUI()
     {
-        //ƒvƒŒƒCƒ„[‚ÌƒXƒgƒbƒN‚Ì‰æ‘œ‚ğXV‚·‚é
+        //ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®ã‚¹ãƒˆãƒƒã‚¯ã®ç”»åƒã‚’æ›´æ–°ã™ã‚‹
         for (int i = 0; i < playerStockImages.Length; i++)
         {
             if (playerStockImages[i] != null)
@@ -99,7 +99,7 @@ public class GameStock : MonoBehaviour
             }
         }
 
-        //“G‚ÌƒXƒgƒbƒN‚Ì‰æ‘œ‚ğXV‚·‚é
+        //æ•µã®ã‚¹ãƒˆãƒƒã‚¯ã®ç”»åƒã‚’æ›´æ–°ã™ã‚‹
         for (int i = 0; i < enemyStockImages.Length; i++)
         {
             if (enemyStockImages[i] != null)
@@ -118,18 +118,18 @@ public class GameStock : MonoBehaviour
         if (loser.IsPlayer1)
         {
             enemyWins++;
-            Debug.Log("“G‚ÌƒXƒgƒbƒN’Ç‰Á");
+            Debug.Log("æ•µã®ã‚¹ãƒˆãƒƒã‚¯è¿½åŠ ");
         }
         else
         {
             playerWins++;
-            Debug.Log("ƒvƒŒƒCƒ„[‚ÌƒXƒgƒbƒN’Ç‰Á");
+            Debug.Log("ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®ã‚¹ãƒˆãƒƒã‚¯è¿½åŠ ");
         }
 
-        //Ÿ”s‚ğGameDataManager‚Ö‚·‚®•Û‘¶
+        //å‹æ•—ã‚’GameDataManagerã¸ã™ãä¿å­˜
         SyncDataManager();
 
-        //UI‚ÌXV
+        //UIã®æ›´æ–°
         UpdateStockUI();
     }
 
