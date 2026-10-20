@@ -30,7 +30,7 @@ public class GameTimer : MonoBehaviour
         gameStock = GetComponent<GameStock>();
 
         //デバッグの表示
-        Debug.Log("カウントダウンを開始します{timeLimit}");
+        Debug.Log($"カウントダウンを開始します{timeLimit}");
 
     }
 
