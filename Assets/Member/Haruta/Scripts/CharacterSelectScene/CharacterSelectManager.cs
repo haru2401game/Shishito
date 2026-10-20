@@ -134,6 +134,14 @@ public class CharacterSelectSceneManager : SceneManagerBase
         base.Start();
 
 
+        // =============================
+        // 勝数リセット
+        // =============================
+
+        // キャラ選択に来た時点で新しい試合なので、前の試合の勝数を残さない
+        StockManager.Instance.ResetWins();
+
+
         Debug.Log(
             "[CharacterSelect] Start");
 
