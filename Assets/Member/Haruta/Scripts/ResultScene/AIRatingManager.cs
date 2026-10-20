@@ -59,6 +59,10 @@ public static class AIRatingManager
     /// <summary>
     /// AI回転倍率
     /// </summary>
+    /// <remarks>
+    /// 未使用：実際のCPUの強さ（回転倍率・入力間隔）は
+    /// AIController.Initialize() でレートから計算している。
+    /// </remarks>
     public static float GetAIPowerMultiplier()
     {
         int rating = Rating;
