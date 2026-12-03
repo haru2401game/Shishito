@@ -38,6 +38,15 @@ public static class AIRatingManager
         return rating;
     }
 
+    /// <summary>
+    /// 今のレートで負けたときに下がる量（表示用。計算式は GetLoseValue と同じ）
+    /// </summary>
+    public static int GetLoseAmount()
+    {
+        // レートは0未満にならないので、実際に下がる量に合わせる
+        return Mathf.Min(GetLoseValue(Rating), Rating);
+    }
+
     private static int GetWinValue(int rating)
     {
         // 1500を超えるごとに20レートごとに1減少
