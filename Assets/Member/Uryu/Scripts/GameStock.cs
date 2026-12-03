@@ -46,11 +46,7 @@ public class GameStock : MonoBehaviour
         UpdateStockUI();
     }
 
-    //プレイヤーの勝利を取得
-    public int GetPlayerWins() { return playerWins; }
 
-    //敵の勝利の取得
-    public int GetEnemyWins() { return enemyWins; }
 
     public void EnableSuddenDeath()
     { 

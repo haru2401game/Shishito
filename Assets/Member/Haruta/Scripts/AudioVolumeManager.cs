@@ -98,10 +98,6 @@ public class AudioVolumeManager : MonoBehaviour
     private float m_seVolume = DefaultVolume;
 
 
-    /// <summary>
-    /// 使用中のAudioMixer（見つからない場合はnull）
-    /// </summary>
-    public AudioMixer Mixer => m_mixer;
 
 
     // =============================

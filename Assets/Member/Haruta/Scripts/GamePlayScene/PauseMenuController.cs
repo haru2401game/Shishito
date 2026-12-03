@@ -567,7 +567,7 @@ public class PauseMenuController : MonoBehaviour
         string message =
             $"試合をやめて{destination}に戻りますか？";
 
-        if (IsCPUMode())
+        if (GameDataManager.Instance.IsCPUMode)
         {
             message +=
                 $"\n<size=80%>CPU戦を途中でやめると負けになり、レートが {AIRatingManager.GetLoseAmount()} 下がります。</size>";
@@ -594,7 +594,7 @@ public class PauseMenuController : MonoBehaviour
         PlaySE(m_decideSE);
 
         // CPU戦の途中退出は負け扱い
-        if (IsCPUMode())
+        if (GameDataManager.Instance.IsCPUMode)
         {
             AIRatingManager.UpdateRating(false);
         }
@@ -654,11 +654,6 @@ public class PauseMenuController : MonoBehaviour
         }
     }
 
-
-    private static bool IsCPUMode()
-    {
-        return GameDataManager.Instance.CurrentGameMode == GameMode.VSCPU;
-    }
 
 
     // =============================

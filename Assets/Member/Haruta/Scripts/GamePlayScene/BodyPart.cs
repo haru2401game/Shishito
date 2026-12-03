@@ -57,7 +57,6 @@ public class BodyPart : MonoBehaviour
 
     private bool m_isBroken = false;
 
-    public PartType Type => m_partType;
 
     public bool IsBroken => m_isBroken;
 
@@ -401,26 +400,4 @@ public class BodyPart : MonoBehaviour
 
 
 
-    public void Repair()
-    {
-        m_isBroken = false;
-
-
-        m_torqueMultiplier = 1.0f;
-
-
-        SetAngularDamping(
-            m_normalAngularDamping);
-
-
-
-        foreach (SpriteRenderer renderer in m_spriteRenderers)
-        {
-            if (renderer != null)
-            {
-                renderer.color =
-                    Color.white;
-            }
-        }
-    }
 }
