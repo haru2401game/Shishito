@@ -119,10 +119,9 @@ public class TitleSceneManager : SceneManagerBase
 
 
         // =============================
-        // マウスカーソル非表示
+        // マウスカーソル
         // =============================
-
-        Cursor.visible = false;
+        // 表示・非表示は TitleMenuController で制御する
 
 
         // =============================
@@ -183,45 +182,31 @@ public class TitleSceneManager : SceneManagerBase
 
 
         // =============================
-        // Mobile
+        // スタート入力
         // =============================
-
-        if (IsMobile())
-        {
-            if (IsTouch())
-            {
-                StartTitleTransition();
-            }
-
-            return;
-        }
+        // Space・Aボタン・タップでの直接スタートは廃止。
+        // TitleMenuController の「スタート」から RequestStart() が呼ばれる。
+    }
 
 
-        // =============================
-        // Keyboard
-        // =============================
+    // =============================
+    // Request Start
+    // =============================
 
-        if (Input.GetKeyDown(
-            KeyCode.Space))
-        {
-            StartTitleTransition();
-
-            return;
-        }
+    /// <summary>
+    /// シーン遷移中かどうか
+    /// </summary>
+    public bool IsChangingScene =>
+        m_isChangingScene;
 
 
-        // =============================
-        // Xbox 360 Controller
-        // A Button
-        // =============================
-
-        if (Input.GetKeyDown(
-            KeyCode.JoystickButton0))
-        {
-            StartTitleTransition();
-
-            return;
-        }
+    /// <summary>
+    /// タイトルからモード選択へ進む（SE・フェード演出あり）。
+    /// TitleMenuController から呼ばれる。
+    /// </summary>
+    public void RequestStart()
+    {
+        StartTitleTransition();
     }
 
 

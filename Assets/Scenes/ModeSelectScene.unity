@@ -675,7 +675,7 @@ AudioSource:
   m_GameObject: {fileID: 276293759}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: 6411761526831148059, guid: 6c4a6af72225dd946887f384665d66bf, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: d7403f9f7ac4cd64caa5888923cc0d30, type: 3}
   m_PlayOnAwake: 1
@@ -2161,7 +2161,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.EventTrigger
   m_Delegates: []
 --- !u!1 &1774759785
@@ -2605,7 +2605,7 @@ AudioSource:
   m_GameObject: {fileID: 2115538741}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: 7070043439138832259, guid: 6c4a6af72225dd946887f384665d66bf, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
