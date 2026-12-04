@@ -570,7 +570,7 @@ public class PauseMenuController : MonoBehaviour
         if (GameDataManager.Instance.IsCPUMode)
         {
             message +=
-                $"\n<size=80%>CPU戦を途中でやめると負けになり、レートが {AIRatingManager.GetLoseAmount()} 下がります。</size>";
+                $"\n<size=80%>CPU対戦を途中でやめると負けになり、レートが {AIRatingManager.GetLoseAmount()} 下がります。</size>";
         }
 
         return message;

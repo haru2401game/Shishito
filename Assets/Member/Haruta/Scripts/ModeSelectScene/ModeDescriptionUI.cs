@@ -34,7 +34,7 @@ public class ModeDescriptionUI : MonoBehaviour
 
 
     [Header("レート表示")]
-    [Tooltip("CPU戦の現在のレートを表示するテキスト。無くても可")]
+    [Tooltip("CPU対戦の現在のレートを表示するテキスト。無くても可")]
     [SerializeField]
     private TMP_Text m_ratingText;
 
