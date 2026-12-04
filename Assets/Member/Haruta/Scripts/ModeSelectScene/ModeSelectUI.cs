@@ -1,4 +1,5 @@
 using System.Collections;
+using TMPro;
 using UnityEngine;
 
 public class ModeSelectUI : MonoBehaviour
@@ -57,6 +58,16 @@ public class ModeSelectUI : MonoBehaviour
     [Header("背景アニメーション")]
     [SerializeField]
     private float m_slideDuration = 0.4f;
+
+
+    [Header("決定時の点滅")]
+    [Tooltip("文字を消す／表示するの切り替え間隔（秒）")]
+    [SerializeField]
+    private float m_confirmBlinkInterval = 0.08f;
+
+    [Tooltip("点滅する回数（消えて→表示されるで1回）")]
+    [SerializeField]
+    private int m_confirmBlinkCount = 5;
 
 
     private Coroutine m_backgroundCoroutine;
@@ -532,6 +543,86 @@ public class ModeSelectUI : MonoBehaviour
 
 
         m_backgroundCoroutine = null;
+    }
+
+
+    // =============================
+    // Background
+    // =============================
+
+    /// <summary>
+    /// 指定したモードの背景をスライドインさせる（ボタンの見た目は変えない）
+    /// </summary>
+    public void SlideBackgroundTo(
+        ModeSelectSceneManager.SelectMode mode)
+    {
+        switch (mode)
+        {
+            case ModeSelectSceneManager.SelectMode.Local:
+                SlideToLocal();
+                break;
+
+            case ModeSelectSceneManager.SelectMode.AI:
+                SlideToAI();
+                break;
+        }
+    }
+
+
+    // =============================
+    // Confirm Blink
+    // =============================
+
+    /// <summary>
+    /// 決定したボタンの文字を点滅させる（最後は表示した状態で終わる）
+    /// </summary>
+    public void PlayConfirmBlink(
+        ModeSelectSceneManager.SelectMode mode)
+    {
+        RectTransform target = GetButton(mode);
+
+        if (target == null)
+            return;
+
+        TMP_Text label =
+            target.GetComponentInChildren<TMP_Text>(true);
+
+        if (label == null)
+            return;
+
+        StartCoroutine(BlinkLabel(label));
+    }
+
+
+    private IEnumerator BlinkLabel(TMP_Text label)
+    {
+        WaitForSecondsRealtime wait =
+            new WaitForSecondsRealtime(m_confirmBlinkInterval);
+
+        for (int i = 0; i < m_confirmBlinkCount; i++)
+        {
+            label.enabled = false;
+
+            yield return wait;
+
+            label.enabled = true;
+
+            yield return wait;
+        }
+    }
+
+
+    private RectTransform GetButton(
+        ModeSelectSceneManager.SelectMode mode)
+    {
+        switch (mode)
+        {
+            case ModeSelectSceneManager.SelectMode.Local: return m_localButton;
+            case ModeSelectSceneManager.SelectMode.AI: return m_aiButton;
+            case ModeSelectSceneManager.SelectMode.BackToTitle: return m_backButton;
+        }
+
+        return null;
     }
 
 

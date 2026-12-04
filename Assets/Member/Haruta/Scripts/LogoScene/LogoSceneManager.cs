@@ -93,14 +93,8 @@ public class LogoSceneManager : SceneManagerBase
         UpdateSkipText();
 
 
-        // =============================
-        // Fade
-        // =============================
-
-        if (FadeManager.Instance != null)
-        {
-            FadeManager.Instance.FadeIn();
-        }
+        // フェードインは SceneManagerBase.Start() で行うので、ここでは呼ばない
+        // （二重に呼ぶとフェード用Canvasが2枚生成されていた）
 
 
         // =============================

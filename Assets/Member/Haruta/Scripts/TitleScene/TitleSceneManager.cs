@@ -101,14 +101,8 @@ public class TitleSceneManager : SceneManagerBase
         // 表示・非表示は TitleMenuController で制御する
 
 
-        // =============================
-        // Fade
-        // =============================
-
-        if (FadeManager.Instance != null)
-        {
-            FadeManager.Instance.FadeIn();
-        }
+        // フェードインは SceneManagerBase.Start() で行うので、ここでは呼ばない
+        // （二重に呼ぶとフェード用Canvasが2枚生成されていた）
 
 
         // =============================

@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
@@ -5,6 +6,24 @@ using UnityEngine.UI;
 public class ModeSelectSceneManager : SceneManagerBase
 {
     private static ModeSelectSceneManager m_instance;
+
+
+    /// <summary>
+    /// 前回決定したモード。
+    /// キャラ選択などから戻ってきたとき、このモードを選んだ状態で始める。
+    /// </summary>
+    private static SelectMode? s_lastConfirmedMode;
+
+
+    /// <summary>
+    /// エディタで再生し直したときに前回の値が残らないようにする
+    /// </summary>
+    [RuntimeInitializeOnLoadMethod(
+        RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStatics()
+    {
+        s_lastConfirmedMode = null;
+    }
 
     public static ModeSelectSceneManager Instance =>
         m_instance;
@@ -122,6 +141,18 @@ public class ModeSelectSceneManager : SceneManagerBase
 
 
     // =============================
+    // Background State
+    // =============================
+
+    /// <summary>
+    /// 一度でも背景をスライドさせたか。
+    /// 最初のスライドを待っている間にモードを切り替えた場合、
+    /// そちらで背景が動くので最初のスライドは行わない。
+    /// </summary>
+    private bool m_hasSlidBackground;
+
+
+    // =============================
     // Scene Change
     // =============================
 
@@ -182,10 +213,11 @@ public class ModeSelectSceneManager : SceneManagerBase
         // 初期状態
         // =============================
 
+        // スマホはAI対戦のみ。PCは前回決定したモード（初回は2人対戦）
         SelectMode initialMode =
             IsMobile()
             ? SelectMode.AI
-            : SelectMode.Local;
+            : s_lastConfirmedMode ?? SelectMode.Local;
 
         m_previousMode =
             initialMode;
@@ -217,20 +249,17 @@ public class ModeSelectSceneManager : SceneManagerBase
 
         if (m_ui != null)
         {
+            // ボタンの拡大はすぐ行い、背景はフェードイン後にスライドさせる
             m_ui.UpdateMode(
                 m_currentMode,
-                IsMobile());
+                false);
+
+            StartCoroutine(PlayInitialBackgroundSlide());
         }
 
 
-        // =============================
-        // Fade
-        // =============================
-
-        if (FadeManager.Instance != null)
-        {
-            FadeManager.Instance.FadeIn();
-        }
+        // フェードインは SceneManagerBase.Start() で行うので、ここでは呼ばない
+        // （二重に呼ぶとフェード用Canvasが2枚生成されていた）
     }
 
 
@@ -351,6 +380,45 @@ public class ModeSelectSceneManager : SceneManagerBase
                 ReturnToPreviousMode();
             }
         }
+    }
+
+
+    // =============================
+    // Initial Background
+    // =============================
+
+    /// <summary>
+    /// シーン開始時の背景スライド。
+    /// フェードイン中に終わると見えないので、フェードインが終わってから動かす。
+    /// </summary>
+    private IEnumerator PlayInitialBackgroundSlide()
+    {
+        // シーン読み込み直後のフレームは経過時間が大きく飛ぶので1フレーム待つ
+        yield return null;
+
+
+        while (FadeManager.Instance != null &&
+               FadeManager.Instance.IsFading)
+        {
+            yield return null;
+        }
+
+
+        if (m_isChangingScene ||
+            m_hasSlidBackground)
+            yield break;
+
+
+        // 「タイトルに戻る」選択中なら、背景は直前のモードのもの
+        SelectMode backgroundMode =
+            m_currentMode == SelectMode.BackToTitle
+            ? m_previousMode
+            : m_currentMode;
+
+
+        m_hasSlidBackground = true;
+
+        m_ui.SlideBackgroundTo(backgroundMode);
     }
 
 
@@ -750,6 +818,13 @@ public class ModeSelectSceneManager : SceneManagerBase
         }
 
 
+        if (slideBackground &&
+            m_currentMode != SelectMode.BackToTitle)
+        {
+            m_hasSlidBackground = true;
+        }
+
+
         // =============================
         // モバイル用Image更新
         // =============================
@@ -836,6 +911,13 @@ public class ModeSelectSceneManager : SceneManagerBase
         PlayConfirmSE();
 
 
+        // 決定したボタンの文字を点滅させる（音が出ていなくても押したことが分かるように）
+        if (m_ui != null)
+        {
+            m_ui.PlayConfirmBlink(m_currentMode);
+        }
+
+
         // =============================
         // 現在のモードを決定
         // =============================
@@ -874,6 +956,9 @@ public class ModeSelectSceneManager : SceneManagerBase
         GameDataManager.Instance.CurrentGameMode =
             GameMode.VSPlayer;
 
+        s_lastConfirmedMode =
+            SelectMode.Local;
+
 
         StartCharacterSelect();
     }
@@ -887,6 +972,9 @@ public class ModeSelectSceneManager : SceneManagerBase
     {
         GameDataManager.Instance.CurrentGameMode =
             GameMode.VSCPU;
+
+        s_lastConfirmedMode =
+            SelectMode.AI;
 
 
         StartCharacterSelect();
