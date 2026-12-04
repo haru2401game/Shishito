@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -150,6 +151,16 @@ public class TitleMenuController : MonoBehaviour
     [Tooltip("PCでマウスカーソルを表示する")]
     [SerializeField]
     private bool m_showMouseCursor = true;
+
+
+    [Header("スタート決定時の点滅")]
+    [Tooltip("文字を消す／表示するの切り替え間隔（秒）")]
+    [SerializeField]
+    private float m_startBlinkInterval = 0.08f;
+
+    [Tooltip("点滅する回数（消えて→表示されるで1回）")]
+    [SerializeField]
+    private int m_startBlinkCount = 5;
 
 
     private State m_state = State.Menu;
@@ -570,8 +581,37 @@ public class TitleMenuController : MonoBehaviour
 
         Cursor.visible = false;
 
+        // 音が出ない環境でも押したことが分かるよう、選んだボタンの文字を点滅させる
+        StartCoroutine(BlinkSelectedLabel());
+
         // SE・フェード・シーン遷移は今まで通りTitleSceneManagerが行う
         m_titleSceneManager.RequestStart();
+    }
+
+
+    /// <summary>
+    /// 選択中のボタンの文字を指定回数点滅させる（最後は表示した状態で終わる）
+    /// </summary>
+    private IEnumerator BlinkSelectedLabel()
+    {
+        MenuItem item = m_items[m_selectedIndex];
+
+        if (item == null || item.Label == null)
+            yield break;
+
+        WaitForSecondsRealtime wait =
+            new WaitForSecondsRealtime(m_startBlinkInterval);
+
+        for (int i = 0; i < m_startBlinkCount; i++)
+        {
+            item.Label.enabled = false;
+
+            yield return wait;
+
+            item.Label.enabled = true;
+
+            yield return wait;
+        }
     }
 
 
