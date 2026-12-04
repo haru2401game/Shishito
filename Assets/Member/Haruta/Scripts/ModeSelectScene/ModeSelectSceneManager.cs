@@ -196,7 +196,6 @@ public class ModeSelectSceneManager : SceneManagerBase
         // ChangeMode() は「同じモードなら何もしない」ため、
         // 初期値（Local）と同じモードだとUIが更新されない。
         // 初期化時はモードを直接設定してUIを更新する（SEは鳴らさない）。
-        // PC・スマホどちらも、最初に選ばれているモードの背景をスライドインさせる。
         m_currentMode =
             initialMode;
 
@@ -204,7 +203,7 @@ public class ModeSelectSceneManager : SceneManagerBase
         {
             m_ui.UpdateMode(
                 m_currentMode,
-                true);
+                IsMobile());
         }
 
 
