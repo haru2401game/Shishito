@@ -193,11 +193,18 @@ public class ModeSelectSceneManager : SceneManagerBase
         // モバイルはAI、PCはローカル
         // =============================
 
-        // 初期化時なのでSEは鳴らさない
-        ChangeMode(
-            initialMode,
-            IsMobile(),
-            false);
+        // ChangeMode() は「同じモードなら何もしない」ため、
+        // 初期値（Local）と同じモードだとUIが更新されない。
+        // 初期化時はモードを直接設定してUIを更新する（SEは鳴らさない）。
+        m_currentMode =
+            initialMode;
+
+        if (m_ui != null)
+        {
+            m_ui.UpdateMode(
+                m_currentMode,
+                IsMobile());
+        }
 
 
         // =============================
