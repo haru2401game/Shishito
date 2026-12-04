@@ -1,7 +1,5 @@
 using System.Collections;
 using UnityEngine;
-using UnityEngine.InputSystem;
-using UnityEngine.UI;
 
 public class ModeSelectSceneManager : SceneManagerBase
 {
@@ -58,16 +56,6 @@ public class ModeSelectSceneManager : SceneManagerBase
     [Tooltip("モバイル版でローカル対戦の上に表示するImage")]
     [SerializeField]
     private GameObject m_mobileLocalOverlay;
-
-
-    // =============================
-    // Controller Operation UI
-    // =============================
-
-    [Header("コントローラー操作説明")]
-    [Tooltip("コントローラー接続時のみ表示するImage")]
-    [SerializeField]
-    private Image m_controllerOperationImage;
 
 
     // =============================
@@ -231,13 +219,6 @@ public class ModeSelectSceneManager : SceneManagerBase
 
 
         // =============================
-        // コントローラー操作説明UI
-        // =============================
-
-        UpdateControllerOperationUI();
-
-
-        // =============================
         // モバイルはAI、PCはローカル
         // =============================
 
@@ -271,13 +252,6 @@ public class ModeSelectSceneManager : SceneManagerBase
     {
         if (m_isChangingScene)
             return;
-
-        // =============================
-        // コントローラー操作説明UI
-        // =============================
-
-        UpdateControllerOperationUI();
-
 
         // =============================
         // マウスで選んだモード（背景スライド待ち）
@@ -580,41 +554,6 @@ public class ModeSelectSceneManager : SceneManagerBase
 
         ConfirmMode();
     }
-
-
-    // =============================
-    // Controller Operation UI
-    // =============================
-
-    private void UpdateControllerOperationUI()
-    {
-        if (m_controllerOperationImage == null)
-            return;
-
-
-        // =============================
-        // コントローラー接続確認
-        // =============================
-
-        bool controllerConnected =
-            Gamepad.all.Count > 0;
-
-
-        // =============================
-        // 表示 / 非表示
-        // =============================
-
-        m_controllerOperationImage.gameObject.SetActive(
-            controllerConnected);
-    }
-
-
-
-
-
-
-
-
 
 
     // =============================

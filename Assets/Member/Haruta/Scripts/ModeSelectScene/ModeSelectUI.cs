@@ -60,6 +60,11 @@ public class ModeSelectUI : MonoBehaviour
     private float m_slideDuration = 0.4f;
 
 
+    [Header("説明文・レート（無くても可）")]
+    [SerializeField]
+    private ModeDescriptionUI m_description;
+
+
     [Header("決定時の点滅")]
     [Tooltip("文字を消す／表示するの切り替え間隔（秒）")]
     [SerializeField]
@@ -94,6 +99,18 @@ public class ModeSelectUI : MonoBehaviour
 
     private void Awake()
     {
+        // 説明文UIが未設定なら、同じオブジェクトかシーン内から探す
+        if (m_description == null)
+        {
+            m_description = GetComponent<ModeDescriptionUI>();
+        }
+
+        if (m_description == null)
+        {
+            m_description = FindAnyObjectByType<ModeDescriptionUI>();
+        }
+
+
         // 初期位置を保存
         if (m_localButton != null)
         {
@@ -119,6 +136,13 @@ public class ModeSelectUI : MonoBehaviour
         ModeSelectSceneManager.SelectMode mode,
         bool slideBackground = true)
     {
+        // 説明文の切り替え
+        if (m_description != null)
+        {
+            m_description.UpdateMode(mode);
+        }
+
+
         bool isLocalSelected =
             mode == ModeSelectSceneManager.SelectMode.Local;
 

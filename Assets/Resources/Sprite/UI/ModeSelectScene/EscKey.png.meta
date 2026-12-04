@@ -1,0 +1,1352 @@
+fileFormatVersion: 2
+guid: 9f583d78760801c4f848a80d8eee4792
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1549759376555238365
+    second: EscKey_0
+  - first:
+      213: -3412334838283157482
+    second: EscKey_1
+  - first:
+      213: -8319319831685435653
+    second: EscKey_2
+  - first:
+      213: 5030764985845962457
+    second: EscKey_3
+  - first:
+      213: 6627890303354649710
+    second: EscKey_4
+  - first:
+      213: 2276899909951681777
+    second: EscKey_5
+  - first:
+      213: 4654017469955336592
+    second: EscKey_6
+  - first:
+      213: -5870822217661087735
+    second: EscKey_7
+  - first:
+      213: -8993207741179718534
+    second: EscKey_8
+  - first:
+      213: -8736613911265124249
+    second: EscKey_9
+  - first:
+      213: 5290296030782954180
+    second: EscKey_10
+  - first:
+      213: -8201788811317827423
+    second: EscKey_11
+  - first:
+      213: -1940043596931344323
+    second: EscKey_12
+  - first:
+      213: 4889092506928368645
+    second: EscKey_13
+  - first:
+      213: 8807979616085273694
+    second: EscKey_14
+  - first:
+      213: 950312996948657064
+    second: EscKey_15
+  - first:
+      213: -5882376010110701732
+    second: EscKey_16
+  - first:
+      213: -2160723266202837904
+    second: EscKey_17
+  - first:
+      213: 1841133111459479385
+    second: EscKey_18
+  - first:
+      213: 1525088388680302761
+    second: EscKey_19
+  - first:
+      213: 3796836196412656552
+    second: EscKey_20
+  - first:
+      213: 6629727256104343788
+    second: EscKey_21
+  - first:
+      213: -3301072213131295318
+    second: EscKey_22
+  - first:
+      213: -1791813289696680439
+    second: EscKey_23
+  - first:
+      213: 2060023134926725401
+    second: EscKey_24
+  - first:
+      213: -2330800770790413746
+    second: EscKey_25
+  - first:
+      213: 4417089211287476104
+    second: EscKey_26
+  - first:
+      213: 8291532714569660317
+    second: EscKey_27
+  - first:
+      213: 7303594397595325642
+    second: EscKey_28
+  - first:
+      213: -1781103688433184958
+    second: EscKey_29
+  - first:
+      213: 5578516525650007098
+    second: EscKey_30
+  - first:
+      213: -6235708915166880623
+    second: EscKey_31
+  - first:
+      213: -7260852324244721701
+    second: EscKey_32
+  - first:
+      213: -8232786302191802800
+    second: EscKey_33
+  - first:
+      213: 4792154113236543179
+    second: EscKey_34
+  - first:
+      213: -6758865175904518437
+    second: EscKey_35
+  - first:
+      213: -3614501364792477230
+    second: EscKey_36
+  - first:
+      213: -1184763628359935711
+    second: EscKey_37
+  - first:
+      213: -1370825217665939094
+    second: EscKey_38
+  - first:
+      213: 8861169197843872713
+    second: EscKey_39
+  - first:
+      213: -923179567014893573
+    second: EscKey_40
+  - first:
+      213: -902856148050797072
+    second: EscKey_41
+  - first:
+      213: -8412317054930413440
+    second: EscKey_42
+  - first:
+      213: 2746653821220041892
+    second: EscKey_43
+  - first:
+      213: 4077148235412828057
+    second: EscKey_44
+  - first:
+      213: -979764321018005931
+    second: EscKey_45
+  - first:
+      213: 7604217079437737265
+    second: EscKey_46
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: EscKey_0
+      rect:
+        serializedVersion: 2
+        x: 362
+        y: 1115
+        width: 130
+        height: 117
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32c1819de062e7ae0800000000000000
+      internalID: -1549759376555238365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EscKey_1
+      rect:
+        serializedVersion: 2
+        x: 496
+        y: 1099
+        width: 172
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 610417d3b83f4a0d0800000000000000
+      internalID: -3412334838283157482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EscKey_2
+      rect:
+        serializedVersion: 2
+        x: 659
+        y: 1158
+        width: 25
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bfee683d0b6db8c80800000000000000
+      internalID: -8319319831685435653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EscKey_3
+      rect:
+        serializedVersion: 2
+        x: 673
+        y: 1099
+        width: 100
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d652d9b91ed0d540800000000000000
+      internalID: 5030764985845962457
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EscKey_4
+      rect:
+        serializedVersion: 2
+        x: 715
+        y: 1173
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6cb5b56d1ffafb50800000000000000
+      internalID: 6627890303354649710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EscKey_5
+      rect:
+        serializedVersion: 2
+        x: 794
+        y: 1147
+        width: 31
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f4f9c1976c299f10800000000000000
+      internalID: 2276899909951681777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EscKey_6
+      rect:
+        serializedVersion: 2
+        x: 826
+        y: 1164
+        width: 104
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 099662b1b34669040800000000000000
+      internalID: 4654017469955336592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EscKey_7
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 958
+        width: 206
+        height: 196
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90007d84c46a68ea0800000000000000
+      internalID: -5870822217661087735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EscKey_8
+      rect:
+        serializedVersion: 2
+        x: 490
+        y: 1131
+        width: 26
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7490bb1535b13380800000000000000
+      internalID: -8993207741179718534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EscKey_9
+      rect:
+        serializedVersion: 2
+        x: 728
+        y: 1154
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7606e4fafef41c680800000000000000
+      internalID: -8736613911265124249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EscKey_10
+      rect:
+        serializedVersion: 2
+        x: 754
+        y: 1130
+        width: 23
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ca1a77f538ea6940800000000000000
+      internalID: 5290296030782954180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EscKey_11
+      rect:
+        serializedVersion: 2
+        x: 772
+        y: 1128
+        width: 35
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a8a0a2f7846d2e80800000000000000
+      internalID: -8201788811317827423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EscKey_12
+      rect:
+        serializedVersion: 2
+        x: 458
+        y: 1126
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d38d22c90a49315e0800000000000000
+      internalID: -1940043596931344323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EscKey_13
+      rect:
+        serializedVersion: 2
+        x: 745
+        y: 1132
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50c4d754bbb89d340800000000000000
+      internalID: 4889092506928368645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EscKey_14
+      rect:
+        serializedVersion: 2
+        x: 617
+        y: 1110
+        width: 9
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5ce4ad4bca3c3a70800000000000000
+      internalID: 8807979616085273694
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EscKey_15
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1254
+        height: 1101
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a3cf80c2a0303d00800000000000000
+      internalID: 950312996948657064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EscKey_16
+      rect:
+        serializedVersion: 2
+        x: 464
+        y: 1050
+        width: 62
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5f621a5f2a9d5ea0800000000000000
+      internalID: -5882376010110701732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EscKey_17
+      rect:
+        serializedVersion: 2
+        x: 593
+        y: 1061
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07cde0c23a19302e0800000000000000
+      internalID: -2160723266202837904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EscKey_18
+      rect:
+        serializedVersion: 2
+        x: 643
+        y: 1082
+        width: 27
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95f70c46fc40d8910800000000000000
+      internalID: 1841133111459479385
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EscKey_19
+      rect:
+        serializedVersion: 2
+        x: 651
+        y: 1064
+        width: 25
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a0cc5a2fc33a2510800000000000000
+      internalID: 1525088388680302761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EscKey_20
+      rect:
+        serializedVersion: 2
+        x: 695
+        y: 1066
+        width: 30
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ab8585776211b430800000000000000
+      internalID: 3796836196412656552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EscKey_21
+      rect:
+        serializedVersion: 2
+        x: 569
+        y: 1061
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce813d940d5810c50800000000000000
+      internalID: 6629727256104343788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EscKey_22
+      rect:
+        serializedVersion: 2
+        x: 625
+        y: 1067
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa5856edf4c3032d0800000000000000
+      internalID: -3301072213131295318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EscKey_23
+      rect:
+        serializedVersion: 2
+        x: 185
+        y: 1028
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9062ec37e433227e0800000000000000
+      internalID: -1791813289696680439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EscKey_24
+      rect:
+        serializedVersion: 2
+        x: 1045
+        y: 923
+        width: 65
+        height: 132
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 911e462702ca69c10800000000000000
+      internalID: 2060023134926725401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EscKey_25
+      rect:
+        serializedVersion: 2
+        x: 1121
+        y: 1002
+        width: 24
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4aa4de4c0557afd0800000000000000
+      internalID: -2330800770790413746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EscKey_26
+      rect:
+        serializedVersion: 2
+        x: 1109
+        y: 640
+        width: 11
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88710042c37ac4d30800000000000000
+      internalID: 4417089211287476104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EscKey_27
+      rect:
+        serializedVersion: 2
+        x: 1123
+        y: 628
+        width: 18
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d97747fc211711370800000000000000
+      internalID: 8291532714569660317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EscKey_28
+      rect:
+        serializedVersion: 2
+        x: 1133
+        y: 401
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac4d33498649b5560800000000000000
+      internalID: 7303594397595325642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EscKey_29
+      rect:
+        serializedVersion: 2
+        x: 1083
+        y: 355
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24f4dcec1af3847e0800000000000000
+      internalID: -1781103688433184958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EscKey_30
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 307
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a34d30d493fda6d40800000000000000
+      internalID: 5578516525650007098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EscKey_31
+      rect:
+        serializedVersion: 2
+        x: 273
+        y: 200
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19cddb4a7cf4679a0800000000000000
+      internalID: -6235708915166880623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EscKey_32
+      rect:
+        serializedVersion: 2
+        x: 549
+        y: 214
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdfe2ded7454c3b90800000000000000
+      internalID: -7260852324244721701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EscKey_33
+      rect:
+        serializedVersion: 2
+        x: 778
+        y: 200
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 056e7223a744fbd80800000000000000
+      internalID: -8232786302191802800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EscKey_34
+      rect:
+        serializedVersion: 2
+        x: 786
+        y: 200
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc6246ca6c6218240800000000000000
+      internalID: 4792154113236543179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EscKey_35
+      rect:
+        serializedVersion: 2
+        x: 563
+        y: 180
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdef379beefa332a0800000000000000
+      internalID: -6758865175904518437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EscKey_36
+      rect:
+        serializedVersion: 2
+        x: 754
+        y: 162
+        width: 23
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d9316fb826b6ddc0800000000000000
+      internalID: -3614501364792477230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EscKey_37
+      rect:
+        serializedVersion: 2
+        x: 675
+        y: 115
+        width: 17
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1299dc4d1cfde8fe0800000000000000
+      internalID: -1184763628359935711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EscKey_38
+      rect:
+        serializedVersion: 2
+        x: 747
+        y: 128
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a69cfdb3ab9d9fce0800000000000000
+      internalID: -1370825217665939094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EscKey_39
+      rect:
+        serializedVersion: 2
+        x: 753
+        y: 126
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cbfd1cdf6239fa70800000000000000
+      internalID: 8861169197843872713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EscKey_40
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 103
+        width: 12
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf7ad2433153033f0800000000000000
+      internalID: -923179567014893573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EscKey_41
+      rect:
+        serializedVersion: 2
+        x: 715
+        y: 95
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fd972ced196873f0800000000000000
+      internalID: -902856148050797072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EscKey_42
+      rect:
+        serializedVersion: 2
+        x: 718
+        y: 99
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08899ea7532714b80800000000000000
+      internalID: -8412317054930413440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EscKey_43
+      rect:
+        serializedVersion: 2
+        x: 639
+        y: 85
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a43ac619131e1620800000000000000
+      internalID: 2746653821220041892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EscKey_44
+      rect:
+        serializedVersion: 2
+        x: 645
+        y: 81
+        width: 15
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99f646ce7b0f49830800000000000000
+      internalID: 4077148235412828057
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EscKey_45
+      rect:
+        serializedVersion: 2
+        x: 675
+        y: 81
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 556be128a8d2762f0800000000000000
+      internalID: -979764321018005931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EscKey_46
+      rect:
+        serializedVersion: 2
+        x: 1067
+        y: 71
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13d38d6152b978960800000000000000
+      internalID: 7604217079437737265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      EscKey_0: -1549759376555238365
+      EscKey_1: -3412334838283157482
+      EscKey_10: 5290296030782954180
+      EscKey_11: -8201788811317827423
+      EscKey_12: -1940043596931344323
+      EscKey_13: 4889092506928368645
+      EscKey_14: 8807979616085273694
+      EscKey_15: 950312996948657064
+      EscKey_16: -5882376010110701732
+      EscKey_17: -2160723266202837904
+      EscKey_18: 1841133111459479385
+      EscKey_19: 1525088388680302761
+      EscKey_2: -8319319831685435653
+      EscKey_20: 3796836196412656552
+      EscKey_21: 6629727256104343788
+      EscKey_22: -3301072213131295318
+      EscKey_23: -1791813289696680439
+      EscKey_24: 2060023134926725401
+      EscKey_25: -2330800770790413746
+      EscKey_26: 4417089211287476104
+      EscKey_27: 8291532714569660317
+      EscKey_28: 7303594397595325642
+      EscKey_29: -1781103688433184958
+      EscKey_3: 5030764985845962457
+      EscKey_30: 5578516525650007098
+      EscKey_31: -6235708915166880623
+      EscKey_32: -7260852324244721701
+      EscKey_33: -8232786302191802800
+      EscKey_34: 4792154113236543179
+      EscKey_35: -6758865175904518437
+      EscKey_36: -3614501364792477230
+      EscKey_37: -1184763628359935711
+      EscKey_38: -1370825217665939094
+      EscKey_39: 8861169197843872713
+      EscKey_4: 6627890303354649710
+      EscKey_40: -923179567014893573
+      EscKey_41: -902856148050797072
+      EscKey_42: -8412317054930413440
+      EscKey_43: 2746653821220041892
+      EscKey_44: 4077148235412828057
+      EscKey_45: -979764321018005931
+      EscKey_46: 7604217079437737265
+      EscKey_5: 2276899909951681777
+      EscKey_6: 4654017469955336592
+      EscKey_7: -5870822217661087735
+      EscKey_8: -8993207741179718534
+      EscKey_9: -8736613911265124249
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
