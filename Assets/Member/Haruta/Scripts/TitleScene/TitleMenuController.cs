@@ -278,16 +278,17 @@ public class TitleMenuController : MonoBehaviour
 
             int index = i;
 
-#if UNITY_WEBGL && !UNITY_EDITOR
             // WebGLではApplication.Quit()が効かないのでボタンごと隠す
+            // （#if で切り替えると他の環境で m_hideQuitOnWebGL が未使用扱いになり
+            //   警告CS0414が出るため、実行時に判定する）
             if (item.Action == MenuAction.Quit &&
-                m_hideQuitOnWebGL)
+                m_hideQuitOnWebGL &&
+                Application.platform == RuntimePlatform.WebGLPlayer)
             {
                 item.IsHidden = true;
                 item.Button.gameObject.SetActive(false);
                 continue;
             }
-#endif
 
             item.Image =
                 item.Button.targetGraphic as Image;
