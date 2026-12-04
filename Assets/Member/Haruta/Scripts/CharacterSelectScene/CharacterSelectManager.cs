@@ -142,6 +142,14 @@ public class CharacterSelectSceneManager : SceneManagerBase
         StockManager.Instance.ResetWins();
 
 
+        // =============================
+        // マウスカーソル非表示
+        // =============================
+
+        // モード選択ではカーソルを表示しているので、キャラ選択では必ず隠す
+        Cursor.visible = false;
+
+
         Debug.Log(
             "[CharacterSelect] Start");
 

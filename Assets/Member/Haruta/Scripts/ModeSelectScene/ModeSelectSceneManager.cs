@@ -111,6 +111,17 @@ public class ModeSelectSceneManager : SceneManagerBase
 
 
     // =============================
+    // Pointer State
+    // =============================
+
+    /// <summary>
+    /// 背景スライド中にマウスが乗ったモード。
+    /// スライドが終わったら選択する（カーソルの位置と選択がずれないようにする）。
+    /// </summary>
+    private SelectMode? m_pendingPointerMode;
+
+
+    // =============================
     // Scene Change
     // =============================
 
@@ -147,7 +158,12 @@ public class ModeSelectSceneManager : SceneManagerBase
         base.Start();
 
 
-        Cursor.visible = false;
+        // =============================
+        // マウスカーソル
+        // =============================
+
+        // PCではマウスで選択・決定できるので表示する（キャラ選択では非表示に戻す）
+        Cursor.visible = !IsMobile();
 
 
         // =============================
@@ -235,6 +251,13 @@ public class ModeSelectSceneManager : SceneManagerBase
 
 
         // =============================
+        // マウスで選んだモード（背景スライド待ち）
+        // =============================
+
+        UpdatePendingPointerMode();
+
+
+        // =============================
         // Input（キーボード・全コントローラー共通）
         // =============================
 
@@ -293,6 +316,13 @@ public class ModeSelectSceneManager : SceneManagerBase
         m_lastVertical = vertical;
 
 
+        // キー操作を優先し、マウスの選択待ちは取り消す
+        if (horizontalPressed || verticalPressed)
+        {
+            m_pendingPointerMode = null;
+        }
+
+
         // 横方向を優先
         if (horizontalPressed)
         {
@@ -321,6 +351,135 @@ public class ModeSelectSceneManager : SceneManagerBase
                 ReturnToPreviousMode();
             }
         }
+    }
+
+
+    // =============================
+    // Pointer（マウス）
+    // =============================
+
+    /// <summary>
+    /// マウスカーソルがボタンに重なったとき（ModeSelectButtonから呼ばれる）
+    /// </summary>
+    public void SelectModeByPointer(SelectMode mode)
+    {
+        if (m_isChangingScene || IsMobile())
+            return;
+
+
+        if (mode == m_currentMode)
+        {
+            m_pendingPointerMode = null;
+            return;
+        }
+
+
+        // 背景スライド中は、終わってから選択する
+        if (m_ui != null &&
+            m_ui.IsBackgroundAnimating() &&
+            ShouldSlideBackground(mode))
+        {
+            m_pendingPointerMode = mode;
+            return;
+        }
+
+
+        m_pendingPointerMode = null;
+
+        ApplyPointerMode(mode, true);
+    }
+
+
+    /// <summary>
+    /// ボタンを左クリックしたとき（ModeSelectButtonから呼ばれる）
+    /// </summary>
+    public void ConfirmModeByPointer(SelectMode mode)
+    {
+        if (m_isChangingScene || IsMobile())
+            return;
+
+
+        m_pendingPointerMode = null;
+
+
+        // クリックしたボタンを選んだ状態にしてから決定する
+        if (mode != m_currentMode)
+        {
+            ApplyPointerMode(mode, false);
+        }
+
+
+        ConfirmMode();
+    }
+
+
+    private void UpdatePendingPointerMode()
+    {
+        if (!m_pendingPointerMode.HasValue)
+            return;
+
+
+        if (m_ui != null &&
+            m_ui.IsBackgroundAnimating())
+            return;
+
+
+        SelectMode mode =
+            m_pendingPointerMode.Value;
+
+        m_pendingPointerMode = null;
+
+        SelectModeByPointer(mode);
+    }
+
+
+    /// <summary>
+    /// マウスで選んだモードに切り替える。
+    /// マウスはどのボタンにも直接移動できるので、キー操作の制限
+    /// （「タイトルに戻る」選択中は左右に動けない等）は適用しない。
+    /// </summary>
+    private void ApplyPointerMode(
+        SelectMode mode,
+        bool playSE)
+    {
+        bool slideBackground =
+            ShouldSlideBackground(mode);
+
+
+        // 「タイトルに戻る」へ移るときは、背景のモードを覚えておく
+        if (mode == SelectMode.BackToTitle &&
+            m_currentMode != SelectMode.BackToTitle)
+        {
+            m_previousMode =
+                m_currentMode;
+        }
+
+
+        ChangeMode(
+            mode,
+            slideBackground,
+            playSE);
+    }
+
+
+    /// <summary>
+    /// そのモードを選んだときに背景をスライドさせるか。
+    /// 「タイトルに戻る」選択中も背景は直前のモードのままなので、
+    /// 同じモードに戻るときはスライドさせない。
+    /// </summary>
+    private bool ShouldSlideBackground(SelectMode mode)
+    {
+        if (mode == SelectMode.BackToTitle)
+            return false;
+
+
+        SelectMode backgroundMode =
+            m_currentMode == SelectMode.BackToTitle
+            ? m_previousMode
+            : m_currentMode;
+
+
+        return mode != backgroundMode;
     }
 
 
@@ -740,6 +899,10 @@ public class ModeSelectSceneManager : SceneManagerBase
 
     private void StartCharacterSelect()
     {
+        // キャラ選択ではマウスカーソルを使わない
+        Cursor.visible = false;
+
+
         if (FadeManager.Instance == null)
         {
             SceneChangeManager.Instance.ChangeScene(
