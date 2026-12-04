@@ -1,5 +1,4 @@
 using UnityEngine;
-using TMPro;
 using System.Collections;
 
 public class TitleSceneManager : SceneManagerBase
@@ -20,18 +19,6 @@ public class TitleSceneManager : SceneManagerBase
     [Tooltip("タイトルスタート時に同時再生するSE")]
     [SerializeField]
     private AudioClip[] m_audioClips;
-
-
-    // =============================
-    // UI
-    // =============================
-
-    [Header("UI")]
-    [SerializeField]
-    private TMP_Text m_startText;
-
-    [SerializeField]
-    private float m_blinkInterval = 0.1f;
 
 
     // =============================
@@ -68,16 +55,6 @@ public class TitleSceneManager : SceneManagerBase
     [Header("生成間隔")]
     [SerializeField]
     private float m_spawnInterval = 1.0f;
-
-
-    // =============================
-    // Controller
-    // =============================
-
-    /// <summary>
-    /// 前回のコントローラー接続状態
-    /// </summary>
-    private bool m_wasControllerConnected;
 
 
     // =============================
@@ -124,29 +101,8 @@ public class TitleSceneManager : SceneManagerBase
         // 表示・非表示は TitleMenuController で制御する
 
 
-        // =============================
-        // コントローラー状態
-        // =============================
-
-        m_wasControllerConnected =
-            IsControllerConnected();
-
-
-        // =============================
-        // スタート文字
-        // =============================
-
-        UpdateSkipText();
-
-
-        // =============================
-        // Fade
-        // =============================
-
-        if (FadeManager.Instance != null)
-        {
-            FadeManager.Instance.FadeIn();
-        }
+        // フェードインは SceneManagerBase.Start() で行うので、ここでは呼ばない
+        // （二重に呼ぶとフェード用Canvasが2枚生成されていた）
 
 
         // =============================
@@ -158,47 +114,11 @@ public class TitleSceneManager : SceneManagerBase
     }
 
 
-    // =============================
-    // Update
-    // =============================
-
-    private void Update()
-    {
-        // =============================
-        // すでにシーン遷移中
-        // =============================
-
-        if (m_isChangingScene)
-        {
-            return;
-        }
-
-
-        // =============================
-        // コントローラー接続状態更新
-        // =============================
-
-        UpdateControllerConnection();
-
-
-        // =============================
-        // スタート入力
-        // =============================
-        // Space・Aボタン・タップでの直接スタートは廃止。
-        // TitleMenuController の「スタート」から RequestStart() が呼ばれる。
-    }
 
 
     // =============================
     // Request Start
     // =============================
-
-    /// <summary>
-    /// シーン遷移中かどうか
-    /// </summary>
-    public bool IsChangingScene =>
-        m_isChangingScene;
-
 
     /// <summary>
     /// タイトルからモード選択へ進む（SE・フェード演出あり）。
@@ -210,113 +130,10 @@ public class TitleSceneManager : SceneManagerBase
     }
 
 
-    // =============================
-    // Controller Connection
-    // =============================
-
-    /// <summary>
-    /// コントローラーの接続状態が変化した場合、
-    /// スタート文字を更新する。
-    /// </summary>
-    private void UpdateControllerConnection()
-    {
-        bool isConnected =
-            IsControllerConnected();
 
 
-        if (isConnected ==
-            m_wasControllerConnected)
-        {
-            return;
-        }
 
 
-        m_wasControllerConnected =
-            isConnected;
-
-
-        UpdateSkipText();
-    }
-
-
-    // =============================
-    // Is Controller Connected
-    // =============================
-
-    private bool IsControllerConnected()
-    {
-        string[] joystickNames =
-            Input.GetJoystickNames();
-
-
-        if (joystickNames == null ||
-            joystickNames.Length == 0)
-        {
-            return false;
-        }
-
-
-        for (int i = 0;
-             i < joystickNames.Length;
-             i++)
-        {
-            if (!string.IsNullOrEmpty(
-                joystickNames[i]))
-            {
-                return true;
-            }
-        }
-
-
-        return false;
-    }
-
-
-    // =============================
-    // Start Text
-    // =============================
-
-    private void UpdateSkipText()
-    {
-        if (m_startText == null)
-        {
-            return;
-        }
-
-
-        // =============================
-        // Mobile
-        // =============================
-
-        if (IsMobile())
-        {
-            m_startText.text =
-                "画面タップでスタート";
-
-            return;
-        }
-
-
-        // =============================
-        // Controller
-        // =============================
-
-        if (IsControllerConnected())
-        {
-            m_startText.text =
-                "Aボタンでスタート";
-
-            return;
-        }
-
-
-        // =============================
-        // Keyboard
-        // =============================
-
-        m_startText.text =
-            "Spaceキーでスタート";
-    }
 
 
     // =============================
@@ -442,12 +259,6 @@ public class TitleSceneManager : SceneManagerBase
 
     private IEnumerator TitleTransition()
     {
-        // =============================
-        // 点滅開始
-        // =============================
-
-        StartCoroutine(
-            BlinkStartText());
 
 
         // =============================
@@ -534,34 +345,4 @@ public class TitleSceneManager : SceneManagerBase
     }
 
 
-    // =============================
-    // Blink Start Text
-    // =============================
-
-    private IEnumerator BlinkStartText()
-    {
-        if (m_startText == null)
-        {
-            yield break;
-        }
-
-
-        for (int i = 0; i < 3; i++)
-        {
-            m_startText.enabled =
-                false;
-
-
-            yield return new WaitForSeconds(
-                m_blinkInterval);
-
-
-            m_startText.enabled =
-                true;
-
-
-            yield return new WaitForSeconds(
-                m_blinkInterval);
-        }
-    }
 }

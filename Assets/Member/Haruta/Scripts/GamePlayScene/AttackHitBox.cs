@@ -3,8 +3,6 @@ using UnityEngine;
 [RequireComponent(typeof(Collider2D))]
 public class AttackHitBox : MonoBehaviour
 {
-    [SerializeField]
-    private PlayerController m_owner;
 
     private void Reset()
     {

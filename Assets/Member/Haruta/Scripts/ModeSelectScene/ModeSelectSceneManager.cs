@@ -1,10 +1,27 @@
+using System.Collections;
 using UnityEngine;
-using UnityEngine.InputSystem;
-using UnityEngine.UI;
 
 public class ModeSelectSceneManager : SceneManagerBase
 {
     private static ModeSelectSceneManager m_instance;
+
+
+    /// <summary>
+    /// 前回決定したモード。
+    /// キャラ選択などから戻ってきたとき、このモードを選んだ状態で始める。
+    /// </summary>
+    private static SelectMode? s_lastConfirmedMode;
+
+
+    /// <summary>
+    /// エディタで再生し直したときに前回の値が残らないようにする
+    /// </summary>
+    [RuntimeInitializeOnLoadMethod(
+        RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStatics()
+    {
+        s_lastConfirmedMode = null;
+    }
 
     public static ModeSelectSceneManager Instance =>
         m_instance;
@@ -39,16 +56,6 @@ public class ModeSelectSceneManager : SceneManagerBase
     [Tooltip("モバイル版でローカル対戦の上に表示するImage")]
     [SerializeField]
     private GameObject m_mobileLocalOverlay;
-
-
-    // =============================
-    // Controller Operation UI
-    // =============================
-
-    [Header("コントローラー操作説明")]
-    [Tooltip("コントローラー接続時のみ表示するImage")]
-    [SerializeField]
-    private Image m_controllerOperationImage;
 
 
     // =============================
@@ -97,16 +104,40 @@ public class ModeSelectSceneManager : SceneManagerBase
 
 
     // =============================
-    // Controller Stick State
+    // Input State
     // =============================
 
     /// <summary>
-    /// 左スティックが一度入力されたかどうか。
+    /// 前フレームの方向入力（-1 / 0 / +1）。
     ///
-    /// スティックを倒しっぱなしにした場合、
+    /// キーやスティックを倒しっぱなしにした場合、
     /// 毎フレームモード変更されるのを防ぐ。
     /// </summary>
-    private bool m_controllerStickUsed;
+    private int m_lastHorizontal;
+    private int m_lastVertical;
+
+
+    // =============================
+    // Pointer State
+    // =============================
+
+    /// <summary>
+    /// 背景スライド中にマウスが乗ったモード。
+    /// スライドが終わったら選択する（カーソルの位置と選択がずれないようにする）。
+    /// </summary>
+    private SelectMode? m_pendingPointerMode;
+
+
+    // =============================
+    // Background State
+    // =============================
+
+    /// <summary>
+    /// 一度でも背景をスライドさせたか。
+    /// 最初のスライドを待っている間にモードを切り替えた場合、
+    /// そちらで背景が動くので最初のスライドは行わない。
+    /// </summary>
+    private bool m_hasSlidBackground;
 
 
     // =============================
@@ -146,24 +177,35 @@ public class ModeSelectSceneManager : SceneManagerBase
         base.Start();
 
 
-        Cursor.visible = false;
+        // =============================
+        // マウスカーソル
+        // =============================
+
+        // PCではマウスで選択・決定できるので表示する（キャラ選択では非表示に戻す）
+        Cursor.visible = !IsMobile();
 
 
         // =============================
-        // Controller
+        // Input
         // =============================
 
-        m_controllerStickUsed = false;
+        // 前のシーンから押しっぱなしのキーで、いきなり選択が変わらないようにする
+        m_lastHorizontal =
+            MenuInput.ReadHorizontal(m_controllerStickThreshold);
+
+        m_lastVertical =
+            MenuInput.ReadVertical(m_controllerStickThreshold);
 
 
         // =============================
         // 初期状態
         // =============================
 
+        // スマホはAI対戦のみ。PCは前回決定したモード（初回は2人対戦）
         SelectMode initialMode =
             IsMobile()
             ? SelectMode.AI
-            : SelectMode.Local;
+            : s_lastConfirmedMode ?? SelectMode.Local;
 
         m_previousMode =
             initialMode;
@@ -177,31 +219,28 @@ public class ModeSelectSceneManager : SceneManagerBase
 
 
         // =============================
-        // コントローラー操作説明UI
-        // =============================
-
-        UpdateControllerOperationUI();
-
-
-        // =============================
         // モバイルはAI、PCはローカル
         // =============================
 
-        // 初期化時なのでSEは鳴らさない
-        ChangeMode(
-            initialMode,
-            IsMobile(),
-            false);
+        // ChangeMode() は「同じモードなら何もしない」ため、
+        // 初期値（Local）と同じモードだとUIが更新されない。
+        // 初期化時はモードを直接設定してUIを更新する（SEは鳴らさない）。
+        m_currentMode =
+            initialMode;
 
-
-        // =============================
-        // Fade
-        // =============================
-
-        if (FadeManager.Instance != null)
+        if (m_ui != null)
         {
-            FadeManager.Instance.FadeIn();
+            // ボタンの拡大はすぐ行い、背景はフェードイン後にスライドさせる
+            m_ui.UpdateMode(
+                m_currentMode,
+                false);
+
+            StartCoroutine(PlayInitialBackgroundSlide());
         }
+
+
+        // フェードインは SceneManagerBase.Start() で行うので、ここでは呼ばない
+        // （二重に呼ぶとフェード用Canvasが2枚生成されていた）
     }
 
 
@@ -215,266 +254,82 @@ public class ModeSelectSceneManager : SceneManagerBase
             return;
 
         // =============================
-        // コントローラー操作説明UI
+        // マウスで選んだモード（背景スライド待ち）
         // =============================
 
-        UpdateControllerOperationUI();
-
-
-        // =============================
-        // Keyboard
-        // =============================
-
-        UpdateKeyboardInput();
-
-        if (m_isChangingScene)
-            return;
+        UpdatePendingPointerMode();
 
 
         // =============================
-        // Controller
+        // Input（キーボード・全コントローラー共通）
         // =============================
 
-        UpdateControllerInput();
+        UpdateInput();
     }
 
 
     // =============================
-    // Controller Operation UI
+    // Input
     // =============================
 
-    private void UpdateControllerOperationUI()
+    /// <summary>
+    /// キーボード・コントローラーの入力。
+    /// コントローラーはInput Systemで読むので、Windowsでも十字キーが効く。
+    ///
+    /// ・左右（A/D・←/→・十字キー・左スティック）：2人対戦 / AI対戦
+    /// ・上（W・↑）：タイトルに戻るを選択
+    /// ・下（S・↓）：直前のモードに戻る
+    /// ・決定（Space・Enter・Aボタン）
+    /// ・戻る（Esc・Backspace・Bボタン）：タイトルへ戻る
+    /// </summary>
+    private void UpdateInput()
     {
-        if (m_controllerOperationImage == null)
+        if (MenuInput.IsCancelPressed())
+        {
+            CancelToTitle();
             return;
-
-
-        // =============================
-        // コントローラー接続確認
-        // =============================
-
-        bool controllerConnected =
-            Gamepad.all.Count > 0;
-
-
-        // =============================
-        // 表示 / 非表示
-        // =============================
-
-        m_controllerOperationImage.gameObject.SetActive(
-            controllerConnected);
-    }
-
-
-    // =============================
-    // Keyboard Input
-    // =============================
-
-    private void UpdateKeyboardInput()
-    {
-        // =============================
-        // A / 左キー
-        // ローカル
-        // =============================
-
-        if (Input.GetKeyDown(KeyCode.A) ||
-            Input.GetKeyDown(KeyCode.LeftArrow))
-        {
-            SelectLocalMode();
         }
 
 
-        // =============================
-        // D / 右キー
-        // AI
-        // =============================
-
-        if (Input.GetKeyDown(KeyCode.D) ||
-            Input.GetKeyDown(KeyCode.RightArrow))
-        {
-            SelectAIMode();
-        }
-
-
-        // =============================
-        // W / 上キー
-        // タイトルに戻る
-        // =============================
-
-        if (Input.GetKeyDown(KeyCode.W) ||
-            Input.GetKeyDown(KeyCode.UpArrow))
-        {
-            SelectBackToTitle();
-        }
-
-
-        // =============================
-        // S / 下キー
-        // 元のモードに戻る
-        // =============================
-
-        if (Input.GetKeyDown(KeyCode.S) ||
-            Input.GetKeyDown(KeyCode.DownArrow))
-        {
-            ReturnToPreviousMode();
-        }
-
-
-        // =============================
-        // Space / Enter
-        // 決定
-        // =============================
-
-        if (Input.GetKeyDown(KeyCode.Space) ||
-            Input.GetKeyDown(KeyCode.Return))
+        if (MenuInput.IsDecidePressed())
         {
             ConfirmMode();
-        }
-    }
-
-
-    // =============================
-    // Controller Input
-    // =============================
-
-    private void UpdateControllerInput()
-    {
-        // =============================
-        // 決定
-        // Xbox Aボタン
-        // =============================
-
-        if (Input.GetKeyDown(
-            KeyCode.JoystickButton0))
-        {
-            ConfirmMode();
-
             return;
         }
 
 
-        // =============================
-        // 十字キー
-        // =============================
+        int horizontal =
+            MenuInput.ReadHorizontal(m_controllerStickThreshold);
 
-        UpdateControllerDPad();
-
-
-        // =============================
-        // 左スティック
-        // =============================
-
-        UpdateControllerStick();
-    }
+        int vertical =
+            MenuInput.ReadVertical(m_controllerStickThreshold);
 
 
-    // =============================
-    // Controller D-Pad
-    // =============================
+        // 押した瞬間だけ反応する
+        bool horizontalPressed =
+            horizontal != 0 &&
+            horizontal != m_lastHorizontal;
 
-    private void UpdateControllerDPad()
-    {
-        // =============================
-        // 左
-        // =============================
+        bool verticalPressed =
+            vertical != 0 &&
+            vertical != m_lastVertical;
 
-        if (Input.GetKeyDown(
-            KeyCode.JoystickButton14))
+
+        m_lastHorizontal = horizontal;
+        m_lastVertical = vertical;
+
+
+        // キー操作を優先し、マウスの選択待ちは取り消す
+        if (horizontalPressed || verticalPressed)
         {
-            SelectLocalMode();
+            m_pendingPointerMode = null;
         }
 
-
-        // =============================
-        // 右
-        // =============================
-
-        if (Input.GetKeyDown(
-            KeyCode.JoystickButton15))
-        {
-            SelectAIMode();
-        }
-
-
-        // =============================
-        // 上
-        // =============================
-
-        if (Input.GetKeyDown(
-            KeyCode.JoystickButton13))
-        {
-            SelectBackToTitle();
-        }
-
-
-        // =============================
-        // 下
-        // =============================
-
-        if (Input.GetKeyDown(
-            KeyCode.JoystickButton12))
-        {
-            ReturnToPreviousMode();
-        }
-    }
-
-
-    // =============================
-    // Controller Stick
-    // =============================
-
-    private void UpdateControllerStick()
-    {
-        float horizontal =
-            Input.GetAxis("Horizontal");
-
-        float vertical =
-            Input.GetAxis("Vertical");
-
-
-        Vector2 stick =
-            new Vector2(
-                horizontal,
-                vertical);
-
-
-        // =============================
-        // ニュートラル判定
-        // =============================
-
-        if (stick.magnitude <
-            m_controllerStickThreshold)
-        {
-            m_controllerStickUsed =
-                false;
-
-            return;
-        }
-
-
-        // =============================
-        // 入力済みなら無視
-        // =============================
-
-        if (m_controllerStickUsed)
-        {
-            return;
-        }
-
-
-        m_controllerStickUsed =
-            true;
-
-
-        // =============================
-        // 入力方向判定
-        // =============================
 
         // 横方向を優先
-        if (Mathf.Abs(horizontal) >
-            Mathf.Abs(vertical))
+        if (horizontalPressed)
         {
-            if (horizontal < 0f)
+            if (horizontal < 0)
             {
                 SelectLocalMode();
             }
@@ -487,18 +342,217 @@ public class ModeSelectSceneManager : SceneManagerBase
         }
 
 
-        // =============================
-        // 縦方向
-        // =============================
+        if (verticalPressed)
+        {
+            // MenuInputは 上=-1 / 下=+1
+            if (vertical < 0)
+            {
+                SelectBackToTitle();
+            }
+            else
+            {
+                ReturnToPreviousMode();
+            }
+        }
+    }
 
-        if (vertical > 0f)
+
+    // =============================
+    // Initial Background
+    // =============================
+
+    /// <summary>
+    /// シーン開始時の背景スライド。
+    /// フェードイン中に終わると見えないので、フェードインが終わってから動かす。
+    /// </summary>
+    private IEnumerator PlayInitialBackgroundSlide()
+    {
+        // シーン読み込み直後のフレームは経過時間が大きく飛ぶので1フレーム待つ
+        yield return null;
+
+
+        while (FadeManager.Instance != null &&
+               FadeManager.Instance.IsFading)
         {
-            SelectBackToTitle();
+            yield return null;
         }
-        else
+
+
+        if (m_isChangingScene ||
+            m_hasSlidBackground)
+            yield break;
+
+
+        // 「タイトルに戻る」選択中なら、背景は直前のモードのもの
+        SelectMode backgroundMode =
+            m_currentMode == SelectMode.BackToTitle
+            ? m_previousMode
+            : m_currentMode;
+
+
+        m_hasSlidBackground = true;
+
+        m_ui.SlideBackgroundTo(backgroundMode);
+    }
+
+
+    // =============================
+    // Pointer（マウス）
+    // =============================
+
+    /// <summary>
+    /// マウスカーソルがボタンに重なったとき（ModeSelectButtonから呼ばれる）
+    /// </summary>
+    public void SelectModeByPointer(SelectMode mode)
+    {
+        if (m_isChangingScene || IsMobile())
+            return;
+
+
+        if (mode == m_currentMode)
         {
-            ReturnToPreviousMode();
+            m_pendingPointerMode = null;
+            return;
         }
+
+
+        // 背景スライド中は、終わってから選択する
+        if (m_ui != null &&
+            m_ui.IsBackgroundAnimating() &&
+            ShouldSlideBackground(mode))
+        {
+            m_pendingPointerMode = mode;
+            return;
+        }
+
+
+        m_pendingPointerMode = null;
+
+        ApplyPointerMode(mode, true);
+    }
+
+
+    /// <summary>
+    /// ボタンを左クリックしたとき（ModeSelectButtonから呼ばれる）
+    /// </summary>
+    public void ConfirmModeByPointer(SelectMode mode)
+    {
+        if (m_isChangingScene || IsMobile())
+            return;
+
+
+        m_pendingPointerMode = null;
+
+
+        // クリックしたボタンを選んだ状態にしてから決定する
+        if (mode != m_currentMode)
+        {
+            ApplyPointerMode(mode, false);
+        }
+
+
+        ConfirmMode();
+    }
+
+
+    private void UpdatePendingPointerMode()
+    {
+        if (!m_pendingPointerMode.HasValue)
+            return;
+
+
+        if (m_ui != null &&
+            m_ui.IsBackgroundAnimating())
+            return;
+
+
+        SelectMode mode =
+            m_pendingPointerMode.Value;
+
+        m_pendingPointerMode = null;
+
+        SelectModeByPointer(mode);
+    }
+
+
+    /// <summary>
+    /// マウスで選んだモードに切り替える。
+    /// マウスはどのボタンにも直接移動できるので、キー操作の制限
+    /// （「タイトルに戻る」選択中は左右に動けない等）は適用しない。
+    /// </summary>
+    private void ApplyPointerMode(
+        SelectMode mode,
+        bool playSE)
+    {
+        bool slideBackground =
+            ShouldSlideBackground(mode);
+
+
+        // 「タイトルに戻る」へ移るときは、背景のモードを覚えておく
+        if (mode == SelectMode.BackToTitle &&
+            m_currentMode != SelectMode.BackToTitle)
+        {
+            m_previousMode =
+                m_currentMode;
+        }
+
+
+        ChangeMode(
+            mode,
+            slideBackground,
+            playSE);
+    }
+
+
+    /// <summary>
+    /// そのモードを選んだときに背景をスライドさせるか。
+    /// 「タイトルに戻る」選択中も背景は直前のモードのままなので、
+    /// 同じモードに戻るときはスライドさせない。
+    /// </summary>
+    private bool ShouldSlideBackground(SelectMode mode)
+    {
+        if (mode == SelectMode.BackToTitle)
+            return false;
+
+
+        SelectMode backgroundMode =
+            m_currentMode == SelectMode.BackToTitle
+            ? m_previousMode
+            : m_currentMode;
+
+
+        return mode != backgroundMode;
+    }
+
+
+    // =============================
+    // Cancel
+    // =============================
+
+    /// <summary>
+    /// Esc・Bボタン：タイトルへ戻る
+    /// </summary>
+    private void CancelToTitle()
+    {
+        if (m_isChangingScene)
+            return;
+
+
+        // 「タイトルに戻る」を選んだ状態にしてから決定する
+        // （背景はスライドさせず、選択SEも鳴らさない）
+        if (m_currentMode != SelectMode.BackToTitle)
+        {
+            m_previousMode =
+                m_currentMode;
+
+            ChangeMode(
+                SelectMode.BackToTitle,
+                false,
+                false);
+        }
+
+
+        ConfirmMode();
     }
 
 
@@ -703,6 +757,13 @@ public class ModeSelectSceneManager : SceneManagerBase
         }
 
 
+        if (slideBackground &&
+            m_currentMode != SelectMode.BackToTitle)
+        {
+            m_hasSlidBackground = true;
+        }
+
+
         // =============================
         // モバイル用Image更新
         // =============================
@@ -789,6 +850,13 @@ public class ModeSelectSceneManager : SceneManagerBase
         PlayConfirmSE();
 
 
+        // 決定したボタンの文字を点滅させる（音が出ていなくても押したことが分かるように）
+        if (m_ui != null)
+        {
+            m_ui.PlayConfirmBlink(m_currentMode);
+        }
+
+
         // =============================
         // 現在のモードを決定
         // =============================
@@ -827,6 +895,9 @@ public class ModeSelectSceneManager : SceneManagerBase
         GameDataManager.Instance.CurrentGameMode =
             GameMode.VSPlayer;
 
+        s_lastConfirmedMode =
+            SelectMode.Local;
+
 
         StartCharacterSelect();
     }
@@ -841,6 +912,9 @@ public class ModeSelectSceneManager : SceneManagerBase
         GameDataManager.Instance.CurrentGameMode =
             GameMode.VSCPU;
 
+        s_lastConfirmedMode =
+            SelectMode.AI;
+
 
         StartCharacterSelect();
     }
@@ -852,6 +926,10 @@ public class ModeSelectSceneManager : SceneManagerBase
 
     private void StartCharacterSelect()
     {
+        // キャラ選択ではマウスカーソルを使わない
+        Cursor.visible = false;
+
+
         if (FadeManager.Instance == null)
         {
             SceneChangeManager.Instance.ChangeScene(

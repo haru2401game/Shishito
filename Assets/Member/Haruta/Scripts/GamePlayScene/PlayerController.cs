@@ -1,11 +1,5 @@
 using UnityEngine;
 
-public enum PlayerType
-{
-    Human,
-    CPU
-}
-
 public class PlayerController : MonoBehaviour
 {
     [Header("プレイヤー設定")]
@@ -21,11 +15,7 @@ public class PlayerController : MonoBehaviour
         m_isPlayer1;
 
 
-    [SerializeField]
-    private PlayerType m_playerType;
 
-    public PlayerType PlayerType =>
-        m_playerType;
 
 
     [Header("キャラクター生成")]
@@ -207,11 +197,4 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    public void SetInputEnabled(bool enabled)
-    {
-        if (m_input is HumanInputController humanInput)
-        {
-            humanInput.SetActive(enabled);
-        }
-    }
 }

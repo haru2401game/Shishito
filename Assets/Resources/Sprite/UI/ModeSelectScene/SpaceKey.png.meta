@@ -1,0 +1,2938 @@
+fileFormatVersion: 2
+guid: a194fdcc6e833b84b8a01185fe8e6c70
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2446405635089033712
+    second: SpaceKey_0
+  - first:
+      213: -5785927864063777849
+    second: SpaceKey_1
+  - first:
+      213: 8773458036992571228
+    second: SpaceKey_2
+  - first:
+      213: 5984184707435184825
+    second: SpaceKey_3
+  - first:
+      213: -8989530260951765088
+    second: SpaceKey_4
+  - first:
+      213: 8549503209653903170
+    second: SpaceKey_5
+  - first:
+      213: -216000230876585536
+    second: SpaceKey_6
+  - first:
+      213: 9165754136733272327
+    second: SpaceKey_7
+  - first:
+      213: 8779707295123772729
+    second: SpaceKey_8
+  - first:
+      213: 7592848205513390747
+    second: SpaceKey_9
+  - first:
+      213: -5895215666483274156
+    second: SpaceKey_10
+  - first:
+      213: 1301290568642860268
+    second: SpaceKey_11
+  - first:
+      213: -7514791283429759209
+    second: SpaceKey_12
+  - first:
+      213: -2990757106287230484
+    second: SpaceKey_13
+  - first:
+      213: -3702165114929934489
+    second: SpaceKey_14
+  - first:
+      213: -2906263341349907509
+    second: SpaceKey_15
+  - first:
+      213: 633993560908483574
+    second: SpaceKey_16
+  - first:
+      213: -5471643813720519327
+    second: SpaceKey_17
+  - first:
+      213: -7106897660070478531
+    second: SpaceKey_18
+  - first:
+      213: 7454786702404608361
+    second: SpaceKey_19
+  - first:
+      213: 3756352904591357797
+    second: SpaceKey_20
+  - first:
+      213: 2201278024054363197
+    second: SpaceKey_21
+  - first:
+      213: 9051032285457926384
+    second: SpaceKey_22
+  - first:
+      213: 1042966048014278274
+    second: SpaceKey_23
+  - first:
+      213: -4040669789332867588
+    second: SpaceKey_24
+  - first:
+      213: 7246455025613544236
+    second: SpaceKey_25
+  - first:
+      213: -1856479930482992455
+    second: SpaceKey_26
+  - first:
+      213: 2659319037352245175
+    second: SpaceKey_27
+  - first:
+      213: -8301112502539562527
+    second: SpaceKey_28
+  - first:
+      213: 2438797716392706747
+    second: SpaceKey_29
+  - first:
+      213: -701800932632776084
+    second: SpaceKey_30
+  - first:
+      213: -5440308929140445136
+    second: SpaceKey_31
+  - first:
+      213: -5659738508451611392
+    second: SpaceKey_32
+  - first:
+      213: -7083104512643627774
+    second: SpaceKey_33
+  - first:
+      213: -6591176161371272180
+    second: SpaceKey_34
+  - first:
+      213: -2357874660134745510
+    second: SpaceKey_35
+  - first:
+      213: 3102119749101592256
+    second: SpaceKey_36
+  - first:
+      213: -9130006042891965606
+    second: SpaceKey_37
+  - first:
+      213: 437929698842596899
+    second: SpaceKey_38
+  - first:
+      213: 6463888379804683969
+    second: SpaceKey_39
+  - first:
+      213: -266219080304170943
+    second: SpaceKey_40
+  - first:
+      213: -8713017099009366611
+    second: SpaceKey_41
+  - first:
+      213: 7426008728414335941
+    second: SpaceKey_42
+  - first:
+      213: -3494230437839328945
+    second: SpaceKey_43
+  - first:
+      213: 315827055704775198
+    second: SpaceKey_44
+  - first:
+      213: -3669144994280613328
+    second: SpaceKey_45
+  - first:
+      213: -3782801643524737075
+    second: SpaceKey_46
+  - first:
+      213: -7618547330491926412
+    second: SpaceKey_47
+  - first:
+      213: -1490792303289005720
+    second: SpaceKey_48
+  - first:
+      213: -2826218006557158573
+    second: SpaceKey_49
+  - first:
+      213: 7776418589574904727
+    second: SpaceKey_50
+  - first:
+      213: 223790239540540881
+    second: SpaceKey_51
+  - first:
+      213: 7764325808076206988
+    second: SpaceKey_52
+  - first:
+      213: 6173592547334238619
+    second: SpaceKey_53
+  - first:
+      213: -3957390117875483099
+    second: SpaceKey_54
+  - first:
+      213: -3580577328762311879
+    second: SpaceKey_55
+  - first:
+      213: 8482248446599261497
+    second: SpaceKey_56
+  - first:
+      213: 5166031051831817947
+    second: SpaceKey_57
+  - first:
+      213: 6926030802198318874
+    second: SpaceKey_58
+  - first:
+      213: -522600640115163874
+    second: SpaceKey_59
+  - first:
+      213: 6079731583800144219
+    second: SpaceKey_60
+  - first:
+      213: -6719118756055760782
+    second: SpaceKey_61
+  - first:
+      213: 6520989594899205125
+    second: SpaceKey_62
+  - first:
+      213: 7495058797694557684
+    second: SpaceKey_63
+  - first:
+      213: 6181166428779744186
+    second: SpaceKey_64
+  - first:
+      213: -3797090589866381609
+    second: SpaceKey_65
+  - first:
+      213: 1448737356671190372
+    second: SpaceKey_66
+  - first:
+      213: -1074503067336733436
+    second: SpaceKey_67
+  - first:
+      213: -2766401509644846759
+    second: SpaceKey_68
+  - first:
+      213: 8376817191407626085
+    second: SpaceKey_69
+  - first:
+      213: 7053653754345021866
+    second: SpaceKey_70
+  - first:
+      213: -1980489750981181652
+    second: SpaceKey_71
+  - first:
+      213: 4801629002456122414
+    second: SpaceKey_72
+  - first:
+      213: -6905842484822689375
+    second: SpaceKey_73
+  - first:
+      213: 189850365911499811
+    second: SpaceKey_74
+  - first:
+      213: -6564795402733760896
+    second: SpaceKey_75
+  - first:
+      213: -7266604914295702376
+    second: SpaceKey_76
+  - first:
+      213: 1149312763834305186
+    second: SpaceKey_77
+  - first:
+      213: 8354071738660100793
+    second: SpaceKey_78
+  - first:
+      213: 6511929786985613083
+    second: SpaceKey_79
+  - first:
+      213: -3207618716443908368
+    second: SpaceKey_80
+  - first:
+      213: 6768546140833902296
+    second: SpaceKey_81
+  - first:
+      213: 1982813981357421655
+    second: SpaceKey_82
+  - first:
+      213: 1986231647316275686
+    second: SpaceKey_83
+  - first:
+      213: -5758945361449172217
+    second: SpaceKey_84
+  - first:
+      213: -159258335770606028
+    second: SpaceKey_85
+  - first:
+      213: 1757814685882191954
+    second: SpaceKey_86
+  - first:
+      213: 3138681283158979530
+    second: SpaceKey_87
+  - first:
+      213: 5584523282550108255
+    second: SpaceKey_88
+  - first:
+      213: 102543721833436245
+    second: SpaceKey_89
+  - first:
+      213: 3195542323553566828
+    second: SpaceKey_90
+  - first:
+      213: 8978285036438162500
+    second: SpaceKey_91
+  - first:
+      213: 1801018405967455815
+    second: SpaceKey_92
+  - first:
+      213: -2319657267094499210
+    second: SpaceKey_93
+  - first:
+      213: 5478609988385190130
+    second: SpaceKey_94
+  - first:
+      213: -5283702413965242682
+    second: SpaceKey_95
+  - first:
+      213: 6782454280004562138
+    second: SpaceKey_96
+  - first:
+      213: 3581416602344518625
+    second: SpaceKey_97
+  - first:
+      213: -1245635317147988843
+    second: SpaceKey_98
+  - first:
+      213: 7252970392673872070
+    second: SpaceKey_99
+  - first:
+      213: -7727155950921329400
+    second: SpaceKey_100
+  - first:
+      213: 7706938555160449082
+    second: SpaceKey_101
+  - first:
+      213: 2280154948634703592
+    second: SpaceKey_102
+  - first:
+      213: 8240986127118957461
+    second: SpaceKey_103
+  - first:
+      213: 5622949435601553058
+    second: SpaceKey_104
+  - first:
+      213: -3025093933384902170
+    second: SpaceKey_105
+  - first:
+      213: 6534604905206867674
+    second: SpaceKey_106
+  - first:
+      213: 298266727594276822
+    second: SpaceKey_107
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: SpaceKey_0
+      rect:
+        serializedVersion: 2
+        x: 282
+        y: 822
+        width: 30
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0161108590f9c0ed0800000000000000
+      internalID: -2446405635089033712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_1
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 765
+        width: 96
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c3a176434144bfa0800000000000000
+      internalID: -5785927864063777849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_2
+      rect:
+        serializedVersion: 2
+        x: 439
+        y: 656
+        width: 340
+        height: 177
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c57fcb2d99591c970800000000000000
+      internalID: 8773458036992571228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_3
+      rect:
+        serializedVersion: 2
+        x: 530
+        y: 811
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b2cffc29481c0350800000000000000
+      internalID: 5984184707435184825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_4
+      rect:
+        serializedVersion: 2
+        x: 554
+        y: 823
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0af68523bd5ce3380800000000000000
+      internalID: -8989530260951765088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_5
+      rect:
+        serializedVersion: 2
+        x: 564
+        y: 821
+        width: 36
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24f9b793fdfe5a670800000000000000
+      internalID: 8549503209653903170
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_6
+      rect:
+        serializedVersion: 2
+        x: 937
+        y: 758
+        width: 27
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c1e2373fec900df0800000000000000
+      internalID: -216000230876585536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_7
+      rect:
+        serializedVersion: 2
+        x: 1329
+        y: 743
+        width: 29
+        height: 90
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 709cd8a33dc433f70800000000000000
+      internalID: 9165754136733272327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_8
+      rect:
+        serializedVersion: 2
+        x: 1417
+        y: 763
+        width: 58
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93512cd9449c7d970800000000000000
+      internalID: 8779707295123772729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_9
+      rect:
+        serializedVersion: 2
+        x: 1482
+        y: 805
+        width: 83
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9a761bd6373f5960800000000000000
+      internalID: 7592848205513390747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_10
+      rect:
+        serializedVersion: 2
+        x: 1580
+        y: 789
+        width: 14
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45e52f4e59cff2ea0800000000000000
+      internalID: -5895215666483274156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_11
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 731
+        width: 45
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce4168da0ec1f0210800000000000000
+      internalID: 1301290568642860268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_12
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 652
+        width: 199
+        height: 116
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 717a7fd842916b790800000000000000
+      internalID: -7514791283429759209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_13
+      rect:
+        serializedVersion: 2
+        x: 333
+        y: 749
+        width: 25
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce1464ee142be76d0800000000000000
+      internalID: -2990757106287230484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_14
+      rect:
+        serializedVersion: 2
+        x: 433
+        y: 765
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76f02c061744f9cc0800000000000000
+      internalID: -3702165114929934489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_15
+      rect:
+        serializedVersion: 2
+        x: 742
+        y: 759
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc3591b93e0eaa7d0800000000000000
+      internalID: -2906263341349907509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_16
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 749
+        width: 32
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fbc5dbd8c56cc800800000000000000
+      internalID: 633993560908483574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_17
+      rect:
+        serializedVersion: 2
+        x: 962
+        y: 649
+        width: 438
+        height: 166
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16d89b101f0d014b0800000000000000
+      internalID: -5471643813720519327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_18
+      rect:
+        serializedVersion: 2
+        x: 1467
+        y: 741
+        width: 20
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3db17c6b3a3f5d90800000000000000
+      internalID: -7106897660070478531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_19
+      rect:
+        serializedVersion: 2
+        x: 316
+        y: 753
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 961e1293209b47760800000000000000
+      internalID: 7454786702404608361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_20
+      rect:
+        serializedVersion: 2
+        x: 331
+        y: 749
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 567bc21901f312430800000000000000
+      internalID: 3756352904591357797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_21
+      rect:
+        serializedVersion: 2
+        x: 362
+        y: 747
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3452a333b28c8e10800000000000000
+      internalID: 2201278024054363197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_22
+      rect:
+        serializedVersion: 2
+        x: 830
+        y: 666
+        width: 148
+        height: 94
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f8cf41c8e9bb9d70800000000000000
+      internalID: 9051032285457926384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_23
+      rect:
+        serializedVersion: 2
+        x: 959
+        y: 741
+        width: 8
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28e1fa4481c597e00800000000000000
+      internalID: 1042966048014278274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_24
+      rect:
+        serializedVersion: 2
+        x: 1086
+        y: 743
+        width: 24
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf579282c38ace7c0800000000000000
+      internalID: -4040669789332867588
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_25
+      rect:
+        serializedVersion: 2
+        x: 1191
+        y: 747
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2b1a82d374909460800000000000000
+      internalID: 7246455025613544236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_26
+      rect:
+        serializedVersion: 2
+        x: 1299
+        y: 748
+        width: 8
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ba5bead6557c36e0800000000000000
+      internalID: -1856479930482992455
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_27
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1761
+        height: 742
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b770d5239cc7e420800000000000000
+      internalID: 2659319037352245175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_28
+      rect:
+        serializedVersion: 2
+        x: 718
+        y: 734
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e1539df8268ccc80800000000000000
+      internalID: -8301112502539562527
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_29
+      rect:
+        serializedVersion: 2
+        x: 731
+        y: 735
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb20f9c0a9958d120800000000000000
+      internalID: 2438797716392706747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_30
+      rect:
+        serializedVersion: 2
+        x: 734
+        y: 727
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c62b26325c3b246f0800000000000000
+      internalID: -701800932632776084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_31
+      rect:
+        serializedVersion: 2
+        x: 774
+        y: 725
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 030b23a5ad32084b0800000000000000
+      internalID: -5440308929140445136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_32
+      rect:
+        serializedVersion: 2
+        x: 1399
+        y: 706
+        width: 62
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00d742a20d19471b0800000000000000
+      internalID: -5659738508451611392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_33
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 718
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20509e049f1c3bd90800000000000000
+      internalID: -7083104512643627774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_34
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 715
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0c4179e3307784a0800000000000000
+      internalID: -6591176161371272180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_35
+      rect:
+        serializedVersion: 2
+        x: 714
+        y: 668
+        width: 73
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5a06c93d75274fd0800000000000000
+      internalID: -2357874660134745510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_36
+      rect:
+        serializedVersion: 2
+        x: 1467
+        y: 704
+        width: 16
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ce9cefd971fc0b20800000000000000
+      internalID: 3102119749101592256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_37
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 628
+        width: 84
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5b214870e3bb4180800000000000000
+      internalID: -9130006042891965606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_38
+      rect:
+        serializedVersion: 2
+        x: 786
+        y: 690
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3265b18adb6d31600800000000000000
+      internalID: 437929698842596899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_39
+      rect:
+        serializedVersion: 2
+        x: 790
+        y: 664
+        width: 30
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ce880afb3854b950800000000000000
+      internalID: 6463888379804683969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_40
+      rect:
+        serializedVersion: 2
+        x: 820
+        y: 694
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 148e90e28233e4cf0800000000000000
+      internalID: -266219080304170943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_41
+      rect:
+        serializedVersion: 2
+        x: 830
+        y: 694
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da564abac15251780800000000000000
+      internalID: -8713017099009366611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_42
+      rect:
+        serializedVersion: 2
+        x: 1393
+        y: 674
+        width: 35
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c33614089b7e0760800000000000000
+      internalID: 7426008728414335941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_43
+      rect:
+        serializedVersion: 2
+        x: 1411
+        y: 697
+        width: 13
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f49aa351eeff18fc0800000000000000
+      internalID: -3494230437839328945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_44
+      rect:
+        serializedVersion: 2
+        x: 1424
+        y: 649
+        width: 37
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1a9db9a80b026400800000000000000
+      internalID: 315827055704775198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_45
+      rect:
+        serializedVersion: 2
+        x: 1445
+        y: 692
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03a50825114941dc0800000000000000
+      internalID: -3669144994280613328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_46
+      rect:
+        serializedVersion: 2
+        x: 1464
+        y: 696
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc7b1f582f9c08bc0800000000000000
+      internalID: -3782801643524737075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_47
+      rect:
+        serializedVersion: 2
+        x: 830
+        y: 678
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4783785519b754690800000000000000
+      internalID: -7618547330491926412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_48
+      rect:
+        serializedVersion: 2
+        x: 917
+        y: 665
+        width: 28
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86982987c44af4be0800000000000000
+      internalID: -1490792303289005720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_49
+      rect:
+        serializedVersion: 2
+        x: 1484
+        y: 684
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 353195d62b147c8d0800000000000000
+      internalID: -2826218006557158573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_50
+      rect:
+        serializedVersion: 2
+        x: 451
+        y: 650
+        width: 18
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79b3b5881836beb60800000000000000
+      internalID: 7776418589574904727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_51
+      rect:
+        serializedVersion: 2
+        x: 751
+        y: 654
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d5730489001b1300800000000000000
+      internalID: 223790239540540881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_52
+      rect:
+        serializedVersion: 2
+        x: 1458
+        y: 662
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c83b7ce6f2d60cb60800000000000000
+      internalID: 7764325808076206988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_53
+      rect:
+        serializedVersion: 2
+        x: 658
+        y: 652
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b913bd376b10da550800000000000000
+      internalID: 6173592547334238619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_54
+      rect:
+        serializedVersion: 2
+        x: 669
+        y: 646
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52ef36aa7a68419c0800000000000000
+      internalID: -3957390117875483099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_55
+      rect:
+        serializedVersion: 2
+        x: 699
+        y: 654
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93b2e44e3eb3f4ec0800000000000000
+      internalID: -3580577328762311879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_56
+      rect:
+        serializedVersion: 2
+        x: 957
+        y: 652
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93d6824750007b570800000000000000
+      internalID: 8482248446599261497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_57
+      rect:
+        serializedVersion: 2
+        x: 939
+        y: 636
+        width: 605
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd6b21feedd61b740800000000000000
+      internalID: 5166031051831817947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_58
+      rect:
+        serializedVersion: 2
+        x: 1693
+        y: 596
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1fc174a1543e1060800000000000000
+      internalID: 6926030802198318874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_59
+      rect:
+        serializedVersion: 2
+        x: 1207
+        y: 158
+        width: 20
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1d3b869c795fb8f0800000000000000
+      internalID: -522600640115163874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_60
+      rect:
+        serializedVersion: 2
+        x: 1417
+        y: 168
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b517126e9ab8f5450800000000000000
+      internalID: 6079731583800144219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_61
+      rect:
+        serializedVersion: 2
+        x: 562
+        y: 136
+        width: 28
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 270c1ad3715e0c2a0800000000000000
+      internalID: -6719118756055760782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_62
+      rect:
+        serializedVersion: 2
+        x: 639
+        y: 146
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50c4cf3ac753f7a50800000000000000
+      internalID: 6520989594899205125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_63
+      rect:
+        serializedVersion: 2
+        x: 677
+        y: 146
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4fd1047144cc30860800000000000000
+      internalID: 7495058797694557684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_64
+      rect:
+        serializedVersion: 2
+        x: 689
+        y: 144
+        width: 20
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: abb8cf42e1ae7c550800000000000000
+      internalID: 6181166428779744186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_65
+      rect:
+        serializedVersion: 2
+        x: 814
+        y: 146
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7de2903f9360e4bc0800000000000000
+      internalID: -3797090589866381609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_66
+      rect:
+        serializedVersion: 2
+        x: 863
+        y: 144
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 465893d33f2fa1410800000000000000
+      internalID: 1448737356671190372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_67
+      rect:
+        serializedVersion: 2
+        x: 943
+        y: 144
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40d835937299611f0800000000000000
+      internalID: -1074503067336733436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_68
+      rect:
+        serializedVersion: 2
+        x: 1064
+        y: 146
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 959b387eb74cb99d0800000000000000
+      internalID: -2766401509644846759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_69
+      rect:
+        serializedVersion: 2
+        x: 1066
+        y: 134
+        width: 41
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 567ac327ade604470800000000000000
+      internalID: 8376817191407626085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_70
+      rect:
+        serializedVersion: 2
+        x: 343
+        y: 128
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa1e55cb7bc93e160800000000000000
+      internalID: 7053653754345021866
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_71
+      rect:
+        serializedVersion: 2
+        x: 353
+        y: 132
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2ff6778013e384e0800000000000000
+      internalID: -1980489750981181652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_72
+      rect:
+        serializedVersion: 2
+        x: 361
+        y: 130
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e244c9a3320d2a240800000000000000
+      internalID: 4801629002456122414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_73
+      rect:
+        serializedVersion: 2
+        x: 449
+        y: 104
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a9b75949d48920a0800000000000000
+      internalID: -6905842484822689375
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_74
+      rect:
+        serializedVersion: 2
+        x: 454
+        y: 98
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32402a4e6eb72a200800000000000000
+      internalID: 189850365911499811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_75
+      rect:
+        serializedVersion: 2
+        x: 508
+        y: 104
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08ecfecec5925e4a0800000000000000
+      internalID: -6564795402733760896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_76
+      rect:
+        serializedVersion: 2
+        x: 597
+        y: 86
+        width: 15
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89cfb40a455d72b90800000000000000
+      internalID: -7266604914295702376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_77
+      rect:
+        serializedVersion: 2
+        x: 603
+        y: 102
+        width: 11
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2aa8a209edd23ff00800000000000000
+      internalID: 1149312763834305186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_78
+      rect:
+        serializedVersion: 2
+        x: 685
+        y: 104
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ba17fa0cff9fe370800000000000000
+      internalID: 8354071738660100793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_79
+      rect:
+        serializedVersion: 2
+        x: 691
+        y: 86
+        width: 58
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b17009bb3a50f5a50800000000000000
+      internalID: 6511929786985613083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_80
+      rect:
+        serializedVersion: 2
+        x: 750
+        y: 94
+        width: 13
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f66777a5cf3c73d0800000000000000
+      internalID: -3207618716443908368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_81
+      rect:
+        serializedVersion: 2
+        x: 764
+        y: 95
+        width: 19
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8deee329ad4beed50800000000000000
+      internalID: 6768546140833902296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_82
+      rect:
+        serializedVersion: 2
+        x: 806
+        y: 104
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 754bc768fce548b10800000000000000
+      internalID: 1982813981357421655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_83
+      rect:
+        serializedVersion: 2
+        x: 814
+        y: 104
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e1fce3e823809b10800000000000000
+      internalID: 1986231647316275686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_84
+      rect:
+        serializedVersion: 2
+        x: 828
+        y: 100
+        width: 20
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70340f9b4bd1410b0800000000000000
+      internalID: -5758945361449172217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_85
+      rect:
+        serializedVersion: 2
+        x: 847
+        y: 98
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4368fdc23633acdf0800000000000000
+      internalID: -159258335770606028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_86
+      rect:
+        serializedVersion: 2
+        x: 1000
+        y: 98
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25019fcb423056810800000000000000
+      internalID: 1757814685882191954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_87
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 102
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac3bbd16ff5de8b20800000000000000
+      internalID: 3138681283158979530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_88
+      rect:
+        serializedVersion: 2
+        x: 1030
+        y: 90
+        width: 76
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f503c406656308d40800000000000000
+      internalID: 5584523282550108255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_89
+      rect:
+        serializedVersion: 2
+        x: 1127
+        y: 95
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55414d1c8fe4c6100800000000000000
+      internalID: 102543721833436245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_90
+      rect:
+        serializedVersion: 2
+        x: 1137
+        y: 99
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c60032400d8d85c20800000000000000
+      internalID: 3195542323553566828
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_91
+      rect:
+        serializedVersion: 2
+        x: 1145
+        y: 96
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44c0a11fba6499c70800000000000000
+      internalID: 8978285036438162500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_92
+      rect:
+        serializedVersion: 2
+        x: 1159
+        y: 94
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74661a1b2b08ef810800000000000000
+      internalID: 1801018405967455815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_93
+      rect:
+        serializedVersion: 2
+        x: 1218
+        y: 96
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 670dd22710ceecfd0800000000000000
+      internalID: -2319657267094499210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_94
+      rect:
+        serializedVersion: 2
+        x: 1224
+        y: 96
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f03b9ce1cee70c40800000000000000
+      internalID: 5478609988385190130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_95
+      rect:
+        serializedVersion: 2
+        x: 1232
+        y: 96
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ce4ab416a48ca6b0800000000000000
+      internalID: -5283702413965242682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_96
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 96
+        width: 17
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: adceff09b3e102e50800000000000000
+      internalID: 6782454280004562138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_97
+      rect:
+        serializedVersion: 2
+        x: 1320
+        y: 94
+        width: 30
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e37e67bc6fb3b130800000000000000
+      internalID: 3581416602344518625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_98
+      rect:
+        serializedVersion: 2
+        x: 1459
+        y: 96
+        width: 32
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59c86b9574d96bee0800000000000000
+      internalID: -1245635317147988843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_99
+      rect:
+        serializedVersion: 2
+        x: 1490
+        y: 106
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c860cde42ab7a460800000000000000
+      internalID: 7252970392673872070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_100
+      rect:
+        serializedVersion: 2
+        x: 1493
+        y: 102
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 805d9455a90a3c490800000000000000
+      internalID: -7727155950921329400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_101
+      rect:
+        serializedVersion: 2
+        x: 758
+        y: 82
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a30d91668cb84fa60800000000000000
+      internalID: 7706938555160449082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_102
+      rect:
+        serializedVersion: 2
+        x: 764
+        y: 82
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e6783258dcb4af10800000000000000
+      internalID: 2280154948634703592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_103
+      rect:
+        serializedVersion: 2
+        x: 1066
+        y: 85
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59bf8d1583ddd5270800000000000000
+      internalID: 8240986127118957461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_104
+      rect:
+        serializedVersion: 2
+        x: 1163
+        y: 66
+        width: 35
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a6830358bab80e40800000000000000
+      internalID: 5622949435601553058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_105
+      rect:
+        serializedVersion: 2
+        x: 1209
+        y: 74
+        width: 10
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e957606815b406d0800000000000000
+      internalID: -3025093933384902170
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_106
+      rect:
+        serializedVersion: 2
+        x: 113
+        y: 71
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad6616a1a849faa50800000000000000
+      internalID: 6534604905206867674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceKey_107
+      rect:
+        serializedVersion: 2
+        x: 1465
+        y: 45
+        width: 16
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d7339a2208a32400800000000000000
+      internalID: 298266727594276822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      SpaceKey_0: -2446405635089033712
+      SpaceKey_1: -5785927864063777849
+      SpaceKey_10: -5895215666483274156
+      SpaceKey_100: -7727155950921329400
+      SpaceKey_101: 7706938555160449082
+      SpaceKey_102: 2280154948634703592
+      SpaceKey_103: 8240986127118957461
+      SpaceKey_104: 5622949435601553058
+      SpaceKey_105: -3025093933384902170
+      SpaceKey_106: 6534604905206867674
+      SpaceKey_107: 298266727594276822
+      SpaceKey_11: 1301290568642860268
+      SpaceKey_12: -7514791283429759209
+      SpaceKey_13: -2990757106287230484
+      SpaceKey_14: -3702165114929934489
+      SpaceKey_15: -2906263341349907509
+      SpaceKey_16: 633993560908483574
+      SpaceKey_17: -5471643813720519327
+      SpaceKey_18: -7106897660070478531
+      SpaceKey_19: 7454786702404608361
+      SpaceKey_2: 8773458036992571228
+      SpaceKey_20: 3756352904591357797
+      SpaceKey_21: 2201278024054363197
+      SpaceKey_22: 9051032285457926384
+      SpaceKey_23: 1042966048014278274
+      SpaceKey_24: -4040669789332867588
+      SpaceKey_25: 7246455025613544236
+      SpaceKey_26: -1856479930482992455
+      SpaceKey_27: 2659319037352245175
+      SpaceKey_28: -8301112502539562527
+      SpaceKey_29: 2438797716392706747
+      SpaceKey_3: 5984184707435184825
+      SpaceKey_30: -701800932632776084
+      SpaceKey_31: -5440308929140445136
+      SpaceKey_32: -5659738508451611392
+      SpaceKey_33: -7083104512643627774
+      SpaceKey_34: -6591176161371272180
+      SpaceKey_35: -2357874660134745510
+      SpaceKey_36: 3102119749101592256
+      SpaceKey_37: -9130006042891965606
+      SpaceKey_38: 437929698842596899
+      SpaceKey_39: 6463888379804683969
+      SpaceKey_4: -8989530260951765088
+      SpaceKey_40: -266219080304170943
+      SpaceKey_41: -8713017099009366611
+      SpaceKey_42: 7426008728414335941
+      SpaceKey_43: -3494230437839328945
+      SpaceKey_44: 315827055704775198
+      SpaceKey_45: -3669144994280613328
+      SpaceKey_46: -3782801643524737075
+      SpaceKey_47: -7618547330491926412
+      SpaceKey_48: -1490792303289005720
+      SpaceKey_49: -2826218006557158573
+      SpaceKey_5: 8549503209653903170
+      SpaceKey_50: 7776418589574904727
+      SpaceKey_51: 223790239540540881
+      SpaceKey_52: 7764325808076206988
+      SpaceKey_53: 6173592547334238619
+      SpaceKey_54: -3957390117875483099
+      SpaceKey_55: -3580577328762311879
+      SpaceKey_56: 8482248446599261497
+      SpaceKey_57: 5166031051831817947
+      SpaceKey_58: 6926030802198318874
+      SpaceKey_59: -522600640115163874
+      SpaceKey_6: -216000230876585536
+      SpaceKey_60: 6079731583800144219
+      SpaceKey_61: -6719118756055760782
+      SpaceKey_62: 6520989594899205125
+      SpaceKey_63: 7495058797694557684
+      SpaceKey_64: 6181166428779744186
+      SpaceKey_65: -3797090589866381609
+      SpaceKey_66: 1448737356671190372
+      SpaceKey_67: -1074503067336733436
+      SpaceKey_68: -2766401509644846759
+      SpaceKey_69: 8376817191407626085
+      SpaceKey_7: 9165754136733272327
+      SpaceKey_70: 7053653754345021866
+      SpaceKey_71: -1980489750981181652
+      SpaceKey_72: 4801629002456122414
+      SpaceKey_73: -6905842484822689375
+      SpaceKey_74: 189850365911499811
+      SpaceKey_75: -6564795402733760896
+      SpaceKey_76: -7266604914295702376
+      SpaceKey_77: 1149312763834305186
+      SpaceKey_78: 8354071738660100793
+      SpaceKey_79: 6511929786985613083
+      SpaceKey_8: 8779707295123772729
+      SpaceKey_80: -3207618716443908368
+      SpaceKey_81: 6768546140833902296
+      SpaceKey_82: 1982813981357421655
+      SpaceKey_83: 1986231647316275686
+      SpaceKey_84: -5758945361449172217
+      SpaceKey_85: -159258335770606028
+      SpaceKey_86: 1757814685882191954
+      SpaceKey_87: 3138681283158979530
+      SpaceKey_88: 5584523282550108255
+      SpaceKey_89: 102543721833436245
+      SpaceKey_9: 7592848205513390747
+      SpaceKey_90: 3195542323553566828
+      SpaceKey_91: 8978285036438162500
+      SpaceKey_92: 1801018405967455815
+      SpaceKey_93: -2319657267094499210
+      SpaceKey_94: 5478609988385190130
+      SpaceKey_95: -5283702413965242682
+      SpaceKey_96: 6782454280004562138
+      SpaceKey_97: 3581416602344518625
+      SpaceKey_98: -1245635317147988843
+      SpaceKey_99: 7252970392673872070
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

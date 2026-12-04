@@ -142,6 +142,14 @@ public class CharacterSelectSceneManager : SceneManagerBase
         StockManager.Instance.ResetWins();
 
 
+        // =============================
+        // マウスカーソル非表示
+        // =============================
+
+        // モード選択ではカーソルを表示しているので、キャラ選択では必ず隠す
+        Cursor.visible = false;
+
+
         Debug.Log(
             "[CharacterSelect] Start");
 
@@ -218,14 +226,8 @@ public class CharacterSelectSceneManager : SceneManagerBase
         }
 
 
-        // =============================
-        // Fade
-        // =============================
-
-        if (FadeManager.Instance != null)
-        {
-            FadeManager.Instance.FadeIn();
-        }
+        // フェードインは SceneManagerBase.Start() で行うので、ここでは呼ばない
+        // （二重に呼ぶとフェード用Canvasが2枚生成されていた）
     }
 
 

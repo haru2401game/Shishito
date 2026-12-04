@@ -10,8 +10,6 @@ public class CameraEffect : MonoBehaviour
 
     private Coroutine m_zoomCoroutine;
 
-    private float m_defaultSize;
-    private Quaternion m_defaultRotation;
 
     private Vector3 m_basePosition;
     private Vector3 m_shakeOffset;
@@ -28,16 +26,10 @@ public class CameraEffect : MonoBehaviour
         Instance = this;
 
         m_basePosition = transform.localPosition;
-        m_defaultRotation = transform.rotation;
 
         if (m_camera == null)
         {
             m_camera = Camera.main;
-        }
-
-        if (m_camera != null)
-        {
-            m_defaultSize = m_camera.orthographicSize;
         }
     }
 

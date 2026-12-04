@@ -21,26 +21,8 @@ public class GamePlaySceneManager :
     private GameObject m_player2Prefab;
 
 
-    [Header("キャラクターデータ")]
-    [SerializeField]
-    private CharacterData[] m_characterData;
 
-    public int CharacterDataCount =>
-        m_characterData != null
-            ? m_characterData.Length
-            : 0;
 
-    public CharacterData GetCharacterData(int index)
-    {
-        if (m_characterData == null)
-            return null;
-
-        if (index < 0 ||
-            index >= m_characterData.Length)
-            return null;
-
-        return m_characterData[index];
-    }
 
 
     [Header("操作説明UI")]

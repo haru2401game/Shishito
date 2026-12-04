@@ -868,7 +868,7 @@ public class CharacterSelectUI : MonoBehaviour
             m_characterNames[1] != null)
         {
             m_characterNames[1].text =
-                "AI";
+                "CPU";
         }
 
 
