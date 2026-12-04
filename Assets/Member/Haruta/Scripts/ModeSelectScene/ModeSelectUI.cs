@@ -473,6 +473,15 @@ public class ModeSelectUI : MonoBehaviour
             exitTarget.anchoredPosition;
 
 
+        // 出ていく背景がすでに画面外にある場合（シーン開始直後など）は、
+        // 画面を横切らないよう最初から終了位置に置く
+        if (Mathf.Abs(exitStartPosition.x) >= m_slideDistance)
+        {
+            exitStartPosition =
+                exitEndPosition;
+        }
+
+
         float time = 0.0f;
 
 
