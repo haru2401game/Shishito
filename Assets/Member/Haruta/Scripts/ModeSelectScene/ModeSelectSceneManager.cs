@@ -97,16 +97,17 @@ public class ModeSelectSceneManager : SceneManagerBase
 
 
     // =============================
-    // Controller Stick State
+    // Input State
     // =============================
 
     /// <summary>
-    /// 左スティックが一度入力されたかどうか。
+    /// 前フレームの方向入力（-1 / 0 / +1）。
     ///
-    /// スティックを倒しっぱなしにした場合、
+    /// キーやスティックを倒しっぱなしにした場合、
     /// 毎フレームモード変更されるのを防ぐ。
     /// </summary>
-    private bool m_controllerStickUsed;
+    private int m_lastHorizontal;
+    private int m_lastVertical;
 
 
     // =============================
@@ -150,10 +151,15 @@ public class ModeSelectSceneManager : SceneManagerBase
 
 
         // =============================
-        // Controller
+        // Input
         // =============================
 
-        m_controllerStickUsed = false;
+        // 前のシーンから押しっぱなしのキーで、いきなり選択が変わらないようにする
+        m_lastHorizontal =
+            MenuInput.ReadHorizontal(m_controllerStickThreshold);
+
+        m_lastVertical =
+            MenuInput.ReadVertical(m_controllerStickThreshold);
 
 
         // =============================
@@ -222,20 +228,123 @@ public class ModeSelectSceneManager : SceneManagerBase
 
 
         // =============================
-        // Keyboard
+        // Input（キーボード・全コントローラー共通）
         // =============================
 
-        UpdateKeyboardInput();
+        UpdateInput();
+    }
 
+
+    // =============================
+    // Input
+    // =============================
+
+    /// <summary>
+    /// キーボード・コントローラーの入力。
+    /// コントローラーはInput Systemで読むので、Windowsでも十字キーが効く。
+    ///
+    /// ・左右（A/D・←/→・十字キー・左スティック）：2人対戦 / AI対戦
+    /// ・上（W・↑）：タイトルに戻るを選択
+    /// ・下（S・↓）：直前のモードに戻る
+    /// ・決定（Space・Enter・Aボタン）
+    /// ・戻る（Esc・Backspace・Bボタン）：タイトルへ戻る
+    /// </summary>
+    private void UpdateInput()
+    {
+        if (MenuInput.IsCancelPressed())
+        {
+            CancelToTitle();
+            return;
+        }
+
+
+        if (MenuInput.IsDecidePressed())
+        {
+            ConfirmMode();
+            return;
+        }
+
+
+        int horizontal =
+            MenuInput.ReadHorizontal(m_controllerStickThreshold);
+
+        int vertical =
+            MenuInput.ReadVertical(m_controllerStickThreshold);
+
+
+        // 押した瞬間だけ反応する
+        bool horizontalPressed =
+            horizontal != 0 &&
+            horizontal != m_lastHorizontal;
+
+        bool verticalPressed =
+            vertical != 0 &&
+            vertical != m_lastVertical;
+
+
+        m_lastHorizontal = horizontal;
+        m_lastVertical = vertical;
+
+
+        // 横方向を優先
+        if (horizontalPressed)
+        {
+            if (horizontal < 0)
+            {
+                SelectLocalMode();
+            }
+            else
+            {
+                SelectAIMode();
+            }
+
+            return;
+        }
+
+
+        if (verticalPressed)
+        {
+            // MenuInputは 上=-1 / 下=+1
+            if (vertical < 0)
+            {
+                SelectBackToTitle();
+            }
+            else
+            {
+                ReturnToPreviousMode();
+            }
+        }
+    }
+
+
+    // =============================
+    // Cancel
+    // =============================
+
+    /// <summary>
+    /// Esc・Bボタン：タイトルへ戻る
+    /// </summary>
+    private void CancelToTitle()
+    {
         if (m_isChangingScene)
             return;
 
 
-        // =============================
-        // Controller
-        // =============================
+        // 「タイトルに戻る」を選んだ状態にしてから決定する
+        // （背景はスライドさせず、選択SEも鳴らさない）
+        if (m_currentMode != SelectMode.BackToTitle)
+        {
+            m_previousMode =
+                m_currentMode;
 
-        UpdateControllerInput();
+            ChangeMode(
+                SelectMode.BackToTitle,
+                false,
+                false);
+        }
+
+
+        ConfirmMode();
     }
 
 
@@ -266,240 +375,12 @@ public class ModeSelectSceneManager : SceneManagerBase
     }
 
 
-    // =============================
-    // Keyboard Input
-    // =============================
-
-    private void UpdateKeyboardInput()
-    {
-        // =============================
-        // A / 左キー
-        // ローカル
-        // =============================
-
-        if (Input.GetKeyDown(KeyCode.A) ||
-            Input.GetKeyDown(KeyCode.LeftArrow))
-        {
-            SelectLocalMode();
-        }
 
 
-        // =============================
-        // D / 右キー
-        // AI
-        // =============================
-
-        if (Input.GetKeyDown(KeyCode.D) ||
-            Input.GetKeyDown(KeyCode.RightArrow))
-        {
-            SelectAIMode();
-        }
 
 
-        // =============================
-        // W / 上キー
-        // タイトルに戻る
-        // =============================
-
-        if (Input.GetKeyDown(KeyCode.W) ||
-            Input.GetKeyDown(KeyCode.UpArrow))
-        {
-            SelectBackToTitle();
-        }
 
 
-        // =============================
-        // S / 下キー
-        // 元のモードに戻る
-        // =============================
-
-        if (Input.GetKeyDown(KeyCode.S) ||
-            Input.GetKeyDown(KeyCode.DownArrow))
-        {
-            ReturnToPreviousMode();
-        }
-
-
-        // =============================
-        // Space / Enter
-        // 決定
-        // =============================
-
-        if (Input.GetKeyDown(KeyCode.Space) ||
-            Input.GetKeyDown(KeyCode.Return))
-        {
-            ConfirmMode();
-        }
-    }
-
-
-    // =============================
-    // Controller Input
-    // =============================
-
-    private void UpdateControllerInput()
-    {
-        // =============================
-        // 決定
-        // Xbox Aボタン
-        // =============================
-
-        if (Input.GetKeyDown(
-            KeyCode.JoystickButton0))
-        {
-            ConfirmMode();
-
-            return;
-        }
-
-
-        // =============================
-        // 十字キー
-        // =============================
-
-        UpdateControllerDPad();
-
-
-        // =============================
-        // 左スティック
-        // =============================
-
-        UpdateControllerStick();
-    }
-
-
-    // =============================
-    // Controller D-Pad
-    // =============================
-
-    private void UpdateControllerDPad()
-    {
-        // =============================
-        // 左
-        // =============================
-
-        if (Input.GetKeyDown(
-            KeyCode.JoystickButton14))
-        {
-            SelectLocalMode();
-        }
-
-
-        // =============================
-        // 右
-        // =============================
-
-        if (Input.GetKeyDown(
-            KeyCode.JoystickButton15))
-        {
-            SelectAIMode();
-        }
-
-
-        // =============================
-        // 上
-        // =============================
-
-        if (Input.GetKeyDown(
-            KeyCode.JoystickButton13))
-        {
-            SelectBackToTitle();
-        }
-
-
-        // =============================
-        // 下
-        // =============================
-
-        if (Input.GetKeyDown(
-            KeyCode.JoystickButton12))
-        {
-            ReturnToPreviousMode();
-        }
-    }
-
-
-    // =============================
-    // Controller Stick
-    // =============================
-
-    private void UpdateControllerStick()
-    {
-        float horizontal =
-            Input.GetAxis("Horizontal");
-
-        float vertical =
-            Input.GetAxis("Vertical");
-
-
-        Vector2 stick =
-            new Vector2(
-                horizontal,
-                vertical);
-
-
-        // =============================
-        // ニュートラル判定
-        // =============================
-
-        if (stick.magnitude <
-            m_controllerStickThreshold)
-        {
-            m_controllerStickUsed =
-                false;
-
-            return;
-        }
-
-
-        // =============================
-        // 入力済みなら無視
-        // =============================
-
-        if (m_controllerStickUsed)
-        {
-            return;
-        }
-
-
-        m_controllerStickUsed =
-            true;
-
-
-        // =============================
-        // 入力方向判定
-        // =============================
-
-        // 横方向を優先
-        if (Mathf.Abs(horizontal) >
-            Mathf.Abs(vertical))
-        {
-            if (horizontal < 0f)
-            {
-                SelectLocalMode();
-            }
-            else
-            {
-                SelectAIMode();
-            }
-
-            return;
-        }
-
-
-        // =============================
-        // 縦方向
-        // =============================
-
-        if (vertical > 0f)
-        {
-            SelectBackToTitle();
-        }
-        else
-        {
-            ReturnToPreviousMode();
-        }
-    }
 
 
     // =============================
